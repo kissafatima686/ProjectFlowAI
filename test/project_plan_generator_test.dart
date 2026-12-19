@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:project_flow_ai/projectflow_ai/application/project_plan_generator.dart';
-import 'package:project_flow_ai/projectflow_ai/domain/project_plan.dart';
+import 'package:flutter_test_app/projectflow_ai/application/project_plan_generator.dart';
+import 'package:flutter_test_app/projectflow_ai/domain/project_plan.dart';
 
 void main() {
   const generator = LocalProjectPlanGenerator();

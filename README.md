@@ -15,10 +15,10 @@ ProjectFlow UI and screens are in `lib/lab final/frontend/`.
 
 ## Current implementation
 
-The project planner accepts and validates a project brief, then creates a
-structured local draft. It is not AI-generated and makes no external API calls.
-The next step is a FastAPI service with a server-side LLM provider adapter;
-credentials must not be stored in the Flutter app.
+The AI Project Planner uses a local FastAPI backend. It verifies Firebase ID
+tokens, streams structured Gemini plan phases, and saves projects under the
+signed-in user's Firebase Realtime Database path. See
+[`backend/README.md`](./backend/README.md) for local setup.
 
 ## Firebase
 

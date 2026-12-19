@@ -8,6 +8,7 @@ class _GeneratedPlanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final currentPlan = plan;
+    final isSaved = currentPlan?.projectId != null;
     if (currentPlan == null) {
       return const Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -32,17 +33,23 @@ class _GeneratedPlanScreen extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _PageHeader(
-          title: 'Project Plan Draft',
-          subtitle:
-              'A structured local draft based on your submitted project brief.',
+        _PageHeader(
+          title: isSaved ? 'Saved Project Plan' : 'Project Plan Draft',
+          subtitle: isSaved
+              ? 'Review the complete plan saved to your ProjectFlow account.'
+              : 'A structured local draft based on your submitted project brief.',
         ),
         const SizedBox(height: 18),
         _FlowCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _Badge('LOCAL DRAFT · AI NOT CONNECTED', color: _amber),
+              _Badge(
+                isSaved
+                    ? 'SAVED TO YOUR ACCOUNT'
+                    : 'LOCAL DRAFT · AI NOT CONNECTED',
+                color: isSaved ? _green : _amber,
+              ),
               const SizedBox(height: 12),
               Text(
                 brief.name,
@@ -107,8 +114,7 @@ class _GeneratedPlanScreen extends StatelessWidget {
             children: [
               const _CardHeading(
                 title: 'Suggested phases',
-                subtitle:
-                    'Review and refine this draft before committing dates.',
+                subtitle: 'The phases generated for this project plan.',
               ),
               const SizedBox(height: 12),
               for (var index = 0; index < currentPlan.phases.length; index++)
@@ -125,10 +131,11 @@ class _GeneratedPlanScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const _CardHeading(
+              _CardHeading(
                 title: 'Assumptions to review',
-                subtitle:
-                    'This local draft does not estimate or validate delivery.',
+                subtitle: isSaved
+                    ? 'Review these assumptions as your project evolves.'
+                    : 'This local draft does not estimate or validate delivery.',
               ),
               const SizedBox(height: 8),
               for (final assumption in currentPlan.assumptions)

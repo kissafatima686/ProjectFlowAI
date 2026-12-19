@@ -1,9 +1,18 @@
 part of '../projectflow_screens.dart';
 
 class _PlannerScreen extends StatefulWidget {
-  const _PlannerScreen({required this.onGeneratePlan});
+  const _PlannerScreen({
+    required this.signedIn,
+    required this.onGeneratePlan,
+    required this.onSignInRequired,
+    required this.onNavigate,
+  });
 
-  final Future<void> Function(ProjectBrief) onGeneratePlan;
+  final bool signedIn;
+  final Future<void> Function(ProjectBrief, PlannerProgressCallback)
+  onGeneratePlan;
+  final VoidCallback onSignInRequired;
+  final ValueChanged<String> onNavigate;
 
   @override
   State<_PlannerScreen> createState() => _PlannerScreenState();
@@ -27,6 +36,8 @@ class _PlannerScreenState extends State<_PlannerScreen> {
   String _deliveryApproach = 'Agile / Scrum';
   bool _generating = false;
   String? _errorMessage;
+  bool _incompleteProjectAvailable = false;
+  PlannerGenerationProgress? _progress;
 
   @override
   void dispose() {
@@ -43,6 +54,8 @@ class _PlannerScreenState extends State<_PlannerScreen> {
     setState(() {
       _generating = true;
       _errorMessage = null;
+      _incompleteProjectAvailable = false;
+      _progress = null;
     });
     final brief = ProjectBrief(
       name: _nameController.text.trim(),
@@ -60,9 +73,20 @@ class _PlannerScreenState extends State<_PlannerScreen> {
     );
 
     try {
-      await widget.onGeneratePlan(brief);
+      await widget.onGeneratePlan(brief, (progress) {
+        if (mounted) setState(() => _progress = progress);
+      });
     } on ArgumentError catch (error) {
       if (mounted) setState(() => _errorMessage = error.message.toString());
+    } on ProjectStoreApiException catch (error) {
+      if (error.requiresSignIn) {
+        widget.onSignInRequired();
+      } else if (mounted) {
+        setState(() {
+          _errorMessage = error.message;
+          _incompleteProjectAvailable = error.projectId != null;
+        });
+      }
     } on Exception catch (error) {
       if (mounted) {
         setState(() => _errorMessage = 'Could not create plan: $error');
@@ -94,6 +118,9 @@ class _PlannerScreenState extends State<_PlannerScreen> {
                     formKey: _formKey,
                     generating: _generating,
                     errorMessage: _errorMessage,
+                    incompleteProjectAvailable: _incompleteProjectAvailable,
+                    signedIn: widget.signedIn,
+                    progress: _progress,
                     nameController: _nameController,
                     descriptionController: _descriptionController,
                     objectivesController: _objectivesController,
@@ -117,11 +144,15 @@ class _PlannerScreenState extends State<_PlannerScreen> {
                       }
                     },
                     onGenerate: _generate,
+                    onOpenProjects: () => widget.onNavigate('My Projects'),
                   ),
                 ),
                 if (showSidePanel) ...[
                   const SizedBox(width: 16),
-                  const Expanded(flex: 8, child: _PlannerTipPanel()),
+                  Expanded(
+                    flex: 8,
+                    child: _PlannerTipPanel(signedIn: widget.signedIn),
+                  ),
                 ],
               ],
             );
@@ -137,6 +168,9 @@ class _PlannerForm extends StatelessWidget {
     required this.formKey,
     required this.generating,
     required this.errorMessage,
+    required this.incompleteProjectAvailable,
+    required this.signedIn,
+    required this.progress,
     required this.nameController,
     required this.descriptionController,
     required this.objectivesController,
@@ -150,11 +184,15 @@ class _PlannerForm extends StatelessWidget {
     required this.onTeamSizeChanged,
     required this.onDeliveryApproachChanged,
     required this.onGenerate,
+    required this.onOpenProjects,
   });
 
   final GlobalKey<FormState> formKey;
   final bool generating;
   final String? errorMessage;
+  final bool incompleteProjectAvailable;
+  final bool signedIn;
+  final PlannerGenerationProgress? progress;
   final TextEditingController nameController;
   final TextEditingController descriptionController;
   final TextEditingController objectivesController;
@@ -168,6 +206,7 @@ class _PlannerForm extends StatelessWidget {
   final ValueChanged<String?> onTeamSizeChanged;
   final ValueChanged<String?> onDeliveryApproachChanged;
   final VoidCallback onGenerate;
+  final VoidCallback onOpenProjects;
 
   @override
   Widget build(BuildContext context) {
@@ -180,7 +219,7 @@ class _PlannerForm extends StatelessWidget {
           children: [
             const _AiHeading(
               title: 'Tell us what you’re building',
-              subtitle: 'Describe the project and its goals to create a structured draft.',
+              subtitle: 'Describe the project and its goals to create a structured plan.',
             ),
             const SizedBox(height: 20),
             _LabeledField(
@@ -238,18 +277,36 @@ class _PlannerForm extends StatelessWidget {
                 errorMessage!,
                 style: const TextStyle(color: _red, fontSize: 10),
               ),
+              if (incompleteProjectAvailable) ...[
+                const SizedBox(height: 8),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    onPressed: onOpenProjects,
+                    child: const Text('Open My Projects to resume'),
+                  ),
+                ),
+              ],
             ],
             const SizedBox(height: 20),
             _GradientButton(
               label: generating
                   ? 'Building your project plan...'
-                  : 'Generate Project Plan',
+                  : signedIn
+                  ? 'Generate AI Project Plan'
+                  : 'Create Demo Draft',
               icon: Icons.auto_awesome,
               onPressed: generating ? null : onGenerate,
             ),
             if (generating) ...[
               const SizedBox(height: 14),
-              const _GenerationMessage(),
+              _GenerationMessage(
+                message: signedIn
+                    ? progress == null
+                          ? 'Connecting to the AI planner...'
+                          : 'Phase ${progress!.completedPhases}/${progress!.totalPhases}: ${progress!.message}'
+                    : 'Building a local example. No AI API call is made.',
+              ),
             ],
           ],
         ),
@@ -264,7 +321,9 @@ class _PlannerForm extends StatelessWidget {
 }
 
 class _PlannerTipPanel extends StatelessWidget {
-  const _PlannerTipPanel();
+  const _PlannerTipPanel({required this.signedIn});
+
+  final bool signedIn;
 
   @override
   Widget build(BuildContext context) {
@@ -277,12 +336,15 @@ class _PlannerTipPanel extends StatelessWidget {
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
-          Center(child: _AiOrb(size: 90)),
-          SizedBox(height: 24),
-          _Badge('LOCAL DRAFT MODE'),
-          SizedBox(height: 14),
-          Text(
+        children: [
+          const Center(child: _AiOrb(size: 90)),
+          const SizedBox(height: 24),
+          _Badge(
+            signedIn ? 'AI PLAN · SAVED TO FIREBASE' : 'LOCAL DEMO DRAFT',
+            color: signedIn ? _green : _amber,
+          ),
+          const SizedBox(height: 14),
+          const Text(
             'Great plans start with clarity.',
             style: TextStyle(
               fontSize: 21,
@@ -290,19 +352,21 @@ class _PlannerTipPanel extends StatelessWidget {
               fontWeight: FontWeight.w700,
             ),
           ),
-          SizedBox(height: 10),
+          const SizedBox(height: 10),
           Text(
-            'This step creates a structured local draft from your brief. The FastAPI AI service will be connected in a later step.',
+            signedIn
+                ? 'Your verified account sends the brief to the AI service. Generated phases are saved to Firebase as they arrive.'
+                : 'Explore the Planner with a local example. Sign in with a verified Firebase account to generate and save an AI plan.',
             style: TextStyle(color: _muted, fontSize: 9, height: 1.65),
           ),
-          SizedBox(height: 22),
-          _Capability('Requirements & user stories'),
-          _Capability('Phases, tasks & milestones'),
-          _Capability('Resource allocation'),
-          _Capability('Risk identification'),
-          _Capability('Realistic delivery timeline'),
-          SizedBox(height: 20),
-          _AiTip(),
+          const SizedBox(height: 22),
+          const _Capability('Requirements & user stories'),
+          const _Capability('Phases, tasks & milestones'),
+          const _Capability('Resource allocation'),
+          const _Capability('Risk identification'),
+          const _Capability('Realistic delivery timeline'),
+          const SizedBox(height: 20),
+          const _AiTip(),
         ],
       ),
     );

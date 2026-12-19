@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:project_flow_ai/lab%20final/app/app_shell.dart';
+import 'package:flutter_test_app/lab%20final/app/app_shell.dart';
 
 void main() {
   setUp(() {
@@ -26,7 +26,7 @@ void main() {
     await tester.tap(find.text('My Projects').first);
     await tester.pumpAndSettle();
     expect(
-      find.text('Plan, track, and deliver your team’s most important work.'),
+      find.text('View your saved project plans and track their progress.'),
       findsOneWidget,
     );
 
@@ -36,7 +36,7 @@ void main() {
       find.byType(TextFormField).first,
       'Inventory Planning Platform',
     );
-    await tester.tap(find.text('Generate Project Plan'));
+    await tester.tap(find.text('Create Demo Draft'));
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpAndSettle();
     expect(find.text('Project Plan Draft'), findsOneWidget);
@@ -83,7 +83,7 @@ void main() {
     expect(quote.text.style?.color, Colors.white);
   });
 
-  testWidgets('sign-up onboarding completes into the workspace', (
+  testWidgets('sign-up validates credentials and requires Firebase config', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(1440, 1000);
@@ -98,20 +98,26 @@ void main() {
 
     await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
-    expect(
-      find.text('Welcome to the future of project management.'),
-      findsOneWidget,
+    expect(find.text('Name is required.'), findsOneWidget);
+    expect(find.text('Email is required.'), findsOneWidget);
+    expect(find.text('Password is required.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(0), 'Ayesha Khan');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'ayesha@example.com',
     );
-
-    for (var step = 0; step < 3; step++) {
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
-    }
-    expect(find.text('Bring your team along'), findsOneWidget);
-
-    await tester.tap(find.text('Enter workspace'));
+    await tester.enterText(find.byType(TextFormField).at(2), 'password123');
+    await tester.enterText(find.byType(TextFormField).at(3), 'different123');
+    await tester.tap(find.text('Create account'));
     await tester.pumpAndSettle();
-    expect(find.text('Good morning, Alex'), findsOneWidget);
+    expect(find.text('Passwords do not match.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextFormField).at(3), 'password123');
+    await tester.tap(find.text('Create account'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Firebase is not configured'), findsOneWidget);
+    expect(find.text('Create your workspace'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -150,7 +156,7 @@ void main() {
     await tester.tap(find.text('My Projects').first);
     await tester.pumpAndSettle();
     expect(
-      find.text('Plan, track, and deliver your team’s most important work.'),
+      find.text('View your saved project plans and track their progress.'),
       findsOneWidget,
     );
     expect(

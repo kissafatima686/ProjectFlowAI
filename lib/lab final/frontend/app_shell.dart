@@ -1,6 +1,21 @@
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:project_flow_ai/projectflow_ai/application/project_plan_generator.dart';
-import 'package:project_flow_ai/projectflow_ai/domain/project_plan.dart';
+import 'package:flutter_test_app/projectflow_ai/application/analytics_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/assistant_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/auth_profile_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/dashboard_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/project_plan_generator.dart';
+import 'package:flutter_test_app/projectflow_ai/application/requirements_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/project_store_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/risks_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/settings_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/sprints_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/tasks_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/team_api.dart';
+import 'package:flutter_test_app/projectflow_ai/application/user_stories_api.dart';
+import 'package:flutter_test_app/projectflow_ai/domain/project_plan.dart';
+import 'package:flutter_test_app/projectflow_ai/domain/project_requirement.dart';
 
 import 'projectflow_auth.dart';
 import 'screens/projectflow_screens.dart';
@@ -9,7 +24,6 @@ part 'overview_screen.dart';
 
 const _background = Color(0xFF090B16);
 const _sidebarBackground = Color(0xFF0D1020);
-const _surface = Color(0xFF111426);
 const _card = Color(0xFF171B30);
 const _cardBorder = Color(0x2223344D);
 const _foreground = Color(0xFFF8FAFC);
@@ -73,17 +87,448 @@ class _AppShellState extends State<AppShell> {
   String _screen = 'Overview';
   ProjectPlan? _generatedPlan;
   final ProjectPlanGenerator _planGenerator = const LocalProjectPlanGenerator();
+  final AuthProfileApi _authProfileApi = AuthProfileApi();
+  final DashboardApi _dashboardApi = DashboardApi();
+  final ProjectStoreApi _projectStoreApi = ProjectStoreApi();
+  final RequirementsApi _requirementsApi = RequirementsApi();
+  final TeamApi _teamApi = TeamApi();
+  final UserStoriesApi _userStoriesApi = UserStoriesApi();
+  final TasksApi _tasksApi = TasksApi();
+  final RisksApi _risksApi = RisksApi();
+  final SprintsApi _sprintsApi = SprintsApi();
+  final AnalyticsApi _analyticsApi = AnalyticsApi();
+  final AssistantApi _assistantApi = AssistantApi();
+  final SettingsApi _settingsApi = SettingsApi();
+  DashboardOverview? _dashboardOverview;
+  String? _dashboardError;
+  bool _dashboardLoading = false;
+  String? _pendingInvitationId;
+  String? _pendingInvitationToken;
+
+  @override
+  void initState() {
+    super.initState();
+    final parameters = Uri.base.queryParameters;
+    _pendingInvitationId = parameters['workspace_invitation'];
+    _pendingInvitationToken = parameters['workspace_token'];
+  }
+
+  bool get _hasVerifiedUser =>
+      Firebase.apps.isNotEmpty &&
+      (FirebaseAuth.instance.currentUser?.emailVerified ?? false);
+
+  Future<void> _saveOnboarding(AuthOnboardingProfile profile) async {
+    if (Firebase.apps.isEmpty) {
+      throw const AuthProfileApiException(
+        'Firebase is not configured for this platform.',
+      );
+    }
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) {
+      throw const AuthProfileApiException(
+        'Please sign in again before saving your workspace.',
+      );
+    }
+    await user.reload();
+    final refreshedUser = FirebaseAuth.instance.currentUser;
+    if (refreshedUser == null || !refreshedUser.emailVerified) {
+      throw const AuthProfileApiException(
+        'Verify your email address before continuing.',
+      );
+    }
+    final token = await refreshedUser.getIdToken(true);
+    if (token == null || token.isEmpty) {
+      throw const AuthProfileApiException(
+        'Your sign-in session expired. Please sign in again.',
+      );
+    }
+    await _authProfileApi.saveOnboarding(idToken: token, profile: profile);
+  }
+
+  Future<bool> _hasCompletedOnboarding() async {
+    if (Firebase.apps.isEmpty) {
+      throw const AuthProfileApiException(
+        'Firebase is not configured for this platform.',
+      );
+    }
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || !user.emailVerified) {
+      throw const AuthProfileApiException(
+        'Verify your email address before continuing.',
+      );
+    }
+    final token = await user.getIdToken(true);
+    if (token == null || token.isEmpty) {
+      throw const AuthProfileApiException(
+        'Your sign-in session expired. Please sign in again.',
+      );
+    }
+    return _authProfileApi.hasCompletedOnboarding(idToken: token);
+  }
+
+  Future<String> _projectIdToken() async {
+    if (Firebase.apps.isEmpty) {
+      throw const ProjectStoreApiException(
+        'Firebase is not configured for this platform.',
+        requiresSignIn: true,
+      );
+    }
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null || !user.emailVerified) {
+      throw const ProjectStoreApiException(
+        'Sign in with a verified account to access your projects.',
+        requiresSignIn: true,
+      );
+    }
+    String? token;
+    try {
+      token = await user.getIdToken();
+    } on FirebaseAuthException catch (error) {
+      throw ProjectStoreApiException(
+        error.message ?? 'Your sign-in session expired. Please sign in again.',
+        requiresSignIn: true,
+      );
+    }
+    if (token == null || token.isEmpty) {
+      throw const ProjectStoreApiException(
+        'Your sign-in session expired. Please sign in again.',
+        requiresSignIn: true,
+      );
+    }
+    return token;
+  }
+
+  Future<List<ProjectPlan>> _loadProjects() async =>
+      _projectStoreApi.listProjects(await _projectIdToken());
+
+  Future<void> _setProjectArchived(String projectId, bool archived) async {
+    await _projectStoreApi.setArchived(
+      projectId,
+      await _projectIdToken(),
+      archived: archived,
+    );
+  }
+
+  Future<void> _deleteProject(String projectId) async {
+    await _projectStoreApi.deleteProject(projectId, await _projectIdToken());
+  }
+
+  Future<ProjectPlan> _resumeProject(String projectId) async =>
+      _projectStoreApi.resumeProject(projectId, await _projectIdToken());
+
+  Future<List<ProjectRequirement>> _loadRequirements(String projectId) async =>
+      _requirementsApi.list(projectId, await _projectIdToken());
+
+  Future<List<RequirementDraft>> _generateRequirementDrafts(
+    String projectId,
+  ) async =>
+      _requirementsApi.generateDrafts(projectId, await _projectIdToken());
+
+  Future<List<ProjectRequirement>> _saveRequirementDrafts(
+    String projectId,
+    List<RequirementDraft> requirements,
+  ) async => _requirementsApi.createDrafts(
+    projectId,
+    requirements,
+    await _projectIdToken(),
+  );
+
+  Future<ProjectRequirement> _createRequirement(
+    String projectId,
+    RequirementDraft requirement,
+  ) async =>
+      _requirementsApi.create(projectId, requirement, await _projectIdToken());
+
+  Future<ProjectRequirement> _updateRequirement(
+    String projectId,
+    ProjectRequirement existing,
+    RequirementDraft changes,
+  ) async => _requirementsApi.update(
+    projectId,
+    existing,
+    changes,
+    await _projectIdToken(),
+  );
+
+  Future<void> _deleteRequirement(
+    String projectId,
+    String requirementId,
+  ) async => _requirementsApi.delete(
+    projectId,
+    requirementId,
+    await _projectIdToken(),
+  );
+
+  Future<List<UserStory>> _loadUserStories(String projectId) async =>
+      _userStoriesApi.list(projectId, await _projectIdToken());
+
+  Future<UserStoryDraft> _generateUserStory(
+    String projectId,
+    UserStoryGenerateRequest input,
+  ) async => _userStoriesApi.generate(projectId, input, await _projectIdToken());
+
+  Future<UserStory> _createUserStory(
+    String projectId,
+    UserStoryDraft story,
+  ) async => _userStoriesApi.create(projectId, story, await _projectIdToken());
+
+  Future<UserStory> _updateUserStory(
+    String projectId,
+    String storyId,
+    UserStoryDraft changes,
+  ) async => _userStoriesApi.update(
+    projectId,
+    storyId,
+    changes,
+    await _projectIdToken(),
+  );
+
+  Future<void> _deleteUserStory(String projectId, String storyId) async =>
+      _userStoriesApi.delete(projectId, storyId, await _projectIdToken());
+
+  Future<List<ProjectTask>> _loadTasks(String projectId) async =>
+      _tasksApi.list(projectId, await _projectIdToken());
+
+  Future<ProjectTask> _createTask(String projectId, TaskDraft task) async =>
+      _tasksApi.create(projectId, task, await _projectIdToken());
+
+  Future<ProjectTask> _updateTask(
+    String projectId,
+    String taskId,
+    TaskDraft changes,
+  ) async => _tasksApi.update(projectId, taskId, changes, await _projectIdToken());
+
+  Future<ProjectTask> _updateTaskStatus(
+    String projectId,
+    String taskId,
+    String status,
+  ) async =>
+      _tasksApi.updateStatus(projectId, taskId, status, await _projectIdToken());
+
+  Future<void> _deleteTask(String projectId, String taskId) async =>
+      _tasksApi.delete(projectId, taskId, await _projectIdToken());
+
+  Future<List<ProjectRisk>> _loadRisks(String projectId) async =>
+      _risksApi.list(projectId, await _projectIdToken());
+
+  Future<RiskAnalysisResult> _analyzeRisks(String projectId) async =>
+      _risksApi.analyze(projectId, await _projectIdToken());
+
+  Future<List<ProjectRisk>> _createRisksBulk(
+    String projectId,
+    List<RiskDraft> risks,
+  ) async => _risksApi.createBulk(projectId, risks, await _projectIdToken());
+
+  Future<ProjectRisk> _createRisk(String projectId, RiskDraft risk) async =>
+      _risksApi.create(projectId, risk, await _projectIdToken());
+
+  Future<ProjectRisk> _updateRisk(
+    String projectId,
+    String riskId,
+    RiskDraft changes,
+  ) async => _risksApi.update(projectId, riskId, changes, await _projectIdToken());
+
+  Future<void> _deleteRisk(String projectId, String riskId) async =>
+      _risksApi.delete(projectId, riskId, await _projectIdToken());
+
+  Future<List<ProjectSprint>> _loadSprints(String projectId) async =>
+      _sprintsApi.list(projectId, await _projectIdToken());
+
+  Future<ProjectSprint> _createSprint(
+    String projectId,
+    SprintDraft sprint,
+  ) async => _sprintsApi.create(projectId, sprint, await _projectIdToken());
+
+  Future<ProjectSprint> _updateSprint(
+    String projectId,
+    String sprintId,
+    SprintDraft changes,
+  ) async => _sprintsApi.update(
+    projectId,
+    sprintId,
+    changes,
+    await _projectIdToken(),
+  );
+
+  Future<ProjectSprint> _updateSprintStatus(
+    String projectId,
+    String sprintId,
+    String status,
+  ) async => _sprintsApi.updateStatus(
+    projectId,
+    sprintId,
+    status,
+    await _projectIdToken(),
+  );
+
+  Future<void> _deleteSprint(String projectId, String sprintId) async =>
+      _sprintsApi.delete(projectId, sprintId, await _projectIdToken());
+
+  Future<ProjectAnalytics> _loadProjectAnalytics(String projectId) async =>
+      _analyticsApi.getProjectAnalytics(projectId, await _projectIdToken());
+
+  Future<AssistantChatResponse> _sendAssistantMessage(
+    AssistantChatRequest request,
+  ) async => _assistantApi.sendMessage(request, await _projectIdToken());
+
+  Future<UserSettings> _loadSettings() async =>
+      _settingsApi.getSettings(await _projectIdToken());
+
+  Future<UserSettings> _saveSettings(UserSettings settings) async =>
+      _settingsApi.updateSettings(settings, await _projectIdToken());
+
+  Future<List<AppNotification>> _loadNotifications() async =>
+      _settingsApi.listNotifications(await _projectIdToken());
+
+  Future<void> _markNotificationRead(String notificationId) async =>
+      _settingsApi.markNotificationRead(
+        notificationId,
+        await _projectIdToken(),
+      );
+
+  Future<void> _markAllNotificationsRead() async =>
+      _settingsApi.markAllNotificationsRead(await _projectIdToken());
+
+  Future<TeamWorkspace> _loadTeam() async =>
+      _teamApi.getTeam(await _projectIdToken());
+
+  Future<void> _setActiveTeamWorkspace(String workspaceId) async {
+    await _teamApi.setActiveWorkspace(workspaceId, await _projectIdToken());
+  }
+
+  Future<String> _createTeamInvitation(String email) async {
+    final currentUri = Uri.base;
+    if ((currentUri.scheme != 'https' && currentUri.scheme != 'http') ||
+        currentUri.host.isEmpty) {
+      throw const TeamApiException(
+        'Create invitation links from the ProjectFlow web app.',
+      );
+    }
+    final invitation = await _teamApi.createInvitation(
+      email,
+      await _projectIdToken(),
+    );
+    final parameters = Map<String, String>.from(currentUri.queryParameters)
+      ..['workspace_invitation'] = invitation.id
+      ..['workspace_token'] = invitation.token;
+    return currentUri.replace(queryParameters: parameters).toString();
+  }
+
+  Future<void> _cancelTeamInvitation(String invitationId) async {
+    await _teamApi.cancelInvitation(invitationId, await _projectIdToken());
+  }
+
+  Future<void> _removeTeamMember(String memberId) async {
+    await _teamApi.removeMember(memberId, await _projectIdToken());
+  }
+
+  Future<void> _loadDashboardOverview() async {
+    if (!_hasVerifiedUser) return;
+    setState(() {
+      _dashboardLoading = true;
+      _dashboardError = null;
+    });
+    try {
+      final overview = await _dashboardApi.getOverview(await _projectIdToken());
+      if (mounted) setState(() => _dashboardOverview = overview);
+    } on DashboardApiException catch (error) {
+      if (error.requiresSignIn) {
+        _promptSignIn();
+      } else if (mounted) {
+        setState(() => _dashboardError = error.message);
+      }
+    } on ProjectStoreApiException catch (error) {
+      if (error.requiresSignIn) {
+        _promptSignIn();
+      } else if (mounted) {
+        setState(() => _dashboardError = error.message);
+      }
+    } on FormatException catch (error) {
+      if (mounted) setState(() => _dashboardError = error.message);
+    } on Exception catch (error) {
+      if (mounted) {
+        setState(
+          () => _dashboardError = 'Could not load your dashboard: $error',
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _dashboardLoading = false);
+    }
+  }
+
+  Future<void> _enterWorkspace() async {
+    if (_pendingInvitationId != null &&
+        _pendingInvitationToken != null &&
+        _hasVerifiedUser) {
+      try {
+        await _teamApi.acceptInvitation(
+          invitationId: _pendingInvitationId!,
+          token: _pendingInvitationToken!,
+          idToken: await _projectIdToken(),
+        );
+      } on ProjectStoreApiException catch (error) {
+        throw AuthProfileApiException(error.message);
+      } on TeamApiException catch (error) {
+        throw AuthProfileApiException(error.message);
+      }
+    }
+    if (mounted) setState(() => _isAuthenticated = true);
+    if (_hasVerifiedUser) await _loadDashboardOverview();
+  }
+
+  void _enterDemo() {
+    setState(() => _isAuthenticated = true);
+  }
+
+  void _openProject(ProjectPlan plan) {
+    setState(() {
+      _generatedPlan = plan;
+      _screen = 'AI-Generated Project Plan';
+    });
+  }
+
+  void _promptSignIn() {
+    setState(() => _isAuthenticated = false);
+  }
+
+  @override
+  void dispose() {
+    _authProfileApi.close();
+    _dashboardApi.close();
+    _projectStoreApi.close();
+    _requirementsApi.close();
+    _teamApi.close();
+    _userStoriesApi.close();
+    _tasksApi.close();
+    _risksApi.close();
+    _sprintsApi.close();
+    _analyticsApi.close();
+    _assistantApi.close();
+    _settingsApi.close();
+    super.dispose();
+  }
 
   void _selectNavigation(String destination) {
     setState(() => _screen = _screenForNavigation(destination));
+    if (destination == 'Overview') _loadDashboardOverview();
   }
 
   void _navigateToScreen(String destination) {
     setState(() => _screen = destination);
+    if (destination == 'Overview') _loadDashboardOverview();
   }
 
-  Future<void> _generatePlan(ProjectBrief brief) async {
-    final plan = await _planGenerator.generate(brief);
+  Future<void> _generatePlan(
+    ProjectBrief brief,
+    PlannerProgressCallback onProgress,
+  ) async {
+    final plan = _hasVerifiedUser
+        ? await _projectStoreApi.generatePlan(
+            brief,
+            await _projectIdToken(),
+            onProgress: onProgress,
+          )
+        : await _planGenerator.generate(brief);
     if (!mounted) return;
     setState(() {
       _generatedPlan = plan;
@@ -95,7 +540,10 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     if (!_isAuthenticated) {
       return ProjectFlowAuth(
-        onEnter: () => setState(() => _isAuthenticated = true),
+        onEnter: _enterWorkspace,
+        onEnterDemo: _enterDemo,
+        onSaveOnboarding: _saveOnboarding,
+        onCheckOnboarding: _hasCompletedOnboarding,
       );
     }
 
@@ -148,6 +596,56 @@ class _AppShellState extends State<AppShell> {
                         generatedPlan: _generatedPlan,
                         onDestinationSelected: _navigateToScreen,
                         onGeneratePlan: _generatePlan,
+                        hasVerifiedUser: _hasVerifiedUser,
+                        dashboardOverview: _dashboardOverview,
+                        dashboardLoading: _dashboardLoading,
+                        dashboardError: _dashboardError,
+                        onReloadDashboard: _loadDashboardOverview,
+                        onLoadProjects: _loadProjects,
+                        onOpenProject: _openProject,
+                        onSetProjectArchived: _setProjectArchived,
+                        onDeleteProject: _deleteProject,
+                        onResumeProject: _resumeProject,
+                        onSignInRequired: _promptSignIn,
+                        onLoadRequirements: _loadRequirements,
+                        onGenerateRequirementDrafts: _generateRequirementDrafts,
+                        onSaveRequirementDrafts: _saveRequirementDrafts,
+                        onCreateRequirement: _createRequirement,
+                        onUpdateRequirement: _updateRequirement,
+                        onDeleteRequirement: _deleteRequirement,
+                        onLoadUserStories: _loadUserStories,
+                        onGenerateUserStory: _generateUserStory,
+                        onCreateUserStory: _createUserStory,
+                        onUpdateUserStory: _updateUserStory,
+                        onDeleteUserStory: _deleteUserStory,
+                        onLoadTasks: _loadTasks,
+                        onCreateTask: _createTask,
+                        onUpdateTask: _updateTask,
+                        onUpdateTaskStatus: _updateTaskStatus,
+                        onDeleteTask: _deleteTask,
+                        onLoadRisks: _loadRisks,
+                        onAnalyzeRisks: _analyzeRisks,
+                        onCreateRisksBulk: _createRisksBulk,
+                        onCreateRisk: _createRisk,
+                        onUpdateRisk: _updateRisk,
+                        onDeleteRisk: _deleteRisk,
+                        onLoadSprints: _loadSprints,
+                        onCreateSprint: _createSprint,
+                        onUpdateSprint: _updateSprint,
+                        onUpdateSprintStatus: _updateSprintStatus,
+                        onDeleteSprint: _deleteSprint,
+                        onLoadProjectAnalytics: _loadProjectAnalytics,
+                        onSendAssistantMessage: _sendAssistantMessage,
+                        onLoadSettings: _loadSettings,
+                        onSaveSettings: _saveSettings,
+                        onLoadNotifications: _loadNotifications,
+                        onMarkNotificationRead: _markNotificationRead,
+                        onMarkAllNotificationsRead: _markAllNotificationsRead,
+                        onLoadTeam: _loadTeam,
+                        onSetActiveTeamWorkspace: _setActiveTeamWorkspace,
+                        onCreateTeamInvitation: _createTeamInvitation,
+                        onCancelTeamInvitation: _cancelTeamInvitation,
+                        onRemoveTeamMember: _removeTeamMember,
                       ),
                     ),
                   ],
@@ -158,6 +656,56 @@ class _AppShellState extends State<AppShell> {
                   generatedPlan: _generatedPlan,
                   onDestinationSelected: _navigateToScreen,
                   onGeneratePlan: _generatePlan,
+                  hasVerifiedUser: _hasVerifiedUser,
+                  dashboardOverview: _dashboardOverview,
+                  dashboardLoading: _dashboardLoading,
+                  dashboardError: _dashboardError,
+                  onReloadDashboard: _loadDashboardOverview,
+                  onLoadProjects: _loadProjects,
+                  onOpenProject: _openProject,
+                  onSetProjectArchived: _setProjectArchived,
+                  onDeleteProject: _deleteProject,
+                  onResumeProject: _resumeProject,
+                  onSignInRequired: _promptSignIn,
+                  onLoadRequirements: _loadRequirements,
+                  onGenerateRequirementDrafts: _generateRequirementDrafts,
+                  onSaveRequirementDrafts: _saveRequirementDrafts,
+                  onCreateRequirement: _createRequirement,
+                  onUpdateRequirement: _updateRequirement,
+                  onDeleteRequirement: _deleteRequirement,
+                  onLoadUserStories: _loadUserStories,
+                  onGenerateUserStory: _generateUserStory,
+                  onCreateUserStory: _createUserStory,
+                  onUpdateUserStory: _updateUserStory,
+                  onDeleteUserStory: _deleteUserStory,
+                  onLoadTasks: _loadTasks,
+                  onCreateTask: _createTask,
+                  onUpdateTask: _updateTask,
+                  onUpdateTaskStatus: _updateTaskStatus,
+                  onDeleteTask: _deleteTask,
+                  onLoadRisks: _loadRisks,
+                  onAnalyzeRisks: _analyzeRisks,
+                  onCreateRisksBulk: _createRisksBulk,
+                  onCreateRisk: _createRisk,
+                  onUpdateRisk: _updateRisk,
+                  onDeleteRisk: _deleteRisk,
+                  onLoadSprints: _loadSprints,
+                  onCreateSprint: _createSprint,
+                  onUpdateSprint: _updateSprint,
+                  onUpdateSprintStatus: _updateSprintStatus,
+                  onDeleteSprint: _deleteSprint,
+                  onLoadProjectAnalytics: _loadProjectAnalytics,
+                  onSendAssistantMessage: _sendAssistantMessage,
+                  onLoadSettings: _loadSettings,
+                  onSaveSettings: _saveSettings,
+                  onLoadNotifications: _loadNotifications,
+                  onMarkNotificationRead: _markNotificationRead,
+                  onMarkAllNotificationsRead: _markAllNotificationsRead,
+                  onLoadTeam: _loadTeam,
+                  onSetActiveTeamWorkspace: _setActiveTeamWorkspace,
+                  onCreateTeamInvitation: _createTeamInvitation,
+                  onCancelTeamInvitation: _cancelTeamInvitation,
+                  onRemoveTeamMember: _removeTeamMember,
                 ),
         );
       },
@@ -172,13 +720,131 @@ class _MainArea extends StatelessWidget {
     required this.generatedPlan,
     required this.onDestinationSelected,
     required this.onGeneratePlan,
+    required this.hasVerifiedUser,
+    required this.dashboardOverview,
+    required this.dashboardLoading,
+    required this.dashboardError,
+    required this.onReloadDashboard,
+    required this.onSignInRequired,
+    required this.onLoadProjects,
+    required this.onOpenProject,
+    required this.onSetProjectArchived,
+    required this.onDeleteProject,
+    required this.onResumeProject,
+    required this.onLoadRequirements,
+    required this.onGenerateRequirementDrafts,
+    required this.onSaveRequirementDrafts,
+    required this.onCreateRequirement,
+    required this.onUpdateRequirement,
+    required this.onDeleteRequirement,
+    required this.onLoadUserStories,
+    required this.onGenerateUserStory,
+    required this.onCreateUserStory,
+    required this.onUpdateUserStory,
+    required this.onDeleteUserStory,
+    required this.onLoadTasks,
+    required this.onCreateTask,
+    required this.onUpdateTask,
+    required this.onUpdateTaskStatus,
+    required this.onDeleteTask,
+    required this.onLoadRisks,
+    required this.onAnalyzeRisks,
+    required this.onCreateRisksBulk,
+    required this.onCreateRisk,
+    required this.onUpdateRisk,
+    required this.onDeleteRisk,
+    required this.onLoadSprints,
+    required this.onCreateSprint,
+    required this.onUpdateSprint,
+    required this.onUpdateSprintStatus,
+    required this.onDeleteSprint,
+    required this.onLoadProjectAnalytics,
+    required this.onSendAssistantMessage,
+    required this.onLoadSettings,
+    required this.onSaveSettings,
+    required this.onLoadNotifications,
+    required this.onMarkNotificationRead,
+    required this.onMarkAllNotificationsRead,
+    required this.onLoadTeam,
+    required this.onSetActiveTeamWorkspace,
+    required this.onCreateTeamInvitation,
+    required this.onCancelTeamInvitation,
+    required this.onRemoveTeamMember,
   });
 
   final bool isMobile;
   final String screen;
   final ProjectPlan? generatedPlan;
   final ValueChanged<String> onDestinationSelected;
-  final Future<void> Function(ProjectBrief) onGeneratePlan;
+  final Future<void> Function(ProjectBrief, PlannerProgressCallback)
+  onGeneratePlan;
+  final bool hasVerifiedUser;
+  final DashboardOverview? dashboardOverview;
+  final bool dashboardLoading;
+  final String? dashboardError;
+  final Future<void> Function() onReloadDashboard;
+  final VoidCallback onSignInRequired;
+  final Future<List<ProjectPlan>> Function() onLoadProjects;
+  final ValueChanged<ProjectPlan> onOpenProject;
+  final Future<void> Function(String, bool) onSetProjectArchived;
+  final Future<void> Function(String) onDeleteProject;
+  final Future<ProjectPlan> Function(String) onResumeProject;
+  final Future<List<ProjectRequirement>> Function(String) onLoadRequirements;
+  final Future<List<RequirementDraft>> Function(String)
+  onGenerateRequirementDrafts;
+  final Future<List<ProjectRequirement>> Function(
+    String,
+    List<RequirementDraft>,
+  )
+  onSaveRequirementDrafts;
+  final Future<ProjectRequirement> Function(String, RequirementDraft)
+  onCreateRequirement;
+  final Future<ProjectRequirement> Function(
+    String,
+    ProjectRequirement,
+    RequirementDraft,
+  )
+  onUpdateRequirement;
+  final Future<void> Function(String, String) onDeleteRequirement;
+  final Future<List<UserStory>> Function(String) onLoadUserStories;
+  final Future<UserStoryDraft> Function(String, UserStoryGenerateRequest)
+  onGenerateUserStory;
+  final Future<UserStory> Function(String, UserStoryDraft) onCreateUserStory;
+  final Future<UserStory> Function(String, String, UserStoryDraft)
+  onUpdateUserStory;
+  final Future<void> Function(String, String) onDeleteUserStory;
+  final Future<List<ProjectTask>> Function(String) onLoadTasks;
+  final Future<ProjectTask> Function(String, TaskDraft) onCreateTask;
+  final Future<ProjectTask> Function(String, String, TaskDraft) onUpdateTask;
+  final Future<ProjectTask> Function(String, String, String) onUpdateTaskStatus;
+  final Future<void> Function(String, String) onDeleteTask;
+  final Future<List<ProjectRisk>> Function(String) onLoadRisks;
+  final Future<RiskAnalysisResult> Function(String) onAnalyzeRisks;
+  final Future<List<ProjectRisk>> Function(String, List<RiskDraft>)
+  onCreateRisksBulk;
+  final Future<ProjectRisk> Function(String, RiskDraft) onCreateRisk;
+  final Future<ProjectRisk> Function(String, String, RiskDraft) onUpdateRisk;
+  final Future<void> Function(String, String) onDeleteRisk;
+  final Future<List<ProjectSprint>> Function(String) onLoadSprints;
+  final Future<ProjectSprint> Function(String, SprintDraft) onCreateSprint;
+  final Future<ProjectSprint> Function(String, String, SprintDraft)
+  onUpdateSprint;
+  final Future<ProjectSprint> Function(String, String, String)
+  onUpdateSprintStatus;
+  final Future<void> Function(String, String) onDeleteSprint;
+  final Future<ProjectAnalytics> Function(String) onLoadProjectAnalytics;
+  final Future<AssistantChatResponse> Function(AssistantChatRequest)
+  onSendAssistantMessage;
+  final Future<UserSettings> Function() onLoadSettings;
+  final Future<UserSettings> Function(UserSettings) onSaveSettings;
+  final Future<List<AppNotification>> Function() onLoadNotifications;
+  final Future<void> Function(String) onMarkNotificationRead;
+  final Future<void> Function() onMarkAllNotificationsRead;
+  final Future<TeamWorkspace> Function() onLoadTeam;
+  final Future<void> Function(String) onSetActiveTeamWorkspace;
+  final Future<String> Function(String) onCreateTeamInvitation;
+  final Future<void> Function(String) onCancelTeamInvitation;
+  final Future<void> Function(String) onRemoveTeamMember;
 
   @override
   Widget build(BuildContext context) {
@@ -204,6 +870,12 @@ class _MainArea extends StatelessWidget {
                     ? _Dashboard(
                         isMobile: isMobile,
                         onDestinationSelected: onDestinationSelected,
+                        signedIn: hasVerifiedUser,
+                        overview: dashboardOverview,
+                        isLoading: dashboardLoading,
+                        errorMessage: dashboardError,
+                        onRetry: onReloadDashboard,
+                        onSignInRequired: onSignInRequired,
                       )
                     : ProjectFlowScreens.build(
                         screen,
@@ -211,6 +883,53 @@ class _MainArea extends StatelessWidget {
                         onNavigate: onDestinationSelected,
                         generatedPlan: generatedPlan,
                         onGeneratePlan: onGeneratePlan,
+                        hasVerifiedUser: hasVerifiedUser,
+                        onLoadProjects: onLoadProjects,
+                        onOpenProject: onOpenProject,
+                        onSetProjectArchived: onSetProjectArchived,
+                        onDeleteProject: onDeleteProject,
+                        onResumeProject: onResumeProject,
+                        onSignInRequired: onSignInRequired,
+                        onLoadRequirements: onLoadRequirements,
+                        onGenerateRequirementDrafts:
+                            onGenerateRequirementDrafts,
+                        onSaveRequirementDrafts: onSaveRequirementDrafts,
+                        onCreateRequirement: onCreateRequirement,
+                        onUpdateRequirement: onUpdateRequirement,
+                        onDeleteRequirement: onDeleteRequirement,
+                        onLoadUserStories: onLoadUserStories,
+                        onGenerateUserStory: onGenerateUserStory,
+                        onCreateUserStory: onCreateUserStory,
+                        onUpdateUserStory: onUpdateUserStory,
+                        onDeleteUserStory: onDeleteUserStory,
+                        onLoadTasks: onLoadTasks,
+                        onCreateTask: onCreateTask,
+                        onUpdateTask: onUpdateTask,
+                        onUpdateTaskStatus: onUpdateTaskStatus,
+                        onDeleteTask: onDeleteTask,
+                        onLoadRisks: onLoadRisks,
+                        onAnalyzeRisks: onAnalyzeRisks,
+                        onCreateRisksBulk: onCreateRisksBulk,
+                        onCreateRisk: onCreateRisk,
+                        onUpdateRisk: onUpdateRisk,
+                        onDeleteRisk: onDeleteRisk,
+                        onLoadSprints: onLoadSprints,
+                        onCreateSprint: onCreateSprint,
+                        onUpdateSprint: onUpdateSprint,
+                        onUpdateSprintStatus: onUpdateSprintStatus,
+                        onDeleteSprint: onDeleteSprint,
+                        onLoadProjectAnalytics: onLoadProjectAnalytics,
+                        onSendAssistantMessage: onSendAssistantMessage,
+                        onLoadSettings: onLoadSettings,
+                        onSaveSettings: onSaveSettings,
+                        onLoadNotifications: onLoadNotifications,
+                        onMarkNotificationRead: onMarkNotificationRead,
+                        onMarkAllNotificationsRead: onMarkAllNotificationsRead,
+                        onLoadTeam: onLoadTeam,
+                        onSetActiveTeamWorkspace: onSetActiveTeamWorkspace,
+                        onCreateTeamInvitation: onCreateTeamInvitation,
+                        onCancelTeamInvitation: onCancelTeamInvitation,
+                        onRemoveTeamMember: onRemoveTeamMember,
                       ),
               ),
             ),
@@ -825,39 +1544,40 @@ class _PageHeader extends StatelessWidget {
 }
 
 class _StatsGrid extends StatelessWidget {
-  const _StatsGrid({required this.isMobile});
+  const _StatsGrid({required this.isMobile, required this.overview});
 
   final bool isMobile;
+  final DashboardOverview overview;
 
   @override
   Widget build(BuildContext context) {
     final stats = <_StatData>[
-      const _StatData(
+      _StatData(
         label: 'Total projects',
-        value: '12',
-        delta: '+2 this month',
+        value: '${overview.totalProjects}',
+        delta: 'all workspaces',
         icon: Icons.folder_open_outlined,
         color: _purple,
       ),
-      const _StatData(
+      _StatData(
         label: 'Active projects',
-        value: '08',
-        delta: '+12.5%',
+        value: '${overview.activeProjects}',
+        delta: 'in progress',
         icon: Icons.sync_rounded,
         color: _cyan,
       ),
-      const _StatData(
-        label: 'Tasks completed',
-        value: '247',
-        delta: '+18.2%',
+      _StatData(
+        label: 'Completed projects',
+        value: '${overview.completedProjects}',
+        delta: 'complete',
         icon: Icons.check_rounded,
         color: _green,
       ),
-      const _StatData(
-        label: 'Pending tasks',
-        value: '36',
-        delta: '8 due soon',
-        icon: Icons.schedule_rounded,
+      _StatData(
+        label: 'Archived projects',
+        value: '${overview.archivedProjects}',
+        delta: 'archived',
+        icon: Icons.archive_outlined,
         color: _amber,
       ),
     ];
@@ -963,676 +1683,6 @@ class _StatCard extends StatelessWidget {
   }
 }
 
-class _DashboardCards extends StatelessWidget {
-  const _DashboardCards({
-    required this.isMobile,
-    required this.onDestinationSelected,
-  });
-
-  final bool isMobile;
-  final ValueChanged<String> onDestinationSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        if (width < 600) {
-          return Column(
-            children: [
-              _ProjectProgressCard(),
-              const SizedBox(height: 10),
-              _ActiveProjectsCard(
-                onViewAll: () => onDestinationSelected('My Projects'),
-              ),
-              const SizedBox(height: 10),
-              _RecentActivityCard(),
-              const SizedBox(height: 10),
-              _CurrentSprintCard(
-                onViewSprint: () => onDestinationSelected('Sprint Dashboard'),
-              ),
-            ],
-          );
-        }
-
-        const gap = 14.0;
-        if (width < 1050) {
-          final halfWidth = (width - gap) / 2;
-          return Wrap(
-            spacing: gap,
-            runSpacing: gap,
-            children: [
-              SizedBox(width: width, child: _ProjectProgressCard()),
-              SizedBox(width: halfWidth, child: const _ProjectHealthCard()),
-              SizedBox(width: halfWidth, child: _RecentActivityCard()),
-              SizedBox(
-                width: width,
-                child: _ActiveProjectsCard(
-                  onViewAll: () => onDestinationSelected('My Projects'),
-                ),
-              ),
-              SizedBox(
-                width: width,
-                child: _CurrentSprintCard(
-                  onViewSprint: () => onDestinationSelected('Sprint Dashboard'),
-                ),
-              ),
-            ],
-          );
-        }
-
-        final unitWidth = (width - (gap * 2)) / 2.85;
-        final twoColumnWidth = (unitWidth * 2) + gap;
-        final oneColumnWidth = unitWidth * 0.85;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            SizedBox(width: twoColumnWidth, child: _ProjectProgressCard()),
-            SizedBox(width: oneColumnWidth, child: const _ProjectHealthCard()),
-            SizedBox(
-              width: twoColumnWidth,
-              child: _ActiveProjectsCard(
-                onViewAll: () => onDestinationSelected('My Projects'),
-              ),
-            ),
-            SizedBox(width: oneColumnWidth, child: _RecentActivityCard()),
-            SizedBox(
-              width: width,
-              child: _CurrentSprintCard(
-                onViewSprint: () => onDestinationSelected('Sprint Dashboard'),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _ProjectProgressCard extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const _PanelHeading(
-            title: 'Project progress',
-            subtitle: 'Tasks completed across all projects',
-            trailing: _PeriodSelector(),
-          ),
-          const SizedBox(height: 15),
-          const Row(
-            children: [
-              Text(
-                '1,284',
-                style: TextStyle(
-                  fontSize: 23,
-                  height: 1,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              SizedBox(width: 9),
-              _StatusBadge(label: '+16.8%', color: _green),
-            ],
-          ),
-          const SizedBox(height: 12),
-          const SizedBox(height: 140, child: _ProgressChart()),
-          const SizedBox(height: 12),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _ChartLabel('May 1'),
-              _ChartLabel('May 7'),
-              _ChartLabel('May 14'),
-              _ChartLabel('May 21'),
-              _ChartLabel('May 28'),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProgressChart extends StatelessWidget {
-  const _ProgressChart();
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const SizedBox(
-          width: 24,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              _ChartLabel('100'),
-              _ChartLabel('75'),
-              _ChartLabel('50'),
-              _ChartLabel('25'),
-              _ChartLabel('0'),
-            ],
-          ),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: CustomPaint(
-            painter: _ProgressChartPainter(),
-            child: const SizedBox.expand(),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ProgressChartPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final gridPaint = Paint()
-      ..color = const Color(0x1A94A3B8)
-      ..strokeWidth = 1;
-    for (var index = 0; index <= 4; index++) {
-      final y = size.height * index / 4;
-      canvas.drawLine(Offset(0, y), Offset(size.width, y), gridPaint);
-    }
-
-    final line = Path()
-      ..moveTo(0, size.height * 0.82)
-      ..cubicTo(
-        size.width * 0.08,
-        size.height * 0.76,
-        size.width * 0.12,
-        size.height * 0.48,
-        size.width * 0.19,
-        size.height * 0.55,
-      )
-      ..cubicTo(
-        size.width * 0.3,
-        size.height * 0.68,
-        size.width * 0.33,
-        size.height * 0.67,
-        size.width * 0.38,
-        size.height * 0.4,
-      )
-      ..cubicTo(
-        size.width * 0.47,
-        size.height * 0.25,
-        size.width * 0.49,
-        size.height * 0.62,
-        size.width * 0.57,
-        size.height * 0.3,
-      )
-      ..cubicTo(
-        size.width * 0.66,
-        size.height * 0.17,
-        size.width * 0.7,
-        size.height * 0.49,
-        size.width * 0.76,
-        size.height * 0.22,
-      )
-      ..cubicTo(
-        size.width * 0.85,
-        size.height * 0.04,
-        size.width * 0.9,
-        size.height * 0.39,
-        size.width,
-        size.height * 0.08,
-      );
-
-    final area = Path.from(line)
-      ..lineTo(size.width, size.height)
-      ..lineTo(0, size.height)
-      ..close();
-    final fillPaint = Paint()
-      ..shader = const LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color(0x558B5CF6), Color(0x008B5CF6)],
-      ).createShader(Offset.zero & size);
-    canvas.drawPath(area, fillPaint);
-    canvas.drawPath(
-      line,
-      Paint()
-        ..color = _purple
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2.5
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant _ProgressChartPainter oldDelegate) => false;
-}
-
-class _ProjectHealthCard extends StatelessWidget {
-  const _ProjectHealthCard();
-
-  @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const _PanelHeading(
-            title: 'Project health',
-            subtitle: 'Overall portfolio score',
-            trailing: Icon(Icons.more_horiz, size: 18, color: _muted),
-          ),
-          const SizedBox(height: 14),
-          Center(
-            child: SizedBox(
-              width: 150,
-              height: 150,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  SizedBox(
-                    width: 150,
-                    height: 150,
-                    child: CircularProgressIndicator(
-                      value: 0.86,
-                      strokeWidth: 8,
-                      strokeCap: StrokeCap.round,
-                      backgroundColor: const Color(0xFF252A43),
-                      valueColor: const AlwaysStoppedAnimation(_purple),
-                    ),
-                  ),
-                  const Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        '86',
-                        style: TextStyle(
-                          fontSize: 28,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      SizedBox(height: 3),
-                      Text(
-                        'Excellent',
-                        style: TextStyle(color: Color(0xFF34D399), fontSize: 8),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          const Divider(color: _cardBorder, height: 1),
-          const SizedBox(height: 12),
-          const Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              _HealthLegend(color: _green, label: 'On track', count: '8'),
-              _HealthLegend(color: _amber, label: 'At risk', count: '3'),
-              _HealthLegend(color: _red, label: 'Delayed', count: '1'),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ActiveProjectsCard extends StatelessWidget {
-  const _ActiveProjectsCard({required this.onViewAll});
-
-  final VoidCallback onViewAll;
-
-  static const projects = <_ProjectData>[
-    _ProjectData(
-      name: 'ProjectFlow Mobile App',
-      category: 'Product',
-      progress: 78,
-      dueDate: 'Jun 24',
-      initials: 'SK',
-      color: _purple,
-    ),
-    _ProjectData(
-      name: 'Customer Portal 2.0',
-      category: 'Engineering',
-      progress: 62,
-      dueDate: 'Jul 08',
-      initials: 'DM',
-      color: _cyan,
-    ),
-    _ProjectData(
-      name: 'AI Analytics Engine',
-      category: 'AI / ML',
-      progress: 46,
-      dueDate: 'Aug 18',
-      initials: 'MR',
-      color: _pink,
-    ),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        children: [
-          _PanelHeading(
-            title: 'Active projects',
-            subtitle: 'Your highest priority work',
-            trailing: TextButton.icon(
-              onPressed: onViewAll,
-              iconAlignment: IconAlignment.end,
-              icon: const Icon(Icons.chevron_right, size: 15),
-              label: const Text('View all'),
-              style: TextButton.styleFrom(
-                foregroundColor: const Color(0xFFA78BFA),
-                padding: EdgeInsets.zero,
-                textStyle: const TextStyle(fontSize: 9),
-              ),
-            ),
-          ),
-          const SizedBox(height: 8),
-          for (var index = 0; index < projects.length; index++)
-            _ProjectRow(
-              data: projects[index],
-              showDivider: index < projects.length - 1,
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ProjectRow extends StatelessWidget {
-  const _ProjectRow({required this.data, required this.showDivider});
-
-  final _ProjectData data;
-  final bool showDivider;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        border: showDivider
-            ? const Border(bottom: BorderSide(color: Color(0x1494A3B8)))
-            : null,
-      ),
-      child: Row(
-        children: [
-          _ProjectFolderIcon(color: data.color),
-          const SizedBox(width: 10),
-          Expanded(
-            flex: 3,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  data.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 9,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  data.category,
-                  style: const TextStyle(color: _muted, fontSize: 8),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            flex: 2,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text('${data.progress}%', style: const TextStyle(fontSize: 8)),
-                const SizedBox(height: 5),
-                _ProgressBar(value: data.progress / 100),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          if (MediaQuery.sizeOf(context).width >= 800) ...[
-            const Icon(Icons.calendar_today_outlined, size: 12, color: _muted),
-            const SizedBox(width: 4),
-            Text(
-              data.dueDate,
-              style: const TextStyle(color: _muted, fontSize: 8),
-            ),
-            const SizedBox(width: 10),
-            _Avatar(name: data.initials, size: 25, color: data.color),
-          ],
-        ],
-      ),
-    );
-  }
-}
-
-class _RecentActivityCard extends StatelessWidget {
-  const _RecentActivityCard();
-
-  static const activities = <_ActivityData>[
-    _ActivityData(
-      initials: 'SK',
-      title: 'Sarah completed “Design system audit”',
-      time: '12 min ago',
-      color: _green,
-    ),
-    _ActivityData(
-      initials: 'DM',
-      title: 'David created 4 tasks in Mobile App',
-      time: '38 min ago',
-      color: _cyan,
-    ),
-    _ActivityData(
-      initials: 'AI',
-      title: 'AI detected a new schedule risk',
-      time: '1 hour ago',
-      color: _purple,
-    ),
-    _ActivityData(
-      initials: 'MR',
-      title: 'Maya approved Sprint 24 plan',
-      time: '2 hours ago',
-      color: _pink,
-    ),
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const _PanelHeading(
-            title: 'Recent activity',
-            subtitle: 'Latest team updates',
-          ),
-          const SizedBox(height: 6),
-          for (var index = 0; index < activities.length; index++)
-            _ActivityRow(
-              data: activities[index],
-              showDivider: index < activities.length - 1,
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class _ActivityRow extends StatelessWidget {
-  const _ActivityRow({required this.data, required this.showDivider});
-
-  final _ActivityData data;
-  final bool showDivider;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 11),
-      decoration: BoxDecoration(
-        border: showDivider
-            ? const Border(bottom: BorderSide(color: Color(0x1494A3B8)))
-            : null,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          _Avatar(name: data.initials, size: 25, color: data.color),
-          const SizedBox(width: 9),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  data.title,
-                  style: const TextStyle(fontSize: 8, height: 1.45),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  data.time,
-                  style: const TextStyle(color: _muted, fontSize: 7),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CurrentSprintCard extends StatelessWidget {
-  const _CurrentSprintCard({required this.onViewSprint});
-
-  final VoidCallback onViewSprint;
-
-  @override
-  Widget build(BuildContext context) {
-    final compact = MediaQuery.sizeOf(context).width < 600;
-    return _Panel(
-      padding: const EdgeInsets.all(18),
-      gradient: const LinearGradient(
-        colors: [Color(0xFF282044), _surface],
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-      ),
-      child: compact
-          ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const _SprintInfo(),
-                const SizedBox(height: 18),
-                const _SprintMetrics(),
-                const SizedBox(height: 16),
-                _SecondaryButton(label: 'View sprint', onPressed: onViewSprint),
-              ],
-            )
-          : Row(
-              children: [
-                const Expanded(flex: 4, child: _SprintInfo()),
-                const Expanded(flex: 5, child: _SprintMetrics()),
-                _SecondaryButton(label: 'View sprint', onPressed: onViewSprint),
-              ],
-            ),
-    );
-  }
-}
-
-class _SprintInfo extends StatelessWidget {
-  const _SprintInfo();
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        const Text(
-          'CURRENT SPRINT',
-          style: TextStyle(
-            color: Color(0xFFA78BFA),
-            fontSize: 7,
-            letterSpacing: 1,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 6),
-        const Text(
-          'Sprint 24 — Core Experience',
-          style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 5),
-        const Text(
-          'May 13 – May 27 · 6 days remaining',
-          style: TextStyle(color: _muted, fontSize: 8),
-        ),
-        const SizedBox(height: 9),
-        const Row(
-          children: [
-            _Avatar(name: 'SK', size: 25),
-            _Avatar(name: 'DM', size: 25, color: _cyan),
-            _Avatar(name: 'MR', size: 25, color: _pink),
-            _Avatar(name: 'AT', size: 25, color: _green),
-            SizedBox(width: 3),
-            _MoreAvatarCount(),
-          ],
-        ),
-      ],
-    );
-  }
-}
-
-class _SprintMetrics extends StatelessWidget {
-  const _SprintMetrics();
-
-  @override
-  Widget build(BuildContext context) {
-    const metrics = [
-      ('68%', 'Progress'),
-      ('41/60', 'Story points'),
-      ('18', 'Tasks left'),
-    ];
-    return Row(
-      children: [
-        for (final metric in metrics)
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    metric.$1,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    metric.$2,
-                    style: const TextStyle(color: _muted, fontSize: 8),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
-    );
-  }
-}
-
 class _PanelHeading extends StatelessWidget {
   const _PanelHeading({
     required this.title,
@@ -1674,141 +1724,10 @@ class _PanelHeading extends StatelessWidget {
   }
 }
 
-class _PeriodSelector extends StatelessWidget {
-  const _PeriodSelector();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-      decoration: BoxDecoration(
-        color: _surface,
-        border: Border.all(color: _cardBorder),
-        borderRadius: BorderRadius.circular(7),
-      ),
-      child: const Row(
-        children: [
-          Text('Last 30 days', style: TextStyle(fontSize: 9)),
-          SizedBox(width: 4),
-          Icon(Icons.keyboard_arrow_down, size: 13, color: _muted),
-        ],
-      ),
-    );
-  }
-}
-
-class _StatusBadge extends StatelessWidget {
-  const _StatusBadge({required this.label, required this.color});
-
-  final String label;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.08),
-        border: Border.all(color: color.withValues(alpha: 0.14)),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 4,
-            height: 4,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          const SizedBox(width: 5),
-          Text(
-            label,
-            style: TextStyle(
-              color: color,
-              fontSize: 7,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _HealthLegend extends StatelessWidget {
-  const _HealthLegend({
-    required this.color,
-    required this.label,
-    required this.count,
-  });
-
-  final Color color;
-  final String label;
-  final String count;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Container(
-          width: 5,
-          height: 5,
-          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-        ),
-        const SizedBox(width: 4),
-        Text(label, style: const TextStyle(color: _muted, fontSize: 8)),
-        const SizedBox(width: 3),
-        Text(count, style: const TextStyle(color: _foreground, fontSize: 8)),
-      ],
-    );
-  }
-}
-
-class _ProjectFolderIcon extends StatelessWidget {
-  const _ProjectFolderIcon({required this.color});
-
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 34,
-      height: 34,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(9),
-      ),
-      child: Icon(Icons.folder_outlined, color: color, size: 18),
-    );
-  }
-}
-
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.value});
-
-  final double value;
-
-  @override
-  Widget build(BuildContext context) {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(5),
-      child: LinearProgressIndicator(
-        value: value,
-        minHeight: 4,
-        backgroundColor: const Color(0xFF262B43),
-        valueColor: const AlwaysStoppedAnimation(_purple),
-      ),
-    );
-  }
-}
-
 class _Avatar extends StatelessWidget {
-  const _Avatar({required this.name, this.size = 31, this.color = _purple});
+  const _Avatar({required this.name});
 
   final String name;
-  final double size;
-  final Color color;
 
   String get initials {
     final parts = name.trim().split(RegExp(r'\s+'));
@@ -1817,13 +1736,14 @@ class _Avatar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const size = 31.0;
     return Container(
       width: size,
       height: size,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors: [color, Color.lerp(color, _indigo, 0.6)!],
+          colors: [_purple, Color.lerp(_purple, _indigo, 0.6)!],
         ),
         shape: BoxShape.circle,
         border: Border.all(color: _card, width: 2),
@@ -1835,28 +1755,6 @@ class _Avatar extends StatelessWidget {
           fontSize: size < 28 ? 7 : 8,
           fontWeight: FontWeight.w700,
         ),
-      ),
-    );
-  }
-}
-
-class _MoreAvatarCount extends StatelessWidget {
-  const _MoreAvatarCount();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 25,
-      height: 25,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: const Color(0xFF262B43),
-        shape: BoxShape.circle,
-        border: Border.all(color: _card, width: 2),
-      ),
-      child: const Text(
-        '+4',
-        style: TextStyle(fontSize: 7, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -2007,15 +1905,10 @@ class _SecondaryButton extends StatelessWidget {
 }
 
 class _Panel extends StatelessWidget {
-  const _Panel({
-    required this.child,
-    this.padding = const EdgeInsets.all(18),
-    this.gradient,
-  });
+  const _Panel({required this.child, this.padding = const EdgeInsets.all(18)});
 
   final Widget child;
   final EdgeInsetsGeometry padding;
-  final Gradient? gradient;
 
   @override
   Widget build(BuildContext context) {
@@ -2023,7 +1916,6 @@ class _Panel extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: _card,
-        gradient: gradient,
         border: Border.all(color: _cardBorder),
         borderRadius: BorderRadius.circular(13),
         boxShadow: const [
@@ -2105,20 +1997,6 @@ class _MobileNavigation extends StatelessWidget {
   }
 }
 
-class _ChartLabel extends StatelessWidget {
-  const _ChartLabel(this.text);
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Text(
-      text,
-      style: const TextStyle(color: Color(0xFF536077), fontSize: 7),
-    );
-  }
-}
-
 class _NavigationItem {
   const _NavigationItem(this.title, this.icon);
 
@@ -2139,37 +2017,5 @@ class _StatData {
   final String value;
   final String delta;
   final IconData icon;
-  final Color color;
-}
-
-class _ProjectData {
-  const _ProjectData({
-    required this.name,
-    required this.category,
-    required this.progress,
-    required this.dueDate,
-    required this.initials,
-    required this.color,
-  });
-
-  final String name;
-  final String category;
-  final int progress;
-  final String dueDate;
-  final String initials;
-  final Color color;
-}
-
-class _ActivityData {
-  const _ActivityData({
-    required this.initials,
-    required this.title,
-    required this.time,
-    required this.color,
-  });
-
-  final String initials;
-  final String title;
-  final String time;
   final Color color;
 }

@@ -45,5 +45,13 @@ app.*.map.json
 /android/app/release
 /android/app/google-services.json
 
+# Local backend configuration and credentials
+.env
+backend/.venv/
+backend/secrets/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
 # Widget Preview related
 .widget_preview/

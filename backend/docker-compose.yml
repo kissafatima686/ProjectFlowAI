@@ -1,0 +1,54 @@
+services:
+  api-gateway:
+    build: .
+    command: uvicorn gateway.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - auth-service
+      - team-service
+      - planner-service
+      - delivery-service
+      - intelligence-service
+
+  auth-service:
+    build: .
+    command: uvicorn services.auth_service.main:app --host 0.0.0.0 --port 8001
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+
+  team-service:
+    build: .
+    command: uvicorn services.team_service.main:app --host 0.0.0.0 --port 8002
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+
+  planner-service:
+    build: .
+    command: uvicorn services.planner_service.main:app --host 0.0.0.0 --port 8003
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+
+  delivery-service:
+    build: .
+    command: uvicorn services.delivery_service.main:app --host 0.0.0.0 --port 8004
+    ports:
+      - "8004:8004"
+    env_file:
+      - .env
+
+  intelligence-service:
+    build: .
+    command: uvicorn services.intelligence_service.main:app --host 0.0.0.0 --port 8005
+    ports:
+      - "8005:8005"
+    env_file:
+      - .env

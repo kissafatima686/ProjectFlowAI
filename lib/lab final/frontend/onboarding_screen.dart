@@ -4,14 +4,26 @@ class _OnboardingPage extends StatelessWidget {
   const _OnboardingPage({
     required this.step,
     required this.selectedRole,
+    required this.teamSize,
+    required this.workspaceNameController,
+    required this.organizationNameController,
+    required this.workspaceFormKey,
+    required this.isSaving,
     required this.onRoleSelected,
+    required this.onTeamSizeChanged,
     required this.onBack,
     required this.onContinue,
   });
 
   final int step;
   final String selectedRole;
+  final String teamSize;
+  final TextEditingController workspaceNameController;
+  final TextEditingController organizationNameController;
+  final GlobalKey<FormState> workspaceFormKey;
+  final bool isSaving;
   final ValueChanged<String> onRoleSelected;
+  final ValueChanged<String?> onTeamSizeChanged;
   final VoidCallback onBack;
   final VoidCallback onContinue;
 
@@ -54,7 +66,13 @@ class _OnboardingPage extends StatelessWidget {
                     child: _OnboardingCard(
                       step: step,
                       selectedRole: selectedRole,
+                      teamSize: teamSize,
+                      workspaceNameController: workspaceNameController,
+                      organizationNameController: organizationNameController,
+                      workspaceFormKey: workspaceFormKey,
+                      isSaving: isSaving,
                       onRoleSelected: onRoleSelected,
+                      onTeamSizeChanged: onTeamSizeChanged,
                       onBack: onBack,
                       onContinue: onContinue,
                     ),
@@ -73,14 +91,26 @@ class _OnboardingCard extends StatelessWidget {
   const _OnboardingCard({
     required this.step,
     required this.selectedRole,
+    required this.teamSize,
+    required this.workspaceNameController,
+    required this.organizationNameController,
+    required this.workspaceFormKey,
+    required this.isSaving,
     required this.onRoleSelected,
+    required this.onTeamSizeChanged,
     required this.onBack,
     required this.onContinue,
   });
 
   final int step;
   final String selectedRole;
+  final String teamSize;
+  final TextEditingController workspaceNameController;
+  final TextEditingController organizationNameController;
+  final GlobalKey<FormState> workspaceFormKey;
+  final bool isSaving;
   final ValueChanged<String> onRoleSelected;
+  final ValueChanged<String?> onTeamSizeChanged;
   final VoidCallback onBack;
   final VoidCallback onContinue;
 
@@ -97,16 +127,22 @@ class _OnboardingCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (step == 1)
-            _WelcomeStep()
+            const _WelcomeStep()
           else if (step == 2)
-            _WorkspaceStep()
+            _WorkspaceStep(
+              formKey: workspaceFormKey,
+              workspaceNameController: workspaceNameController,
+              organizationNameController: organizationNameController,
+              teamSize: teamSize,
+              onTeamSizeChanged: onTeamSizeChanged,
+            )
           else if (step == 3)
             _RoleStep(
               selectedRole: selectedRole,
               onRoleSelected: onRoleSelected,
             )
           else
-            _InviteStep(),
+            const _InviteStep(),
           const SizedBox(height: 25),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -122,9 +158,13 @@ class _OnboardingCard extends StatelessWidget {
               else
                 const SizedBox(width: 70),
               _AuthButton(
-                label: step == 4 ? 'Enter workspace' : 'Continue',
+                label: isSaving
+                    ? 'Saving workspace...'
+                    : step == 4
+                    ? 'Enter workspace'
+                    : 'Continue',
                 icon: Icons.arrow_forward,
-                onPressed: onContinue,
+                onPressed: isSaving ? null : onContinue,
               ),
             ],
           ),
@@ -135,6 +175,8 @@ class _OnboardingCard extends StatelessWidget {
 }
 
 class _WelcomeStep extends StatelessWidget {
+  const _WelcomeStep();
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -174,36 +216,67 @@ class _WelcomeStep extends StatelessWidget {
 }
 
 class _WorkspaceStep extends StatelessWidget {
+  const _WorkspaceStep({
+    required this.formKey,
+    required this.workspaceNameController,
+    required this.organizationNameController,
+    required this.teamSize,
+    required this.onTeamSizeChanged,
+  });
+
+  final GlobalKey<FormState> formKey;
+  final TextEditingController workspaceNameController;
+  final TextEditingController organizationNameController;
+  final String teamSize;
+  final ValueChanged<String?> onTeamSizeChanged;
+
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text(
-          'Create your workspace',
-          textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Set up a home for your team and projects.',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: _authMuted, fontSize: 10),
-        ),
-        const SizedBox(height: 20),
-        const Center(child: _WorkspaceAvatar()),
-        const _AuthField(label: 'WORKSPACE NAME', hint: 'PixelForge Labs'),
-        const _AuthField(
-          label: 'ORGANIZATION NAME',
-          hint: 'PixelForge Technologies',
-        ),
-        const _AuthDropdown(
-          label: 'TEAM SIZE',
-          value: '6–10 people',
-          values: ['6–10 people', '11–25 people'],
-        ),
-      ],
+    return Form(
+      key: formKey,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Text(
+            'Create your workspace',
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Set up a home for your team and projects.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: _authMuted, fontSize: 10),
+          ),
+          const SizedBox(height: 20),
+          const Center(child: _WorkspaceAvatar()),
+          _AuthField(
+            label: 'WORKSPACE NAME',
+            hint: 'PixelForge Labs',
+            controller: workspaceNameController,
+            validator: _requiredWorkspaceField,
+          ),
+          _AuthField(
+            label: 'ORGANIZATION NAME',
+            hint: 'PixelForge Technologies',
+            controller: organizationNameController,
+            validator: _requiredWorkspaceField,
+          ),
+          _AuthDropdown(
+            label: 'TEAM SIZE',
+            value: teamSize,
+            values: ['6–10 people', '11–25 people'],
+            onChanged: onTeamSizeChanged,
+          ),
+        ],
+      ),
     );
+  }
+
+  String? _requiredWorkspaceField(String? value) {
+    if (value == null || value.trim().isEmpty) return 'This field is required.';
+    if (value.trim().length > 120) return 'Use 120 characters or fewer.';
+    return null;
   }
 }
 
@@ -282,75 +355,26 @@ class _RoleStep extends StatelessWidget {
   }
 }
 
-class _InviteStep extends StatefulWidget {
-  @override
-  State<_InviteStep> createState() => _InviteStepState();
-}
-
-class _InviteStepState extends State<_InviteStep> {
-  final _controller = TextEditingController();
-  final List<String> _invites = [
-    'Sarah Kim · sarah@pixelforge.io',
-    'David Morgan · david@pixelforge.io',
-  ];
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _addInvite() {
-    final email = _controller.text.trim();
-    if (email.isEmpty) return;
-    setState(() {
-      _invites.add(email);
-      _controller.clear();
-    });
-  }
+class _InviteStep extends StatelessWidget {
+  const _InviteStep();
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return const Column(
       children: [
-        const Text(
-          'Bring your team along',
+        Icon(Icons.group_add_outlined, color: Color(0xFFA78BFA), size: 38),
+        SizedBox(height: 18),
+        Text(
+          'Invite your team later',
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 23, fontWeight: FontWeight.w700),
         ),
-        const SizedBox(height: 8),
-        const Text(
-          'Invite collaborators now, or add them later from workspace settings.',
+        SizedBox(height: 8),
+        Text(
+          'Team invitations are not enabled yet. You can finish setting up your workspace now.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: _authMuted, fontSize: 10),
+          style: TextStyle(color: _authMuted, fontSize: 10, height: 1.6),
         ),
-        const SizedBox(height: 22),
-        Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: _controller,
-                style: const TextStyle(fontSize: 9),
-                decoration: const InputDecoration(
-                  hintText: 'teammate@company.com',
-                  isDense: true,
-                ),
-              ),
-            ),
-            const SizedBox(width: 7),
-            _AuthButton(label: 'Add', icon: Icons.add, onPressed: _addInvite),
-          ],
-        ),
-        const SizedBox(height: 14),
-        for (final invite in _invites)
-          ListTile(
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            leading: const _TinyAvatar('SK'),
-            title: Text(invite, style: const TextStyle(fontSize: 8)),
-            trailing: const _AuthBadge('INVITE READY'),
-          ),
       ],
     );
   }
@@ -363,6 +387,7 @@ class _AuthField extends StatelessWidget {
     this.controller,
     this.obscure = false,
     this.keyboardType,
+    this.validator,
   });
 
   final String label;
@@ -370,6 +395,7 @@ class _AuthField extends StatelessWidget {
   final TextEditingController? controller;
   final bool obscure;
   final TextInputType? keyboardType;
+  final String? Function(String?)? validator;
 
   @override
   Widget build(BuildContext context) {
@@ -388,10 +414,11 @@ class _AuthField extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          TextField(
+          TextFormField(
             controller: controller,
             obscureText: obscure,
             keyboardType: keyboardType,
+            validator: validator,
             style: const TextStyle(fontSize: 10),
             decoration: InputDecoration(
               hintText: hint,
@@ -423,11 +450,13 @@ class _AuthDropdown extends StatelessWidget {
     required this.label,
     required this.value,
     required this.values,
+    required this.onChanged,
   });
 
   final String label;
   final String value;
   final List<String> values;
+  final ValueChanged<String?> onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -452,7 +481,7 @@ class _AuthDropdown extends StatelessWidget {
               for (final item in values)
                 DropdownMenuItem(value: item, child: Text(item)),
             ],
-            onChanged: (_) {},
+            onChanged: onChanged,
           ),
         ],
       ),
@@ -630,7 +659,7 @@ class _AuthButton extends StatelessWidget {
   });
 
   final String label;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
   final IconData? icon;
   final bool secondary;
   final bool large;

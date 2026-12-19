@@ -667,13 +667,15 @@ class _AiTip extends StatelessWidget {
 }
 
 class _GenerationMessage extends StatelessWidget {
-  const _GenerationMessage();
+  const _GenerationMessage({required this.message});
+
+  final String message;
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       children: [
-        SizedBox(
+        const SizedBox(
           width: 18,
           height: 18,
           child: CircularProgressIndicator(
@@ -681,10 +683,10 @@ class _GenerationMessage extends StatelessWidget {
             color: Color(0xFFA78BFA),
           ),
         ),
-        SizedBox(width: 9),
+        const SizedBox(width: 9),
         Expanded(
           child: Text(
-            'Building a local draft from your brief.\nNo AI API call is made in this step.',
+            message,
             style: TextStyle(color: _muted, fontSize: 8, height: 1.5),
           ),
         ),
@@ -696,11 +698,10 @@ class _GenerationMessage extends StatelessWidget {
 class _LabeledField extends StatelessWidget {
   const _LabeledField({
     required this.label,
-    this.initialValue,
     this.controller,
     this.maxLines = 1,
     this.validator,
-  });
+  }) : initialValue = null;
 
   final String label;
   final String? initialValue;
@@ -960,78 +961,6 @@ class _Eyebrow extends StatelessWidget {
   }
 }
 
-class _ProjectItem {
-  const _ProjectItem(
-    this.name,
-    this.description,
-    this.progress,
-    this.status,
-    this.dueDate,
-    this.color,
-  );
-
-  final String name;
-  final String description;
-  final int progress;
-  final String status;
-  final String dueDate;
-  final Color color;
-}
-
-class _RequirementItem {
-  const _RequirementItem(
-    this.id,
-    this.name,
-    this.type,
-    this.priority,
-    this.status,
-    this.owner,
-  );
-
-  final String id;
-  final String name;
-  final String type;
-  final String priority;
-  final String status;
-  final String owner;
-}
-
-class _TaskItem {
-  const _TaskItem(
-    this.title,
-    this.project,
-    this.priority,
-    this.dueDate,
-    this.owner,
-    this.points,
-  );
-
-  final String title;
-  final String project;
-  final String priority;
-  final String dueDate;
-  final String owner;
-  final int points;
-}
-
-class _RiskItem {
-  const _RiskItem(
-    this.name,
-    this.description,
-    this.probability,
-    this.impact,
-    this.severity,
-    this.owner,
-  );
-
-  final String name;
-  final String description;
-  final String probability;
-  final String impact;
-  final String severity;
-  final String owner;
-}
-
 class _MetricData {
   const _MetricData(this.label, this.value, this.delta, this.icon, this.color);
 
@@ -1039,22 +968,6 @@ class _MetricData {
   final String value;
   final String delta;
   final IconData icon;
-  final Color color;
-}
-
-class _PersonItem {
-  const _PersonItem(
-    this.name,
-    this.role,
-    this.department,
-    this.workload,
-    this.color,
-  );
-
-  final String name;
-  final String role;
-  final String department;
-  final String workload;
   final Color color;
 }
 
