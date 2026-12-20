@@ -1,0 +1,281 @@
+{
+  "preprocessing": {
+    "raw_shape": [
+      1215,
+      19
+    ],
+    "raw_missing": {
+      "project_type": 0,
+      "estimated_duration": 0,
+      "team_size": 0,
+      "delivery_approach": 0,
+      "completed_phases": 0,
+      "total_requirements": 0,
+      "must_have_ratio": 0,
+      "non_functional_ratio": 0,
+      "total_story_points": 0,
+      "high_priority_stories": 0,
+      "avg_acceptance_criteria": 24,
+      "sprint_capacity_points": 0,
+      "capacity_utilization": 18,
+      "critical_tasks_count": 0,
+      "completion_percent": 0,
+      "open_risks_count": 0,
+      "high_impact_risks": 0,
+      "assistant_escalations": 15,
+      "risk_severity": 0
+    },
+    "raw_missing_total": 57,
+    "duplicates_found": 15,
+    "shape_after_dedup": [
+      1200,
+      19
+    ],
+    "imputed_medians": {
+      "avg_acceptance_criteria": 3.375,
+      "capacity_utilization": 0.915,
+      "assistant_escalations": 12.0
+    },
+    "missing_after_imputation": 0,
+    "outliers_capped": {
+      "capacity_utilization": {
+        "count": 4,
+        "lower": -0.589,
+        "upper": 2.567
+      },
+      "total_story_points": {
+        "count": 4,
+        "lower": -28.0,
+        "upper": 188.0
+      }
+    },
+    "preprocessed_shape": [
+      1200,
+      22
+    ],
+    "class_distribution": {
+      "Low": 300,
+      "Medium": 324,
+      "High": 312,
+      "Critical": 264
+    },
+    "feature_columns": [
+      "completed_phases",
+      "total_requirements",
+      "must_have_ratio",
+      "non_functional_ratio",
+      "total_story_points",
+      "high_priority_stories",
+      "avg_acceptance_criteria",
+      "sprint_capacity_points",
+      "capacity_utilization",
+      "critical_tasks_count",
+      "completion_percent",
+      "open_risks_count",
+      "high_impact_risks",
+      "assistant_escalations",
+      "risk_density",
+      "scope_pressure",
+      "project_type_Software development",
+      "estimated_duration_3\u20136 months",
+      "team_size_1\u20135 people",
+      "team_size_6\u201310 people",
+      "delivery_approach_Kanban"
+    ]
+  },
+  "evaluation": {
+    "train_size": 960,
+    "test_size": 240,
+    "n_features": 21,
+    "best_model": "Logistic Regression",
+    "models": {
+      "Logistic Regression": {
+        "accuracy": 86.67,
+        "precision": 86.95,
+        "recall": 86.67,
+        "f1_score": 86.71,
+        "cv_mean": 85.83,
+        "cv_std": 1.59,
+        "confusion_matrix": [
+          [
+            53,
+            7,
+            0,
+            0
+          ],
+          [
+            7,
+            53,
+            5,
+            0
+          ],
+          [
+            0,
+            4,
+            56,
+            2
+          ],
+          [
+            0,
+            0,
+            7,
+            46
+          ]
+        ],
+        "classification_report": "              precision     recall   f1-score   support\n\nLow              0.8833     0.8833     0.8833        60\nMedium           0.8281     0.8154     0.8217        65\nHigh             0.8235     0.9032     0.8615        62\nCritical         0.9583     0.8679     0.9109        53\n\naccuracy                               0.8667       240\nmacro avg        0.8733     0.8675     0.8694       240\nweighted avg     0.8695     0.8667     0.8671       240"
+      },
+      "K-Nearest Neighbors (KNN)": {
+        "accuracy": 70.42,
+        "precision": 70.95,
+        "recall": 70.42,
+        "f1_score": 70.61,
+        "cv_mean": 70.84,
+        "cv_std": 1.31,
+        "confusion_matrix": [
+          [
+            46,
+            14,
+            0,
+            0
+          ],
+          [
+            8,
+            42,
+            15,
+            0
+          ],
+          [
+            0,
+            11,
+            39,
+            12
+          ],
+          [
+            0,
+            0,
+            11,
+            42
+          ]
+        ],
+        "classification_report": "              precision     recall   f1-score   support\n\nLow              0.8519     0.7667     0.8070        60\nMedium           0.6269     0.6462     0.6364        65\nHigh             0.6000     0.6290     0.6142        62\nCritical         0.7778     0.7925     0.7850        53\n\naccuracy                               0.7042       240\nmacro avg        0.7141     0.7086     0.7107       240\nweighted avg     0.7095     0.7042     0.7061       240"
+      },
+      "Decision Tree": {
+        "accuracy": 68.33,
+        "precision": 70.36,
+        "recall": 68.33,
+        "f1_score": 68.6,
+        "cv_mean": 67.76,
+        "cv_std": 4.53,
+        "confusion_matrix": [
+          [
+            44,
+            15,
+            1,
+            0
+          ],
+          [
+            18,
+            37,
+            9,
+            1
+          ],
+          [
+            0,
+            13,
+            48,
+            1
+          ],
+          [
+            0,
+            0,
+            18,
+            35
+          ]
+        ],
+        "classification_report": "              precision     recall   f1-score   support\n\nLow              0.7097     0.7333     0.7213        60\nMedium           0.5692     0.5692     0.5692        65\nHigh             0.6316     0.7742     0.6957        62\nCritical         0.9459     0.6604     0.7778        53\n\naccuracy                               0.6833       240\nmacro avg        0.7141     0.6843     0.6910       240\nweighted avg     0.7036     0.6833     0.6860       240"
+      },
+      "Support Vector Machine (SVM)": {
+        "accuracy": 74.58,
+        "precision": 75.26,
+        "recall": 74.58,
+        "f1_score": 74.77,
+        "cv_mean": 75.68,
+        "cv_std": 2.23,
+        "confusion_matrix": [
+          [
+            50,
+            10,
+            0,
+            0
+          ],
+          [
+            7,
+            44,
+            14,
+            0
+          ],
+          [
+            0,
+            6,
+            45,
+            11
+          ],
+          [
+            0,
+            0,
+            13,
+            40
+          ]
+        ],
+        "classification_report": "              precision     recall   f1-score   support\n\nLow              0.8772     0.8333     0.8547        60\nMedium           0.7333     0.6769     0.7040        65\nHigh             0.6250     0.7258     0.6716        62\nCritical         0.7843     0.7547     0.7692        53\n\naccuracy                               0.7458       240\nmacro avg        0.7550     0.7477     0.7499       240\nweighted avg     0.7526     0.7458     0.7477       240"
+      },
+      "Random Forest": {
+        "accuracy": 76.67,
+        "precision": 77.26,
+        "recall": 76.67,
+        "f1_score": 76.78,
+        "cv_mean": 75.17,
+        "cv_std": 1.64,
+        "confusion_matrix": [
+          [
+            47,
+            13,
+            0,
+            0
+          ],
+          [
+            12,
+            47,
+            6,
+            0
+          ],
+          [
+            0,
+            7,
+            50,
+            5
+          ],
+          [
+            0,
+            0,
+            13,
+            40
+          ]
+        ],
+        "classification_report": "              precision     recall   f1-score   support\n\nLow              0.7966     0.7833     0.7899        60\nMedium           0.7015     0.7231     0.7121        65\nHigh             0.7246     0.8065     0.7634        62\nCritical         0.8889     0.7547     0.8163        53\n\naccuracy                               0.7667       240\nmacro avg        0.7779     0.7669     0.7704       240\nweighted avg     0.7726     0.7667     0.7678       240"
+      }
+    },
+    "top_features": {
+      "open_risks_count": 18.85,
+      "high_impact_risks": 12.25,
+      "assistant_escalations": 11.41,
+      "critical_tasks_count": 8.26,
+      "risk_density": 7.94,
+      "completion_percent": 6.58,
+      "capacity_utilization": 6.07,
+      "scope_pressure": 5.31,
+      "total_story_points": 4.38,
+      "completed_phases": 4.17
+    }
+  }
+}

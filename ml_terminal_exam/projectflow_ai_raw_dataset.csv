@@ -1,0 +1,1216 @@
+project_type,estimated_duration,team_size,delivery_approach,completed_phases,total_requirements,must_have_ratio,non_functional_ratio,total_story_points,high_priority_stories,avg_acceptance_criteria,sprint_capacity_points,capacity_utilization,critical_tasks_count,completion_percent,open_risks_count,high_impact_risks,assistant_escalations,risk_severity
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,13,0.51,0.295,81,5,2.13,60,0.859,1,56,3,0,8.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,2,16,0.281,0.279,65,2,2.6,50,0.897,1,52,4,0,12.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,9,0.587,0.103,61,4,3.7,30,1.336,7,23,9,5,20.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,1,9,0.306,0.611,75,1,2.0,110,0.459,2,8,3,0,14.0,Low
+Software development,1–3 months,11–25 people,Kanban,2,15,0.241,0.415,135,1,3.56,40,1.45,5,36,7,4,18.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,11,0.539,0.309,92,6,3.67,50,1.22,5,0,10,4,16.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,17,0.646,0.383,71,8,2.73,40,1.201,3,33,3,3,9.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,2,8,0.781,0.121,61,4,2.74,90,0.445,1,36,1,0,8.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,2,7,0.732,0.19,61,5,2.53,75,0.523,4,51,8,2,16.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,14,0.783,0.424,103,7,4.79,60,1.131,9,84,8,3,25.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,11,0.717,0.367,82,8,3.04,110,0.606,5,94,2,1,8.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,3,16,0.678,0.509,100,9,3.67,30,1.45,10,63,10,3,17.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,0,13,0.207,0.443,92,2,2.77,90,0.894,1,22,1,1,,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,2,11,0.626,0.413,54,3,4.05,30,1.258,9,33,12,6,28.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,8,0.282,0.524,28,0,2.12,50,0.459,0,78,4,1,8.0,Low
+Software development,1–3 months,1–5 people,Kanban,2,8,0.24,0.135,67,1,2.03,30,1.45,6,30,8,3,24.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,17,0.306,0.459,155,2,4.18,110,0.887,3,33,4,1,14.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,2,9,0.76,0.472,77,3,4.13,90,0.48,1,69,1,1,0.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,13,0.706,0.243,67,7,2.65,60,0.646,7,27,8,2,14.0,High
+Software development,1–3 months,11–25 people,Kanban,2,18,0.845,0.202,64,14,2.94,40,1.074,7,45,4,2,14.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,19,0.866,0.211,91,8,4.86,50,1.339,2,8,1,1,2.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,2,10,0.807,0.203,84,7,2.13,60,0.895,1,62,2,0,6.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,7,0.29,0.372,50,2,2.39,50,0.763,3,2,7,2,16.0,High
+Marketing campaign,3–6 months,1–5 people,Kanban,3,17,0.797,0.171,157,12,3.18,30,1.45,10,64,9,3,28.0,Critical
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,4,16,0.77,0.443,83,12,2.7,60,0.908,4,86,4,0,11.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,2,10,0.792,0.155,65,7,3.88,60,0.887,3,37,4,4,8.0,High
+Software development,1–3 months,1–5 people,Kanban,1,14,0.303,0.114,113,2,4.01,90,0.845,0,24,5,2,8.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,4,8,0.279,0.266,36,1,3.48,60,0.32,0,100,0,0,1.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,3,16,0.828,0.2,148,14,3.76,50,1.45,8,66,11,4,28.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,16,0.318,0.614,109,4,3.19,60,0.89,6,37,9,3,13.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,0,10,0.451,0.258,30,4,4.23,40,0.396,2,0,4,0,4.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,0,13,0.51,0.215,41,7,1.93,60,0.598,7,0,7,2,14.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,11,0.285,0.202,96,1,2.8,75,0.813,2,33,4,2,13.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,1,6,0.214,0.294,43,0,3.99,40,0.686,1,10,3,0,6.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,7,0.876,0.415,55,5,2.85,50,0.479,4,63,4,3,10.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,2,20,0.796,0.507,161,6,2.05,90,1.038,9,65,5,1,21.0,High
+Software development,1–3 months,6–10 people,Kanban,4,12,0.82,0.29,68,8,2.9,60,0.924,5,90,4,4,16.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,8,0.394,0.426,65,3,4.08,60,0.821,3,53,4,2,10.0,Medium
+Software development,1–3 months,6–10 people,Kanban,4,6,0.35,0.351,54,1,2.19,75,0.341,4,74,3,1,6.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,11,0.49,0.54,45,3,4.12,60,0.442,3,29,1,0,4.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,1,20,0.508,0.396,159,9,4.28,30,1.45,7,24,3,0,14.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,11,0.204,0.251,55,1,3.83,75,0.362,1,66,2,0,6.0,Low
+Software development,1–3 months,1–5 people,Kanban,2,20,0.73,0.466,101,15,2.58,90,0.533,3,58,4,0,14.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,13,0.878,0.526,73,5,4.38,30,1.45,5,20,5,2,13.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,17,0.56,0.342,146,9,2.49,40,1.45,3,87,7,3,16.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,3,17,0.464,0.613,53,6,4.7,75,0.558,1,64,0,0,3.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,1,6,0.467,0.557,34,2,4.06,60,0.496,1,30,3,0,5.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,6,0.265,0.202,44,1,1.98,50,0.42,2,58,1,0,,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,4,19,0.381,0.509,70,3,4.36,60,0.812,2,100,2,0,4.0,Low
+Software development,3–6 months,6–10 people,Kanban,2,19,0.541,0.412,154,7,3.42,75,1.384,12,34,5,3,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,7,0.494,0.378,63,3,3.25,60,0.714,3,12,5,2,7.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,15,0.571,0.367,53,8,3.15,40,0.888,2,43,1,1,0.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,19,0.777,0.544,75,7,3.74,30,1.45,5,100,3,2,6.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,0,20,0.353,0.418,180,6,4.12,60,1.45,2,18,2,1,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,4,10,0.219,0.38,42,2,4.67,90,,2,74,3,2,6.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,18,0.226,0.125,63,4,2.67,60,0.764,2,42,4,1,11.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,15,0.291,0.333,137,3,3.82,50,1.45,4,100,5,1,15.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,3,19,0.588,0.572,167,4,,90,1.336,5,62,6,3,14.0,High
+Software development,1–3 months,1–5 people,Kanban,3,8,0.75,0.47,58,6,3.96,50,0.746,4,68,1,1,11.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,15,0.803,0.126,98,8,3.38,60,1.076,7,94,3,3,19.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,0,6,0.632,0.56,53,2,3.05,40,0.822,3,0,7,4,24.0,Critical
+Software development,1–3 months,6–10 people,Kanban,2,11,0.474,0.53,79,5,4.24,75,0.791,5,30,8,3,19.0,High
+Software development,1–3 months,1–5 people,Kanban,0,6,0.305,0.384,43,1,2.76,75,0.32,3,0,4,2,8.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,12,0.473,0.112,101,5,2.47,75,,4,36,3,1,18.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,18,0.426,0.392,130,3,3.55,50,1.45,3,14,9,2,13.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,3,15,0.792,0.128,94,11,2.66,60,1.059,5,72,5,2,20.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,3,10,0.531,0.267,55,5,1.91,40,0.931,1,69,5,3,14.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,12,0.354,0.427,75,4,1.97,110,0.553,1,84,1,0,7.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,0,11,0.396,0.575,70,4,4.02,30,1.45,5,0,12,4,26.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,16,0.293,0.286,85,4,4.91,60,0.921,2,32,3,0,11.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,9,0.825,0.547,53,4,3.26,75,0.524,4,76,7,4,18.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,7,0.234,0.578,57,1,2.27,40,0.798,4,100,4,3,14.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,13,0.209,0.111,74,2,4.42,50,1.047,8,80,5,0,22.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,18,0.324,0.225,56,4,2.64,30,1.197,3,0,5,2,19.0,High
+Software development,1–3 months,6–10 people,Kanban,2,13,0.751,0.469,62,6,4.99,60,0.815,3,61,7,6,14.0,High
+Software development,1–3 months,1–5 people,Kanban,0,9,0.556,0.494,40,2,3.6,110,0.32,0,23,1,0,1.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,6,0.626,0.304,48,3,2.54,60,0.601,1,86,1,1,5.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,0,20,0.443,0.442,118,8,3.39,110,0.547,3,0,2,1,6.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,17,0.247,0.418,81,2,2.87,40,1.384,5,100,5,0,11.0,Medium
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,0,8,0.782,0.485,66,4,4.29,50,0.769,2,0,2,1,4.0,Medium
+Software development,1–3 months,6–10 people,Kanban,0,7,0.33,0.474,21,1,2.14,90,0.32,4,0,7,1,15.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,7,0.222,0.145,28,0,4.54,90,0.32,3,86,1,0,10.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,2,11,0.589,0.182,92,7,,50,1.084,7,38,8,5,24.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,2,18,0.257,0.169,118,2,4.56,75,1.228,3,31,3,0,14.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,8,0.265,0.585,64,1,4.66,90,0.535,0,74,1,0,0.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,18,0.744,0.575,152,5,2.54,75,1.355,4,23,10,5,16.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,3,6,0.534,0.515,54,3,3.47,60,0.512,3,60,0,0,9.0,Low
+Software development,1–3 months,11–25 people,Kanban,2,17,0.364,0.161,58,6,4.52,40,0.87,3,69,2,0,9.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,10,0.437,0.399,81,2,3.01,30,1.45,4,25,7,3,14.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,20,0.696,0.197,152,7,1.99,60,1.45,3,36,6,1,22.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,0,13,0.245,0.292,56,2,2.73,60,0.829,0,0,1,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,10,0.279,0.239,90,1,2.57,40,1.45,9,0,9,2,27.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,2,9,0.619,0.531,50,5,4.58,50,0.697,0,55,3,2,8.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,0,18,0.613,0.175,157,4,3.28,50,1.45,2,24,6,1,12.0,High
+Software development,1–3 months,11–25 people,Kanban,0,12,0.861,0.436,83,8,3.99,60,0.911,1,0,4,1,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,11,0.455,0.612,70,3,4.88,50,0.987,8,59,2,1,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,17,0.244,0.457,68,3,2.76,50,0.893,3,29,3,2,9.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,0,14,0.566,0.141,125,5,4.24,40,1.45,1,0,5,1,5.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,3,15,0.634,0.572,99,4,1.87,90,0.798,3,68,3,1,11.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,12,0.295,0.434,36,2,2.13,60,0.596,2,62,2,1,6.0,Low
+Marketing campaign,1–3 months,1–5 people,Kanban,0,6,0.576,0.337,18,1,2.32,40,0.328,1,0,2,1,9.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,1,6,0.334,0.443,48,0,2.8,60,0.689,2,8,2,1,7.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,6,0.774,0.557,24,5,3.09,50,0.406,3,0,9,3,12.0,High
+Marketing campaign,1–3 months,11–25 people,Kanban,3,14,0.768,0.348,96,6,3.33,60,1.234,8,63,2,1,19.0,Medium
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,0,13,0.492,0.376,96,4,2.59,60,1.03,5,4,10,6,,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,17,0.857,0.335,81,7,2.01,60,0.906,3,95,2,2,5.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,19,0.866,0.138,127,15,3.97,75,1.143,3,11,4,2,10.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,0,8,0.288,0.509,36,2,1.88,40,0.686,2,14,8,3,14.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,20,0.45,0.166,180,8,4.39,50,1.45,5,93,2,1,17.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,0,19,0.608,0.305,163,9,4.77,30,1.45,8,0,10,5,18.0,Critical
+Software development,1–3 months,6–10 people,Kanban,0,15,0.258,0.301,73,3,4.07,60,0.944,1,2,4,2,6.0,Medium
+Software development,3–6 months,6–10 people,Kanban,4,13,0.46,0.246,83,4,3.71,60,0.886,2,82,8,5,19.0,High
+Software development,3–6 months,1–5 people,Kanban,2,8,0.378,0.309,50,3,3.9,75,0.566,1,50,5,1,10.0,Medium
+Software development,1–3 months,1–5 people,Kanban,2,8,0.847,0.421,73,6,3.89,40,1.381,11,49,12,8,27.0,Critical
+Software development,1–3 months,1–5 people,Kanban,3,6,0.48,0.262,33,1,4.78,60,0.461,4,78,2,0,9.0,Low
+Marketing campaign,3–6 months,11–25 people,Kanban,3,15,0.719,0.19,99,8,4.89,50,1.382,8,54,5,4,23.0,Critical
+Marketing campaign,3–6 months,1–5 people,Kanban,3,12,0.463,0.552,108,3,3.17,50,1.45,5,69,10,5,20.0,Critical
+Software development,1–3 months,1–5 people,Kanban,0,8,0.29,0.605,32,1,3.77,75,0.32,2,0,6,2,,High
+Software development,3–6 months,6–10 people,Kanban,2,8,0.787,0.338,52,6,4.37,30,1.219,6,47,7,4,12.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,6,0.2,0.27,22,0,1.8,50,0.34,1,16,1,1,3.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,15,0.238,0.125,105,3,,50,1.289,6,91,7,4,12.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,2,16,0.448,0.119,86,8,3.89,75,0.848,4,78,4,2,9.0,Medium
+Software development,1–3 months,6–10 people,Kanban,0,15,0.667,0.304,139,7,4.1,40,1.45,12,0,9,4,24.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,7,0.432,0.584,39,2,2.98,110,0.32,2,100,3,1,7.0,Low
+Software development,1–3 months,11–25 people,Kanban,1,6,0.245,0.48,23,1,2.75,110,0.32,1,32,4,1,3.0,Low
+Software development,3–6 months,1–5 people,Kanban,1,7,0.416,0.282,58,2,2.38,75,0.446,3,13,5,2,16.0,High
+Software development,1–3 months,11–25 people,Kanban,4,17,0.367,0.603,141,3,3.59,50,1.45,4,77,7,0,16.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,17,0.204,0.323,127,2,4.74,75,1.176,12,78,11,5,20.0,Critical
+Software development,1–3 months,11–25 people,Kanban,4,10,0.564,0.244,78,4,4.67,30,1.45,7,87,7,3,18.0,High
+Software development,1–3 months,6–10 people,Kanban,3,6,0.279,0.322,28,1,2.95,90,0.32,0,65,1,0,2.0,Low
+Software development,3–6 months,6–10 people,Kanban,4,10,0.395,0.21,71,2,2.63,60,0.724,1,89,4,2,10.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,0,18,0.636,0.561,58,7,4.32,40,1.275,8,0,6,3,16.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,8,0.693,0.288,34,6,4.12,50,0.456,4,42,3,1,15.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,1,17,0.379,0.442,154,3,3.42,75,,5,23,4,1,18.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,1,12,0.424,0.302,93,2,3.04,90,0.595,2,45,5,0,12.0,Medium
+Software development,3–6 months,6–10 people,Kanban,1,8,0.368,0.569,35,2,2.2,60,0.54,5,5,2,1,8.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,20,0.851,0.434,74,7,4.31,60,0.801,3,30,4,3,8.0,Medium
+Software development,3–6 months,6–10 people,Kanban,2,13,0.33,0.354,119,2,3.78,75,0.931,3,43,7,0,14.0,Medium
+Marketing campaign,3–6 months,1–5 people,Kanban,4,16,0.325,0.169,59,4,3.01,90,0.555,2,84,2,1,5.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,7,0.503,0.569,32,3,4.74,75,0.32,3,79,4,3,11.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,11,0.329,0.384,46,2,3.91,50,0.713,1,8,7,2,17.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,2,15,0.307,0.248,45,3,4.77,60,0.63,3,16,2,1,7.0,Low
+Marketing campaign,1–3 months,1–5 people,Kanban,2,15,0.265,0.557,75,3,3.32,90,0.608,1,50,6,2,14.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,1,6,0.635,0.128,55,3,3.25,40,1.236,5,17,8,2,15.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,2,15,0.616,0.263,78,9,4.8,50,0.869,2,30,4,2,14.0,Medium
+Software development,3–6 months,6–10 people,Kanban,3,20,0.642,0.379,125,12,4.87,30,1.45,5,42,5,2,15.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,1,17,0.726,0.277,133,11,4.87,50,1.45,6,40,7,4,17.0,Critical
+Software development,1–3 months,1–5 people,Kanban,2,9,0.422,0.348,59,4,4.42,75,0.814,0,55,5,4,7.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,19,0.825,0.237,148,16,3.28,40,1.45,8,57,7,4,19.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,16,0.699,0.168,116,5,2.47,60,1.45,5,67,6,2,18.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,6,0.747,0.119,41,5,3.03,30,0.847,4,33,6,4,11.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,7,0.69,0.182,50,5,4.8,90,0.32,2,67,3,3,14.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,19,0.444,0.596,155,5,2.96,90,1.088,5,48,5,0,7.0,Medium
+Software development,1–3 months,11–25 people,Kanban,1,9,0.392,0.399,68,1,4.22,60,0.688,2,9,2,2,9.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,2,7,0.487,0.354,57,2,4.75,75,0.703,2,53,5,0,12.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,12,0.266,0.3,47,2,4.91,40,0.781,5,67,5,2,13.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,13,0.507,0.468,96,6,4.83,90,0.722,2,39,1,0,5.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,14,0.229,0.173,109,2,3.58,75,1.095,3,3,3,0,10.0,Medium
+Software development,3–6 months,6–10 people,Kanban,4,15,0.203,0.244,74,1,3.37,40,1.076,4,95,7,1,19.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,20,0.833,0.441,173,9,4.96,110,1.091,7,27,6,5,23.0,Critical
+Software development,3–6 months,6–10 people,Kanban,2,17,0.669,0.349,84,12,2.5,30,1.45,9,45,7,1,15.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,6,0.582,0.5,27,1,2.4,60,0.32,1,0,1,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,4,7,0.432,0.566,60,2,4.88,40,0.964,6,89,1,0,11.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,6,0.588,0.528,27,2,4.01,75,0.32,2,37,1,1,2.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,11,0.806,0.196,62,6,3.52,30,1.45,7,55,7,5,18.0,Critical
+Software development,1–3 months,6–10 people,Kanban,3,11,0.644,0.148,59,5,2.22,30,1.383,5,50,7,4,11.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,20,0.61,0.188,176,7,3.44,60,1.45,8,4,9,5,27.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,11,0.513,0.507,65,5,4.82,110,0.452,2,21,4,4,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,6,0.435,0.575,45,2,3.73,50,0.516,0,66,3,1,5.0,Low
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,4,19,0.675,0.581,155,5,3.09,60,1.45,4,77,5,2,9.0,Medium
+Software development,1–3 months,1–5 people,Kanban,0,9,0.867,0.255,63,5,3.56,60,0.699,3,0,5,1,10.0,High
+Software development,3–6 months,6–10 people,Kanban,4,19,0.489,0.537,173,8,4.64,90,1.268,2,100,4,3,12.0,Medium
+Software development,1–3 months,6–10 people,Kanban,4,17,0.467,0.379,139,7,4.72,50,1.45,1,86,5,4,6.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,0,19,0.491,0.528,106,7,3.08,60,1.189,5,0,9,4,21.0,Critical
+Software development,3–6 months,6–10 people,Kanban,0,18,0.489,0.385,165,8,3.75,110,1.259,8,0,7,3,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,8,0.874,0.176,51,3,2.69,50,0.696,2,84,5,1,15.0,Medium
+Software development,3–6 months,6–10 people,Kanban,4,15,0.681,0.141,429,4,3.24,60,0.403,3,90,0,0,5.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,1,12,0.444,0.598,56,4,2.5,90,0.539,3,17,3,1,8.0,Medium
+Marketing campaign,3–6 months,1–5 people,Kanban,3,15,0.453,0.321,105,6,3.5,50,1.392,2,63,6,5,13.0,Critical
+Marketing campaign,1–3 months,11–25 people,Kanban,4,17,0.493,0.282,68,8,3.65,50,0.972,4,97,5,3,15.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,13,0.225,0.285,88,1,2.88,50,1.141,6,0,6,0,9.0,High
+Marketing campaign,1–3 months,11–25 people,Kanban,1,10,0.559,0.297,53,4,2.67,75,0.641,3,12,4,1,9.0,Medium
+Software development,1–3 months,1–5 people,Kanban,4,19,0.752,0.591,122,12,2.28,110,0.694,2,88,0,0,5.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,1,15,0.649,0.133,45,5,2.25,60,0.685,1,24,6,2,12.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,19,0.335,0.162,161,5,4.08,60,1.45,5,71,7,3,17.0,High
+Software development,1–3 months,6–10 people,Kanban,2,9,0.695,0.511,48,5,2.51,50,0.627,2,42,4,1,8.0,Medium
+Software development,3–6 months,1–5 people,Kanban,2,18,0.689,0.386,70,6,2.18,30,1.45,3,56,11,4,25.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,10,0.379,0.167,58,2,,40,1.02,2,46,2,1,6.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,12,0.624,0.118,73,4,2.63,40,1.45,7,67,7,6,17.0,Critical
+Software development,1–3 months,6–10 people,Kanban,3,18,0.615,0.217,128,11,4.67,40,,6,53,5,2,15.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,11,0.771,0.236,70,4,3.75,60,0.835,4,5,6,5,8.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,2,9,0.293,0.107,29,1,4.09,40,0.729,0,58,0,0,0.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,0,19,0.332,0.212,164,2,3.59,30,1.45,10,7,12,3,28.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,20,0.53,0.484,119,4,2.38,50,1.445,3,29,10,7,17.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,10,0.23,0.545,35,1,4.51,50,0.387,3,100,3,1,7.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,2,10,0.483,0.567,80,4,4.45,40,1.45,4,73,5,4,16.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,3,9,0.736,0.303,65,2,2.92,40,0.928,3,76,3,1,8.0,Medium
+Marketing campaign,3–6 months,6–10 people,Kanban,4,6,0.301,0.266,43,1,4.24,50,0.665,2,77,3,1,6.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,3,14,0.513,0.62,80,3,3.54,60,0.983,5,63,0,0,4.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,3,9,0.873,0.5,51,5,4.71,75,0.711,5,79,8,2,21.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,18,0.544,0.379,116,4,4.37,90,1.014,5,60,6,0,11.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,8,0.539,0.232,26,3,1.93,75,0.32,1,66,1,1,7.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,3,15,0.58,0.267,74,7,4.61,60,1.014,6,60,6,2,11.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,13,0.326,0.368,122,4,4.9,90,1.0,4,24,11,3,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,4,15,0.3,0.382,109,2,4.17,60,1.198,3,84,3,1,8.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,0,7,0.661,0.107,40,4,2.18,60,0.322,4,0,4,2,9.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,12,0.469,0.599,53,5,4.38,50,,5,87,2,1,8.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,15,0.397,0.399,117,2,3.87,50,1.45,8,60,7,3,15.0,High
+Software development,3–6 months,6–10 people,Kanban,0,11,0.221,0.406,51,1,2.88,50,0.724,3,0,2,0,11.0,Medium
+Software development,3–6 months,6–10 people,Kanban,3,19,0.775,0.21,77,14,4.63,40,1.071,6,46,3,2,9.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,4,13,0.222,0.498,52,1,3.61,75,0.452,3,83,4,1,11.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,2,11,0.71,0.483,85,5,4.53,30,1.45,6,29,7,5,21.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,6,0.46,0.149,43,2,3.94,75,0.461,1,38,2,2,9.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,4,8,0.607,0.409,27,2,2.72,90,0.402,1,100,0,0,11.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,2,13,0.368,0.442,48,5,4.92,60,0.574,1,54,4,3,6.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,12,0.306,0.534,85,1,3.63,30,1.45,6,0,5,1,9.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,19,0.563,0.207,127,4,3.45,60,1.242,2,23,6,1,14.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,3,17,0.673,0.556,126,4,3.09,50,1.45,4,48,2,0,8.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,2,8,0.333,0.34,33,1,2.24,110,0.32,4,41,0,0,4.0,Low
+Software development,3–6 months,11–25 people,Kanban,1,14,0.497,0.15,108,7,4.0,75,1.097,6,24,11,4,25.0,Critical
+Software development,3–6 months,11–25 people,Kanban,3,12,0.502,0.155,109,6,3.18,75,1.17,5,74,7,4,14.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,0,7,0.347,0.203,48,2,4.79,60,0.366,3,6,2,1,7.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.584,0.247,64,7,4.89,75,0.655,1,41,3,0,7.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,14,0.299,0.358,103,3,4.26,75,1.102,5,44,3,1,13.0,Medium
+Software development,1–3 months,6–10 people,Kanban,0,7,0.547,0.489,36,2,2.58,30,0.95,2,0,4,2,10.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,13,0.277,0.197,43,1,4.09,40,0.49,0,38,1,0,5.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,4,16,0.53,0.616,79,9,1.87,30,1.45,5,95,7,4,14.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,10,0.412,0.184,88,3,4.44,60,0.858,3,82,3,1,9.0,Low
+Software development,3–6 months,1–5 people,Kanban,4,11,0.508,0.412,62,4,3.38,90,0.538,1,96,1,0,2.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,7,0.495,0.583,60,2,4.8,60,,2,20,2,1,6.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,0,9,0.817,0.533,56,7,3.01,60,0.32,1,0,4,3,5.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,20,0.533,0.437,127,6,2.64,90,0.937,3,93,2,2,9.0,Low
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,15,0.757,0.472,45,10,4.98,40,0.872,3,7,6,4,20.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,3,8,0.353,0.17,57,2,3.5,30,1.328,9,59,7,3,22.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,13,0.439,0.105,48,5,4.56,90,0.385,2,0,5,2,11.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,8,0.251,0.326,48,0,4.72,90,0.324,1,61,1,0,7.0,Low
+Software development,1–3 months,6–10 people,Kanban,2,12,0.486,0.147,56,3,3.46,75,0.388,6,33,5,2,12.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,8,0.655,0.286,44,3,3.26,50,0.605,1,100,1,0,3.0,Low
+Software development,3–6 months,11–25 people,Kanban,0,15,0.77,0.216,97,11,3.57,110,0.614,5,0,4,2,8.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,2,14,0.585,0.577,43,9,4.51,75,0.469,1,35,3,1,9.0,Medium
+Marketing campaign,1–3 months,6–10 people,Kanban,4,15,0.635,0.558,72,8,4.89,75,0.746,2,94,4,0,11.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,12,0.321,0.526,113,2,2.85,40,1.45,5,16,10,2,12.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,10,0.225,0.471,33,1,4.16,60,0.511,1,79,3,1,8.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,0,9,0.738,0.18,45,5,2.71,90,0.32,2,0,3,2,7.0,Medium
+Software development,1–3 months,1–5 people,Kanban,3,9,0.314,0.125,45,1,3.76,90,0.32,3,69,4,1,10.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,1,12,0.262,0.44,65,2,4.38,60,0.804,0,57,5,0,8.0,Low
+Software development,3–6 months,6–10 people,Kanban,2,12,0.838,0.434,89,10,4.64,60,1.038,6,36,4,3,13.0,High
+Software development,1–3 months,11–25 people,Kanban,4,16,0.855,0.292,73,9,3.24,75,0.731,4,89,6,3,15.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,6,0.619,0.346,35,2,2.98,60,0.32,1,50,0,0,7.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,2,10,0.457,0.354,71,1,2.61,50,1.194,2,36,5,2,8.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,0,18,0.767,0.225,91,8,2.23,30,1.45,8,0,7,3,19.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,19,0.339,0.263,174,5,2.97,40,1.45,4,16,2,1,9.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,4,19,0.492,0.318,177,6,4.59,75,1.45,7,88,7,4,18.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,10,0.443,0.414,37,2,3.14,30,0.98,4,25,4,2,7.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,8,0.821,0.597,41,3,2.82,30,0.81,2,52,4,3,5.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,8,0.825,0.38,34,3,4.17,90,,5,53,6,3,10.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,1,7,0.643,0.48,29,4,2.49,75,0.32,4,5,3,1,11.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,20,0.275,0.52,123,4,2.62,30,1.45,9,46,7,0,25.0,High
+Software development,3–6 months,1–5 people,Kanban,1,19,0.528,0.159,126,7,4.79,50,1.45,6,19,9,2,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,18,0.367,0.44,103,5,2.06,75,1.137,5,37,5,0,12.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,2,16,0.802,0.351,76,6,3.13,50,0.96,6,27,5,3,14.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,11,0.294,0.398,52,2,3.65,60,0.6,2,70,5,1,16.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,4,13,0.237,0.12,122,1,,60,1.45,3,90,5,0,17.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,18,0.679,0.571,162,13,2.7,40,1.45,7,67,7,2,16.0,Critical
+Marketing campaign,3–6 months,6–10 people,Kanban,3,18,0.508,0.595,62,4,2.51,75,0.702,5,77,5,0,21.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,13,0.77,0.102,94,7,2.9,40,1.45,3,61,2,1,8.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,1,18,0.251,0.211,107,1,4.68,60,1.24,6,29,8,4,21.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,11,0.745,0.194,82,8,3.18,40,1.45,8,29,12,6,28.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,2,12,0.225,0.506,82,1,3.14,30,1.45,7,58,5,0,19.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,3,18,0.219,0.411,158,4,3.04,40,1.45,7,65,8,2,18.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,3,11,0.514,0.192,37,2,4.89,90,0.32,2,70,6,2,11.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,0,17,0.35,0.523,89,6,2.18,40,1.45,5,0,9,2,21.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,12,0.604,0.284,112,6,4.59,50,1.45,6,43,9,4,20.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,10,0.218,0.34,41,1,2.85,40,0.612,2,21,2,0,10.0,Low
+Software development,1–3 months,6–10 people,Kanban,4,9,0.224,0.301,34,1,4.86,75,0.32,3,89,4,1,10.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,15,0.694,0.371,116,6,2.81,60,1.351,2,67,8,5,6.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,13,0.343,0.35,104,4,2.07,110,0.64,3,95,4,1,7.0,Low
+Software development,3–6 months,11–25 people,Kanban,3,11,0.646,0.243,81,7,3.46,75,0.934,1,52,1,0,4.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,17,0.71,0.321,136,6,2.53,60,1.45,6,37,3,0,13.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,6,0.24,0.572,45,0,4.21,60,0.552,2,26,3,2,3.0,Medium
+Software development,1–3 months,11–25 people,Kanban,1,7,0.723,0.362,27,2,3.9,30,0.529,1,38,3,1,7.0,Medium
+Software development,1–3 months,11–25 people,Kanban,4,20,0.383,0.577,139,3,4.0,110,0.773,4,94,4,2,11.0,Low
+Software development,3–6 months,1–5 people,Kanban,1,15,0.465,0.386,120,6,2.42,110,0.989,5,23,6,4,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,0,14,0.259,0.5,120,2,4.07,50,1.45,1,0,7,2,9.0,High
+Software development,3–6 months,1–5 people,Kanban,1,6,0.77,0.253,27,2,2.8,60,0.324,8,0,3,3,9.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,2,14,0.581,0.511,53,8,5.0,40,0.957,3,50,4,2,11.0,Low
+Software development,3–6 months,1–5 people,Kanban,3,12,0.543,0.237,96,6,4.14,60,1.066,5,33,5,1,17.0,High
+Software development,1–3 months,6–10 people,Kanban,4,14,0.859,0.11,65,11,3.69,75,0.477,1,88,1,0,3.0,Low
+Software development,3–6 months,1–5 people,Kanban,4,6,0.427,0.184,19,1,4.57,110,0.32,3,88,1,0,1.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,14,0.806,0.111,117,12,3.69,50,1.45,9,28,6,5,17.0,Critical
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,14,0.689,0.592,88,8,3.57,75,0.724,1,74,3,0,7.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,4,10,0.831,0.62,51,6,2.56,75,0.628,5,100,2,1,8.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,0,6,0.817,0.496,18,1,3.97,40,0.32,3,12,1,0,4.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,2,20,0.874,0.156,64,18,3.0,60,0.673,4,31,3,3,13.0,Medium
+Marketing campaign,1–3 months,11–25 people,Kanban,2,16,0.29,0.567,130,3,1.94,60,1.45,6,62,11,2,25.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,3,15,0.741,0.487,92,11,4.41,75,0.926,7,66,5,3,18.0,High
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,4,17,0.747,0.273,67,11,1.97,110,0.379,1,80,2,0,10.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,3,16,0.638,0.361,85,10,3.95,30,1.45,5,63,4,3,10.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,8,0.39,0.444,32,2,2.3,40,0.399,6,72,3,2,8.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,12,0.856,0.113,44,11,3.18,40,0.899,6,54,5,3,9.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,19,0.339,0.361,91,3,4.55,40,1.45,5,42,8,3,28.0,Critical
+Software development,3–6 months,6–10 people,Kanban,1,10,0.54,0.481,65,2,2.1,60,0.741,3,26,8,2,22.0,High
+Software development,1–3 months,6–10 people,Kanban,1,20,0.555,0.198,87,10,3.93,90,0.584,0,14,3,0,10.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,3,6,0.31,0.331,31,1,3.76,60,0.32,1,66,0,0,2.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,10,0.691,0.377,61,5,4.58,75,0.361,4,52,3,2,13.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,11,0.26,0.482,63,2,2.35,50,0.777,1,36,0,0,2.0,Low
+Software development,3–6 months,11–25 people,Kanban,4,15,0.671,0.602,57,8,4.36,50,0.857,5,74,4,0,11.0,Low
+Software development,1–3 months,1–5 people,Kanban,4,8,0.777,0.541,26,6,3.24,90,0.32,3,92,0,0,4.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,9,0.438,0.423,29,2,3.17,60,0.32,2,51,1,0,7.0,Low
+Software development,3–6 months,6–10 people,Kanban,1,15,0.682,0.403,79,10,2.96,50,0.981,8,0,6,3,17.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,4,10,0.307,0.414,76,1,3.03,90,0.536,2,76,3,1,11.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,19,0.775,0.383,73,12,3.46,60,0.798,2,20,3,1,9.0,Medium
+Software development,3–6 months,1–5 people,Kanban,2,19,0.847,0.131,154,17,2.14,40,1.45,8,37,7,3,,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,10,0.304,0.463,76,1,3.16,60,0.997,1,96,3,2,8.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,2,14,0.67,0.472,42,6,3.89,75,0.536,4,21,5,2,15.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,10,0.544,0.366,31,3,3.39,50,0.668,2,22,7,4,9.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,11,0.561,0.553,46,5,2.33,90,0.32,4,0,4,3,9.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,1,16,0.68,0.45,53,7,2.96,60,0.506,7,21,3,1,11.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,10,0.532,0.289,64,2,3.22,60,0.819,0,68,3,2,7.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,8,0.608,0.11,26,5,3.94,90,0.32,3,65,2,2,8.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,9,0.357,0.131,73,1,4.68,60,0.942,3,13,5,2,9.0,Medium
+Software development,1–3 months,11–25 people,Kanban,0,19,0.457,0.283,117,6,3.56,50,1.45,3,21,3,0,12.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,9,0.788,0.34,69,6,3.96,40,1.379,4,49,5,3,14.0,High
+Software development,3–6 months,6–10 people,Kanban,0,11,0.275,0.187,86,1,2.05,50,1.311,4,0,10,4,22.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,0,15,0.606,0.198,94,4,4.85,50,1.424,6,0,1,1,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,7,0.325,0.22,63,2,2.81,40,1.037,5,37,2,0,10.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,10,0.776,0.506,94,6,2.93,60,1.069,7,28,9,5,24.0,Critical
+Software development,1–3 months,1–5 people,Kanban,1,8,0.594,0.501,42,2,2.51,40,0.688,2,2,7,2,20.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,19,0.474,0.299,72,8,2.07,40,1.061,1,17,0,0,2.0,Low
+Software development,1–3 months,11–25 people,Kanban,1,19,0.37,0.19,101,5,4.33,60,1.338,12,0,12,6,27.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,17,0.497,0.158,75,3,2.57,50,1.124,4,40,5,2,16.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,0,9,0.851,0.145,58,6,2.7,60,0.625,3,27,4,2,9.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,0,15,0.546,0.303,81,6,2.38,75,0.901,1,3,2,1,9.0,Medium
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,15,0.519,0.124,91,4,4.92,50,1.18,10,0,7,3,24.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,0,19,0.707,0.273,151,14,4.3,30,1.45,10,0,5,3,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,8,0.458,0.6,38,2,4.78,60,0.558,2,12,3,0,10.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,2,17,0.491,0.364,110,5,4.56,30,1.45,1,41,4,0,6.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,8,0.429,0.528,41,2,4.7,60,0.448,2,0,2,1,5.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,3,14,0.303,0.167,113,4,3.33,75,1.064,4,58,6,2,15.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,19,0.685,0.239,135,12,2.35,60,1.45,7,55,7,3,21.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,2,6,0.794,0.592,18,5,2.85,60,0.32,0,34,3,2,10.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,3,8,0.816,0.299,58,3,2.74,110,0.433,4,56,8,4,20.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,18,0.799,0.437,73,14,4.09,40,1.325,4,99,5,4,11.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,6,0.507,0.608,46,2,1.88,90,0.32,4,0,2,1,9.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,16,0.393,0.386,107,3,2.25,75,1.019,4,0,6,1,18.0,High
+Marketing campaign,1–3 months,11–25 people,Kanban,1,13,0.634,0.259,72,3,3.99,50,0.812,6,0,6,4,17.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,11,0.849,0.377,82,9,2.2,40,1.45,7,70,6,3,24.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,18,0.694,0.128,154,7,1.95,40,1.45,7,73,8,5,21.0,Critical
+Software development,1–3 months,6–10 people,Kanban,4,18,0.536,0.158,145,8,,90,1.07,6,96,5,3,10.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,2,10,0.668,0.104,65,5,4.01,40,0.962,7,39,5,3,,High
+Software development,1–3 months,1–5 people,Agile / Scrum,2,6,0.725,0.56,46,1,2.25,90,0.32,1,41,5,3,15.0,Medium
+Software development,1–3 months,6–10 people,Kanban,2,7,0.825,0.449,39,6,2.27,60,0.45,2,26,1,1,7.0,Low
+Software development,1–3 months,11–25 people,Kanban,0,7,0.719,0.255,56,5,2.54,60,0.58,2,28,1,0,11.0,Low
+Software development,1–3 months,1–5 people,Kanban,2,20,0.495,0.215,167,7,4.2,60,1.45,7,47,10,6,20.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,2,14,0.386,0.455,54,4,2.44,40,0.958,3,54,6,4,22.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,1,16,0.54,0.578,72,6,1.91,60,0.772,4,42,4,4,11.0,High
+Marketing campaign,3–6 months,11–25 people,Kanban,3,9,0.423,0.256,42,3,,110,0.32,0,74,1,0,3.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,4,18,0.841,0.267,73,7,4.6,40,1.405,10,92,8,4,25.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,16,0.545,0.544,88,6,2.39,90,0.783,0,22,3,2,10.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,17,0.521,0.565,72,5,2.65,110,0.32,0,100,2,0,6.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,13,0.437,0.575,89,4,2.4,30,1.45,5,0,6,3,17.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,4,16,0.635,0.252,58,7,4.1,60,0.724,0,87,1,1,5.0,Low
+Software development,3–6 months,1–5 people,Kanban,3,14,0.554,0.163,66,3,2.6,40,1.18,6,62,6,3,20.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,11,0.288,0.329,80,3,4.78,60,0.793,1,10,4,1,8.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,3,14,0.791,0.254,78,4,4.45,110,0.579,6,65,3,1,8.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,1,10,0.444,0.56,57,1,3.68,90,0.33,1,22,3,2,6.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,20,0.494,0.119,163,6,1.83,90,,3,42,6,1,14.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,16,0.34,0.43,150,4,4.63,40,1.45,7,0,9,3,20.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,1,17,0.576,0.571,113,5,4.13,60,1.163,8,9,4,2,21.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,16,0.677,0.608,56,8,4.32,40,0.902,4,31,1,1,9.0,Medium
+Marketing campaign,1–3 months,1–5 people,Kanban,0,12,0.799,0.438,44,9,,90,0.32,4,2,2,1,9.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,20,0.235,0.594,180,2,4.07,40,1.45,3,39,3,1,5.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,9,0.862,0.139,66,8,4.37,40,3.15,5,69,6,5,14.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,3,14,0.679,0.287,110,6,4.86,30,1.45,4,58,1,0,8.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,7,0.393,0.105,51,2,3.66,40,0.712,1,47,1,1,4.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,0,10,0.339,0.61,41,1,3.43,40,0.773,2,0,4,1,7.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,14,0.401,0.569,82,5,3.16,30,1.45,5,24,5,2,14.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,4,13,0.795,0.115,106,10,4.04,90,0.825,5,85,3,2,7.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,1,20,0.398,0.109,172,3,4.75,75,1.45,3,15,3,1,7.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,15,0.515,0.291,68,3,3.72,50,0.864,2,2,2,1,4.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,2,12,0.68,0.234,82,4,2.53,75,0.776,7,42,7,4,17.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,12,0.793,0.54,48,3,1.86,60,0.856,1,0,5,3,13.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,15,0.648,0.183,138,11,3.78,75,1.41,5,22,3,2,13.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,17,0.712,0.511,78,10,4.57,50,1.041,6,64,5,2,8.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,1,10,0.318,0.388,77,2,2.01,60,0.822,4,34,6,4,14.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,14,0.797,0.296,63,12,3.07,50,0.526,8,63,2,2,12.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,14,0.387,0.176,98,5,4.81,40,1.45,6,58,1,0,6.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,6,0.287,0.619,43,1,3.41,60,0.589,1,12,2,0,6.0,Low
+Software development,1–3 months,11–25 people,Kanban,3,19,0.864,0.421,97,10,2.51,75,0.827,3,80,5,1,18.0,Medium
+Marketing campaign,1–3 months,6–10 people,Kanban,2,14,0.337,0.328,116,3,2.93,75,0.895,4,54,6,3,10.0,High
+Software development,1–3 months,11–25 people,Kanban,1,9,0.293,0.293,78,1,3.11,50,0.937,1,24,5,2,10.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.626,0.571,128,6,2.18,60,1.45,5,14,8,3,22.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,16,0.417,0.527,82,4,3.91,75,0.743,0,80,3,1,5.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,0,19,0.291,0.522,148,2,3.69,30,1.45,5,0,6,4,20.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,4,6,0.609,0.42,39,2,3.87,30,0.907,0,84,5,2,10.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,2,12,0.716,0.562,82,6,3.75,50,1.247,9,18,5,2,14.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,8,0.739,0.256,48,3,1.85,40,0.872,4,100,8,3,15.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,14,0.306,0.466,96,2,2.36,50,1.424,5,0,7,3,16.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,2,13,0.579,0.31,50,5,2.33,30,0.899,4,44,9,3,20.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,3,13,0.753,0.412,73,7,2.11,60,0.691,1,75,4,3,4.0,Low
+Software development,3–6 months,11–25 people,Kanban,1,20,0.31,0.619,83,5,4.15,75,0.719,3,26,4,0,8.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,13,0.341,0.612,62,4,2.18,75,0.7,0,33,2,2,3.0,Low
+Marketing campaign,3–6 months,1–5 people,Kanban,2,12,0.202,0.367,45,1,3.94,60,0.743,2,57,2,1,7.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,3,7,0.557,0.398,30,1,2.37,50,0.394,3,61,1,0,4.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,10,0.332,0.567,80,2,2.18,110,0.428,3,23,3,2,7.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,19,0.692,0.613,124,6,2.32,75,0.906,4,61,4,1,19.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,3,12,0.854,0.505,37,7,3.43,60,0.529,5,78,5,5,15.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,19,0.342,0.134,154,7,3.87,40,1.45,4,23,9,2,20.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,4,13,0.641,0.268,115,4,4.4,60,1.45,8,65,6,4,20.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,14,0.344,0.566,122,3,,60,1.314,6,0,12,3,28.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,3,12,0.212,0.5,100,2,3.77,75,1.172,2,75,6,0,16.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,2,14,0.716,0.486,132,7,4.28,75,1.304,9,46,5,4,20.0,Critical
+Software development,3–6 months,6–10 people,Kanban,3,7,0.495,0.447,47,1,2.8,90,0.32,2,91,4,1,12.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,6,0.844,0.316,55,2,2.06,110,0.373,4,73,4,2,11.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,3,13,0.563,0.31,119,8,,60,1.45,4,81,6,2,22.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,3,14,0.307,0.521,70,2,2.09,110,0.412,1,90,2,1,5.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,14,0.506,0.253,120,6,4.64,90,1.02,7,98,6,5,18.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,12,0.338,0.456,97,4,3.01,30,1.45,5,73,4,1,9.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,10,0.797,0.478,80,4,3.47,60,0.991,10,60,6,1,23.0,High
+Marketing campaign,1–3 months,11–25 people,Kanban,2,16,0.67,0.539,141,10,4.26,40,1.45,11,30,8,5,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.432,0.266,82,3,2.99,50,0.99,5,22,3,2,15.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,6,0.559,0.486,33,2,3.88,50,0.446,3,21,4,0,12.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,3,12,0.655,0.155,85,4,2.05,60,0.998,6,60,2,2,12.0,Medium
+Software development,1–3 months,11–25 people,Kanban,2,16,0.732,0.172,124,13,3.34,30,1.45,4,61,5,2,14.0,High
+Software development,1–3 months,11–25 people,Kanban,0,17,0.255,0.317,148,2,2.11,40,1.45,6,0,8,1,16.0,Critical
+Marketing campaign,3–6 months,6–10 people,Kanban,1,10,0.215,0.129,86,1,2.59,30,1.45,3,32,5,2,15.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,19,0.278,0.593,146,5,2.74,60,1.45,3,92,7,2,14.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,15,0.469,0.569,138,3,4.1,90,1.018,2,58,5,3,15.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,3,12,0.517,0.125,49,6,3.96,110,0.32,3,53,3,2,11.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,0,15,0.293,0.536,137,3,4.19,60,1.45,6,0,3,1,6.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,19,0.48,0.365,64,7,2.0,50,0.909,4,4,4,0,17.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,9,0.5,0.465,59,4,4.98,90,0.576,1,25,3,2,5.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,8,0.274,0.561,28,2,1.97,40,0.469,2,80,0,0,1.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,2,12,0.823,0.4,80,4,4.44,110,,3,22,3,1,13.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,7,0.607,0.16,38,4,4.17,75,0.43,2,73,1,1,8.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,18,0.464,0.101,63,9,3.69,60,0.645,2,44,3,0,4.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,20,0.545,0.358,144,11,3.2,30,1.45,6,30,4,2,7.0,Medium
+Software development,3–6 months,1–5 people,Kanban,3,15,0.414,0.594,116,5,4.22,30,1.45,6,49,10,7,14.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,20,0.781,0.398,82,12,4.17,60,0.951,3,85,3,0,8.0,Low
+Software development,3–6 months,1–5 people,Kanban,2,7,0.591,0.294,52,3,2.24,50,0.845,1,53,4,1,8.0,Medium
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,2,15,0.537,0.116,62,3,4.34,90,0.587,2,42,3,0,5.0,Low
+Software development,1–3 months,6–10 people,Kanban,4,12,0.819,0.576,46,7,2.05,60,0.719,7,67,2,2,14.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,10,0.77,0.27,39,6,3.4,60,0.656,3,21,4,1,11.0,Medium
+Software development,1–3 months,1–5 people,Kanban,4,10,0.753,0.466,68,6,3.86,40,0.927,4,99,4,3,14.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,2,14,0.353,0.461,112,3,4.43,60,1.144,4,43,3,0,8.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,4,15,0.304,0.232,103,3,3.28,40,1.45,3,89,6,2,12.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,2,8,0.669,0.133,66,4,2.56,75,0.683,3,40,4,4,15.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,3,15,0.519,0.3,102,5,3.37,60,1.089,8,46,8,3,18.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,19,0.665,0.265,155,14,2.6,75,1.367,4,9,5,3,18.0,High
+Software development,3–6 months,6–10 people,Kanban,3,6,0.717,0.464,56,3,3.49,60,0.618,0,52,3,2,2.0,Low
+Software development,1–3 months,6–10 people,Kanban,1,19,0.401,0.526,105,3,3.28,50,1.45,1,40,6,3,17.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,15,0.394,0.216,59,2,4.3,90,0.32,1,75,2,1,6.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,3,11,0.534,0.375,42,5,2.57,75,0.32,3,67,1,1,10.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,2,17,0.386,0.121,117,4,2.44,75,1.076,6,42,7,3,19.0,Critical
+Software development,3–6 months,6–10 people,Kanban,2,15,0.654,0.211,98,10,3.32,60,1.27,8,39,5,1,15.0,High
+Software development,1–3 months,11–25 people,Kanban,1,17,0.708,0.496,71,6,1.96,90,0.541,4,11,6,3,18.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,7,0.521,0.513,61,1,2.53,40,3.135,5,59,4,0,14.0,Medium
+Software development,3–6 months,6–10 people,Kanban,2,6,0.692,0.504,55,2,2.93,50,0.501,6,33,6,2,21.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,15,0.547,0.174,69,7,3.36,75,0.749,4,72,5,4,15.0,High
+Software development,1–3 months,6–10 people,Kanban,0,10,0.685,0.387,43,7,2.66,40,0.653,4,11,8,4,13.0,Critical
+Software development,1–3 months,6–10 people,Kanban,0,9,0.353,0.32,39,3,3.59,75,0.32,4,0,4,3,11.0,High
+Software development,3–6 months,6–10 people,Kanban,0,12,0.702,0.616,66,6,4.61,50,0.705,5,13,7,1,16.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,4,16,0.686,0.44,136,11,3.54,40,1.45,7,96,7,5,28.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,4,8,0.381,0.586,54,1,2.72,30,1.126,4,70,2,2,5.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,20,0.578,0.176,68,9,2.0,90,0.492,3,0,5,3,12.0,High
+Software development,3–6 months,1–5 people,Kanban,0,12,0.782,0.334,72,10,2.24,75,0.517,3,0,3,3,12.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,3,8,0.37,0.501,28,2,3.6,50,0.408,1,77,0,0,5.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,2,7,0.7,0.291,39,5,3.99,40,0.643,3,41,2,2,7.0,Medium
+Software development,1–3 months,11–25 people,Kanban,1,18,0.849,0.429,101,8,1.96,50,1.45,9,10,12,8,24.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,3,7,0.789,0.366,50,2,2.39,40,0.658,9,50,5,1,22.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,12,0.473,0.616,78,4,2.82,75,0.737,3,35,6,4,16.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,0,16,0.613,0.19,138,10,2.82,40,1.45,5,0,7,2,12.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,13,0.874,0.586,40,7,4.87,40,0.566,5,13,6,4,12.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,9,0.587,0.309,72,5,2.45,30,1.45,6,61,9,3,18.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,3,7,0.278,0.343,22,1,2.0,60,0.345,3,54,2,1,10.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,0,16,0.231,0.375,79,3,2.93,75,0.738,1,8,1,1,6.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,2,13,0.737,0.238,113,7,2.23,60,1.45,9,37,6,2,,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,6,0.488,0.601,44,1,2.21,60,0.32,2,86,1,0,5.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,4,8,0.368,0.574,32,2,3.1,110,0.32,1,100,0,0,8.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,14,0.436,0.606,86,5,2.78,60,1.166,2,84,4,2,8.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,8,0.715,0.618,61,4,2.09,90,0.577,5,0,4,2,11.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,1,11,0.516,0.448,100,3,3.73,60,1.214,7,18,5,3,13.0,Critical
+Software development,3–6 months,6–10 people,Kanban,1,7,0.791,0.335,49,2,3.41,30,1.274,5,13,2,1,12.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,0,17,0.7,0.542,53,13,2.05,75,0.32,9,0,4,1,10.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,15,0.862,0.112,93,11,4.56,60,1.164,6,0,5,3,10.0,High
+Software development,1–3 months,1–5 people,Kanban,1,17,0.804,0.534,67,13,2.71,60,0.898,2,45,2,0,3.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,2,6,0.373,0.359,19,2,4.88,40,0.32,3,58,3,1,8.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,1,11,0.648,0.45,75,7,4.78,60,1.178,6,2,12,5,28.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,2,10,0.214,0.295,80,1,3.19,90,0.637,2,36,5,4,8.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.874,0.292,48,10,2.53,40,0.564,4,25,2,0,10.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,0,18,0.377,0.116,145,6,4.47,30,1.45,3,0,5,2,16.0,High
+Software development,3–6 months,11–25 people,Kanban,4,9,0.652,0.32,68,2,2.96,50,0.852,2,96,2,1,8.0,Low
+Software development,1–3 months,6–10 people,Kanban,2,17,0.777,0.312,134,6,2.32,60,1.45,4,38,12,6,28.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,14,0.309,0.217,64,3,3.57,90,0.556,3,40,4,2,10.0,Medium
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,4,18,0.777,0.229,100,14,3.37,60,,5,85,2,1,5.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,7,0.208,0.404,26,1,4.52,90,0.38,6,100,1,0,10.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,4,20,0.501,0.265,91,4,4.13,60,1.159,4,94,6,2,11.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,12,0.521,0.532,59,7,4.6,50,0.714,0,0,7,3,17.0,High
+Software development,3–6 months,6–10 people,Kanban,3,10,0.454,0.158,50,2,4.15,40,0.844,2,93,2,2,13.0,Low
+Software development,3–6 months,6–10 people,Kanban,4,8,0.599,0.4,33,2,3.85,40,0.631,3,100,4,2,8.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,4,20,0.822,0.183,84,18,3.4,75,0.729,3,93,2,2,8.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,1,19,0.422,0.375,168,7,4.96,30,1.45,6,24,7,2,9.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,7,0.594,0.387,56,4,4.87,50,0.777,1,77,6,3,14.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,2,12,0.797,0.434,62,9,4.52,90,0.347,3,22,7,4,19.0,High
+Software development,1–3 months,6–10 people,Kanban,2,17,0.726,0.322,155,10,4.28,60,1.45,10,31,12,8,28.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,14,0.228,0.365,63,1,3.65,30,1.45,1,64,7,4,15.0,High
+Software development,1–3 months,11–25 people,Kanban,3,8,0.841,0.194,45,4,2.63,75,0.32,1,74,1,0,4.0,Low
+Marketing campaign,1–3 months,1–5 people,Kanban,0,11,0.232,0.341,91,2,4.6,60,0.927,6,15,7,4,13.0,High
+Software development,3–6 months,11–25 people,Kanban,2,11,0.6,0.294,64,6,1.83,90,0.32,1,64,3,1,11.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,4,10,0.591,0.446,45,3,2.53,75,0.32,1,92,0,0,4.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,2,20,0.735,0.326,107,9,3.09,30,1.45,9,48,7,3,18.0,Critical
+Marketing campaign,1–3 months,1–5 people,Kanban,1,9,0.301,0.505,56,1,,40,0.939,5,37,5,2,15.0,High
+Software development,3–6 months,6–10 people,Kanban,0,16,0.322,0.322,112,3,3.59,50,1.45,7,0,5,0,15.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,2,19,0.711,0.223,107,14,2.36,75,0.826,3,42,3,1,11.0,Medium
+Software development,1–3 months,6–10 people,Kanban,3,17,0.302,0.242,98,2,2.14,60,1.048,8,59,6,1,15.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,2,17,0.519,0.124,80,6,2.51,75,0.781,4,13,4,3,16.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,8,0.698,0.381,51,6,2.92,60,0.58,2,93,0,0,1.0,Low
+Marketing campaign,3–6 months,11–25 people,Kanban,3,7,0.643,0.532,30,3,1.84,50,0.513,4,73,2,2,10.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,2,17,0.343,0.5,146,4,4.02,40,1.45,2,48,9,4,12.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,17,0.407,0.328,133,4,2.59,40,1.45,5,1,6,1,21.0,Critical
+Marketing campaign,1–3 months,11–25 people,Kanban,2,17,0.859,0.202,96,6,2.92,50,1.102,4,42,3,2,11.0,Medium
+Software development,1–3 months,1–5 people,Kanban,0,12,0.505,0.549,94,3,2.87,60,0.99,5,0,7,1,17.0,High
+Software development,3–6 months,1–5 people,Kanban,3,13,0.23,0.13,39,1,3.44,110,0.32,2,88,1,1,2.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,0,6,0.349,0.308,31,1,4.55,40,0.441,2,0,2,0,6.0,Medium
+Software development,1–3 months,1–5 people,Kanban,4,10,0.433,0.545,58,2,2.28,75,0.407,2,82,3,0,4.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,1,13,0.88,0.304,78,7,2.89,40,1.353,5,35,7,4,13.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,7,0.406,0.161,55,1,4.01,75,0.797,3,56,5,3,14.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,7,0.218,0.238,64,1,1.94,30,1.413,1,7,8,3,12.0,Critical
+Marketing campaign,1–3 months,6–10 people,Kanban,1,6,0.549,0.412,32,1,4.46,60,0.367,1,35,5,0,13.0,Low
+Software development,1–3 months,6–10 people,Kanban,4,9,0.257,0.179,47,1,,40,0.653,0,80,1,1,1.0,Low
+Software development,3–6 months,6–10 people,Kanban,1,20,0.386,0.441,139,8,3.74,40,1.45,5,18,4,0,18.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,2,16,0.875,0.328,77,6,4.86,60,,7,52,8,4,22.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,20,0.679,0.274,78,10,3.12,50,1.173,4,78,2,1,10.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,3,9,0.234,0.225,83,2,3.13,60,1.117,4,52,7,1,18.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,14,0.505,0.528,115,5,2.14,50,1.45,5,0,7,3,24.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,19,0.317,0.306,175,3,1.91,110,1.061,9,13,6,0,10.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,1,11,0.284,0.484,48,2,2.58,50,0.867,1,33,4,1,7.0,Medium
+Software development,1–3 months,1–5 people,Kanban,1,15,0.599,0.329,46,8,3.33,60,0.605,0,11,3,2,4.0,Medium
+Software development,1–3 months,1–5 people,Kanban,1,16,0.544,0.148,93,5,3.42,90,0.446,2,0,8,3,14.0,High
+Marketing campaign,3–6 months,1–5 people,Kanban,2,18,0.705,0.329,163,5,2.5,75,1.45,3,55,5,1,,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,20,0.807,0.364,77,6,3.76,50,0.992,6,4,7,3,12.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.368,0.338,56,5,2.38,60,0.751,4,13,4,2,12.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,14,0.828,0.524,48,7,2.84,30,1.152,7,11,6,2,13.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,19,0.552,0.574,151,5,2.43,60,1.45,8,25,4,3,13.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,16,0.376,0.509,129,4,4.03,60,1.45,2,28,4,1,6.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,2,11,0.775,0.403,82,9,3.45,75,0.779,4,46,3,2,10.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,4,15,0.224,0.382,50,1,4.16,90,0.427,3,92,1,0,4.0,Low
+Software development,1–3 months,11–25 people,Kanban,2,14,0.58,0.435,107,3,1.98,40,1.45,4,18,4,3,10.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,9,0.691,0.25,53,4,3.16,30,1.398,7,25,6,3,17.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,4,13,0.39,0.522,52,4,4.89,50,0.767,3,83,2,2,9.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,3,15,0.787,0.546,73,8,,60,0.842,4,55,5,2,17.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,1,19,0.363,0.239,118,7,3.14,50,1.45,3,19,6,2,20.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,1,14,0.771,0.569,71,4,1.93,60,1.085,6,20,10,4,18.0,Critical
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,2,8,0.253,0.541,74,1,2.27,60,0.96,6,51,4,0,13.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,20,0.309,0.321,121,4,3.28,110,0.783,6,21,4,3,10.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,0,14,0.459,0.573,75,4,2.3,50,1.086,5,0,5,2,14.0,Critical
+Software development,1–3 months,1–5 people,Kanban,0,10,0.781,0.163,73,5,3.46,30,1.45,9,0,10,4,16.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,17,0.298,0.115,122,5,4.75,50,1.45,5,7,6,2,13.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,4,11,0.795,0.281,33,5,2.44,60,0.639,3,86,2,2,7.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,11,0.356,0.394,77,3,2.14,50,0.972,4,70,5,2,15.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,18,0.508,0.283,82,4,4.44,50,1.27,6,83,6,2,14.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,0,19,0.44,0.59,103,6,3.27,50,1.406,5,5,9,3,20.0,Critical
+Marketing campaign,1–3 months,1–5 people,Kanban,2,13,0.28,0.232,98,2,4.62,75,0.723,6,40,7,1,13.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,11,0.842,0.246,72,7,2.78,110,0.429,3,40,2,0,12.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,2,18,0.498,0.43,97,4,3.81,50,1.272,4,28,8,5,14.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,8,0.669,0.102,32,5,4.75,40,0.621,6,42,8,2,16.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,17,0.591,0.478,106,10,2.35,60,1.229,7,16,6,4,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,0,14,0.541,0.296,71,7,4.36,50,0.857,0,0,2,2,1.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,4,18,0.619,0.608,160,11,3.82,110,1.18,5,91,3,0,5.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,4,12,0.811,0.46,77,4,4.4,60,1.016,7,96,5,0,17.0,Medium
+Software development,3–6 months,6–10 people,Kanban,0,18,0.676,0.127,155,9,2.35,75,1.45,8,0,7,0,22.0,Critical
+Marketing campaign,3–6 months,6–10 people,Kanban,2,6,0.562,0.148,33,2,3.19,90,0.32,3,35,1,1,5.0,Low
+Software development,3–6 months,1–5 people,Kanban,2,17,0.639,0.146,142,11,2.21,60,1.45,3,35,1,1,5.0,Medium
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,3,7,0.612,0.595,23,2,4.87,50,0.402,3,46,0,0,1.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,4,15,0.495,0.456,74,4,2.0,60,0.781,3,100,3,1,11.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,2,8,0.625,0.322,28,4,2.01,50,0.402,0,44,0,0,2.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,20,0.502,0.204,64,4,4.67,60,0.715,0,61,1,1,6.0,Low
+Software development,1–3 months,6–10 people,Kanban,4,17,0.715,0.554,152,11,2.76,110,0.778,2,76,2,1,8.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,7,0.859,0.205,53,3,3.71,50,0.746,4,82,0,0,9.0,Low
+Software development,1–3 months,11–25 people,Kanban,1,19,0.853,0.467,134,14,2.72,60,1.45,5,10,10,5,20.0,Critical
+Software development,1–3 months,6–10 people,Kanban,4,9,0.758,0.497,58,7,3.88,40,0.971,4,100,2,1,10.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,2,14,0.609,0.253,93,7,2.42,40,1.45,6,24,8,1,24.0,Critical
+Software development,1–3 months,1–5 people,Kanban,0,7,0.71,0.363,50,2,3.27,60,0.727,5,0,3,0,10.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,3,7,0.321,0.216,58,0,3.51,75,0.431,4,71,3,0,18.0,Low
+Marketing campaign,1–3 months,1–5 people,Kanban,4,9,0.526,0.297,61,2,2.87,60,0.661,2,89,2,0,10.0,Low
+Software development,3–6 months,1–5 people,Kanban,1,14,0.375,0.602,110,2,2.61,50,1.425,6,14,10,5,14.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,14,0.202,0.46,67,2,2.25,30,1.441,2,53,10,3,10.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,1,18,0.857,0.54,168,10,4.06,60,1.45,4,22,4,2,12.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,0,8,0.787,0.381,25,3,2.34,60,0.32,5,0,1,1,9.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,4,17,0.549,0.224,93,5,2.73,75,0.925,2,73,2,2,10.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,0,6,0.373,0.471,52,2,,60,0.636,2,0,7,0,10.0,Medium
+Software development,1–3 months,11–25 people,Kanban,2,10,0.671,0.36,41,3,3.25,90,0.32,1,39,3,0,6.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,0,8,0.496,0.192,31,2,4.05,75,0.44,2,0,2,1,6.0,Medium
+Software development,3–6 months,6–10 people,Kanban,3,7,0.746,0.314,37,3,3.17,50,0.624,5,66,3,3,12.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,14,0.88,0.43,80,4,4.59,60,0.811,3,67,5,2,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,19,0.437,0.482,172,9,,75,1.45,2,63,7,2,22.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,3,16,0.366,0.226,134,2,4.48,110,0.879,1,68,2,1,3.0,Low
+Software development,1–3 months,1–5 people,Kanban,4,18,0.382,0.556,108,6,4.09,60,1.223,6,82,4,0,14.0,Medium
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,4,14,0.263,0.297,130,3,2.28,60,1.45,10,80,6,2,25.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,6,0.468,0.241,43,2,4.93,50,0.59,5,81,6,2,11.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,11,0.212,0.201,95,2,4.32,75,0.939,1,18,0,0,1.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,2,18,0.278,0.518,82,4,3.63,90,0.651,2,61,3,2,9.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,6,0.385,0.284,37,1,2.33,90,0.32,2,86,0,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,7,0.309,0.351,22,1,2.35,40,0.32,3,39,3,1,9.0,Low
+Marketing campaign,3–6 months,1–5 people,Kanban,3,18,0.698,0.216,55,11,3.77,40,1.012,8,53,6,2,17.0,High
+Marketing campaign,3–6 months,11–25 people,Kanban,0,6,0.272,0.457,45,1,3.13,75,0.369,2,2,2,1,5.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,20,0.789,0.506,75,12,3.96,60,0.955,4,85,3,0,10.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,17,0.35,0.277,111,3,2.99,90,0.908,2,71,3,0,7.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,15,0.274,0.591,112,2,3.44,50,1.45,4,59,7,1,14.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,14,0.207,0.116,44,1,2.4,90,0.46,1,93,1,1,3.0,Low
+Software development,1–3 months,1–5 people,Kanban,1,7,0.686,0.169,41,1,2.3,75,0.402,2,42,4,3,7.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,2,12,0.374,0.406,89,3,2.04,40,1.45,5,53,6,3,25.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,4,18,0.546,0.465,158,3,4.42,40,1.45,3,100,8,3,14.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,19,0.276,0.23,93,4,3.58,75,1.057,5,0,6,3,15.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,12,0.87,0.388,111,9,4.83,40,1.45,3,74,6,4,15.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,18,0.285,0.266,152,4,4.2,75,1.359,6,19,12,8,24.0,Critical
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,2,17,0.48,0.388,122,7,4.26,60,1.254,5,50,8,5,19.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,6,0.779,0.443,33,1,,60,0.467,4,36,2,0,8.0,Medium
+Software development,1–3 months,1–5 people,Kanban,3,15,0.367,0.606,114,2,4.41,50,1.45,9,47,4,3,18.0,Critical
+Software development,3–6 months,1–5 people,Kanban,4,15,0.382,0.337,124,5,4.81,110,0.721,1,100,0,0,1.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,14,0.75,0.437,69,10,4.11,75,0.572,1,34,5,4,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,17,0.386,0.401,160,6,2.14,75,1.45,7,6,9,5,28.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,19,0.202,0.265,169,3,3.88,75,1.404,5,35,4,1,14.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,14,0.491,0.232,86,6,2.19,60,0.719,2,62,2,1,7.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,3,10,0.209,0.614,76,1,2.05,110,0.531,3,77,3,1,11.0,Low
+Software development,1–3 months,1–5 people,Kanban,3,20,0.819,0.208,128,15,,60,1.218,6,58,4,3,,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,20,0.636,0.511,158,12,4.47,60,1.45,3,15,7,3,17.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,16,0.596,0.176,134,4,2.31,50,1.45,8,68,7,3,18.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,0,15,0.337,0.518,47,2,2.04,50,0.629,3,0,5,1,13.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,7,0.676,0.197,24,3,4.64,75,0.377,3,11,1,0,7.0,Low
+Marketing campaign,1–3 months,11–25 people,Kanban,0,12,0.661,0.603,62,6,2.22,50,0.852,6,0,6,2,20.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,4,8,0.241,0.457,71,1,1.91,75,0.845,1,99,4,2,10.0,Low
+Software development,1–3 months,1–5 people,Kanban,0,13,0.799,0.147,72,6,4.11,110,0.397,2,0,1,0,8.0,Low
+Software development,1–3 months,1–5 people,Kanban,3,18,0.594,0.46,157,6,4.51,60,1.45,4,62,7,4,12.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,9,0.739,0.414,54,6,3.45,30,1.232,3,86,6,2,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,20,0.379,0.276,97,4,3.53,75,,2,65,8,4,19.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,7,0.283,0.236,61,2,2.88,30,1.45,6,79,2,0,10.0,Medium
+Software development,1–3 months,1–5 people,Kanban,0,7,0.678,0.474,46,2,2.56,75,0.361,2,0,1,0,8.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,20,0.74,0.486,106,9,4.22,60,1.258,8,28,5,3,23.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,7,0.463,0.27,23,2,4.52,60,0.381,2,62,7,1,13.0,Medium
+Software development,1–3 months,6–10 people,Kanban,3,17,0.216,0.556,63,2,2.83,60,0.714,3,66,6,3,14.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,3,17,0.756,0.24,66,5,,60,1.074,7,57,5,4,21.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,10,0.34,0.136,53,1,2.66,50,0.669,3,36,2,2,12.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,1,6,0.431,0.412,41,1,1.96,50,0.686,2,19,7,1,13.0,High
+Software development,1–3 months,6–10 people,Kanban,0,10,0.627,0.156,49,3,2.7,50,0.767,2,0,1,1,7.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,2,7,0.268,0.244,23,1,1.88,90,,1,57,4,1,11.0,Low
+Software development,1–3 months,6–10 people,Kanban,1,16,0.249,0.364,75,1,4.32,40,1.242,5,9,9,5,23.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,2,19,0.217,0.249,107,2,2.62,50,1.45,6,12,5,3,17.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,3,20,0.823,0.212,180,7,4.01,40,1.45,5,63,8,7,18.0,Critical
+Software development,3–6 months,1–5 people,Kanban,2,18,0.412,0.466,99,8,3.54,60,1.178,12,25,12,2,27.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,2,17,0.649,0.384,60,10,4.48,40,0.838,3,37,2,1,4.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,0,19,0.873,0.537,128,18,4.87,75,1.256,7,4,7,5,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,17,0.655,0.402,152,12,2.98,40,1.45,5,30,7,1,17.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,2,15,0.557,0.351,121,5,2.08,75,1.105,4,61,8,6,18.0,Critical
+Marketing campaign,3–6 months,6–10 people,Kanban,0,20,0.554,0.236,168,10,4.2,50,1.45,4,11,2,1,10.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,1,10,0.456,0.512,90,2,1.87,60,0.985,6,9,5,0,12.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,12,0.608,0.202,85,7,2.51,40,1.394,7,53,5,2,15.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,19,0.852,0.226,179,11,1.97,75,1.45,9,83,11,8,24.0,Critical
+Software development,1–3 months,1–5 people,Kanban,2,10,0.736,0.538,32,5,4.67,110,0.32,0,56,2,0,4.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,10,0.488,0.485,84,5,1.82,40,1.45,3,80,12,2,23.0,Critical
+Software development,3–6 months,6–10 people,Kanban,0,8,0.426,0.419,68,3,3.38,110,0.536,4,0,7,2,18.0,High
+Marketing campaign,3–6 months,6–10 people,Kanban,1,10,0.801,0.12,89,9,3.16,50,1.111,5,44,5,3,15.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,14,0.292,0.166,85,1,3.89,60,1.221,10,87,7,5,18.0,Critical
+Software development,1–3 months,11–25 people,Kanban,0,19,0.778,0.36,154,8,2.73,75,1.364,4,0,3,3,19.0,Critical
+Software development,3–6 months,6–10 people,Kanban,3,8,0.373,0.488,34,1,4.6,40,0.59,2,70,2,1,11.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,16,0.687,0.341,110,7,4.15,60,1.372,8,21,7,3,25.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,17,0.748,0.109,90,9,3.18,30,1.45,8,22,4,1,9.0,High
+Marketing campaign,1–3 months,1–5 people,Kanban,2,19,0.524,0.196,130,6,2.95,75,1.167,8,10,7,2,19.0,High
+Software development,1–3 months,6–10 people,Kanban,1,17,0.331,0.406,125,5,4.41,50,1.45,6,12,8,4,21.0,Critical
+Software development,3–6 months,6–10 people,Kanban,4,8,0.774,0.461,42,3,4.22,90,0.346,1,86,1,0,5.0,Low
+Software development,1–3 months,1–5 people,Kanban,4,13,0.45,0.117,57,5,3.08,50,0.831,3,86,2,0,8.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,2,20,0.418,0.123,101,8,2.89,90,0.765,2,55,2,0,7.0,Low
+Marketing campaign,3–6 months,11–25 people,Kanban,2,19,0.547,0.236,138,8,1.92,40,1.45,7,15,2,2,12.0,High
+Software development,3–6 months,6–10 people,Kanban,0,15,0.496,0.143,110,4,2.06,60,1.392,3,0,2,1,8.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,20,0.664,0.382,156,7,1.97,50,1.45,7,7,6,4,25.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,0,16,0.293,0.164,61,2,1.88,40,1.057,3,2,1,1,7.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,6,0.496,0.437,49,2,2.29,30,1.144,5,94,8,3,22.0,High
+Software development,1–3 months,6–10 people,Kanban,1,19,0.806,0.504,141,11,4.54,60,1.45,6,36,9,6,19.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,8,0.225,0.605,25,0,4.35,40,0.452,3,19,4,1,11.0,Medium
+Software development,3–6 months,1–5 people,Kanban,4,11,0.511,0.593,56,6,4.51,60,0.582,5,94,3,1,12.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,9,0.649,0.242,54,5,3.8,110,0.32,2,76,0,0,8.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,3,16,0.804,0.115,85,13,3.8,50,1.0,8,64,5,2,20.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,6,0.604,0.271,22,2,2.2,30,0.45,2,2,2,1,12.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,2,15,0.761,0.468,65,12,4.04,40,1.108,6,34,7,2,24.0,High
+Software development,1–3 months,6–10 people,Kanban,2,18,0.351,0.131,56,3,2.7,40,0.899,3,31,2,0,15.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,17,0.44,0.287,61,4,3.46,60,0.743,4,7,4,1,10.0,Medium
+Software development,1–3 months,1–5 people,Kanban,3,10,0.841,0.255,47,8,4.86,75,0.364,2,72,2,2,7.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,19,0.802,0.214,158,16,4.59,50,1.45,7,80,5,4,9.0,High
+Marketing campaign,3–6 months,6–10 people,Kanban,1,11,0.579,0.467,70,4,2.55,40,1.28,5,14,6,2,22.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,1,16,0.523,0.443,92,4,4.16,60,1.222,9,19,6,4,11.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,1,13,0.507,0.378,94,4,2.13,50,1.164,2,21,7,3,17.0,High
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,4,7,0.24,0.574,45,1,1.89,60,0.546,0,83,1,0,4.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,0,6,0.807,0.154,23,5,1.89,110,0.32,4,0,2,1,4.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,8,0.756,0.178,35,3,2.34,50,0.32,1,100,2,1,3.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,3,20,0.51,0.299,88,4,4.02,60,0.941,3,54,4,2,13.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,2,20,0.39,0.441,137,7,2.96,75,1.396,5,43,6,2,13.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,12,0.433,0.404,72,4,1.85,75,0.569,3,43,7,2,17.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,20,0.284,0.139,110,4,4.96,75,0.914,3,79,9,2,17.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,6,0.691,0.598,39,3,3.51,75,0.363,3,63,0,0,6.0,Low
+Software development,1–3 months,1–5 people,Kanban,1,20,0.579,0.259,180,13,3.06,60,1.45,10,0,6,2,9.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,0,9,0.359,0.287,45,1,3.46,60,0.423,2,3,0,0,3.0,Low
+Software development,1–3 months,1–5 people,Kanban,3,6,0.624,0.424,38,3,3.46,75,0.588,3,50,3,2,8.0,Medium
+Software development,3–6 months,11–25 people,Kanban,0,17,0.866,0.591,104,12,3.3,75,0.924,7,6,7,5,20.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,11,0.283,0.445,84,2,3.76,75,0.786,0,4,3,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,4,10,0.512,0.596,77,5,4.63,50,1.014,5,78,7,5,9.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,2,17,0.536,0.198,131,7,2.77,90,1.057,3,58,3,1,15.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,10,0.313,0.422,43,2,3.36,40,0.89,3,54,3,2,8.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,17,0.561,0.531,373,4,1.81,40,1.45,6,8,11,7,28.0,Critical
+Software development,3–6 months,1–5 people,Kanban,0,8,0.612,0.365,66,4,4.55,50,0.819,4,0,7,4,17.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,0,7,0.307,0.288,38,1,2.78,50,0.656,4,14,2,1,6.0,Medium
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,10,0.305,0.612,93,1,2.67,75,0.921,4,43,7,2,15.0,High
+Software development,1–3 months,1–5 people,Kanban,0,15,0.782,0.173,80,8,4.99,40,1.45,10,0,11,3,28.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,9,0.412,0.314,56,3,3.67,60,0.633,5,31,2,1,5.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,1,8,0.629,0.554,48,5,2.19,60,0.529,0,28,0,0,8.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,17,0.626,0.568,98,9,2.65,40,1.45,3,38,7,4,11.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,2,13,0.771,0.61,110,10,2.93,50,1.45,4,42,4,3,10.0,High
+Software development,3–6 months,1–5 people,Kanban,1,12,0.703,0.56,48,5,4.96,60,0.74,4,19,5,3,17.0,High
+Software development,3–6 months,6–10 people,Kanban,2,9,0.772,0.126,60,5,3.18,75,0.576,7,42,6,5,18.0,Critical
+Software development,3–6 months,1–5 people,Kanban,0,6,0.625,0.583,42,4,2.54,50,0.566,1,0,5,3,16.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,6,0.506,0.323,51,2,3.62,40,0.584,2,26,1,0,4.0,Low
+Software development,1–3 months,1–5 people,Kanban,4,16,0.468,0.439,111,7,3.1,50,1.338,5,71,6,3,11.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,7,0.458,0.305,64,2,1.98,30,1.424,8,74,5,2,13.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,2,9,0.485,0.523,78,2,4.55,30,1.45,6,18,5,1,15.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,19,0.288,0.399,100,4,1.85,110,0.725,4,81,1,0,10.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,2,11,0.488,0.54,94,3,4.68,30,1.45,5,34,8,3,18.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,0,17,0.465,0.201,156,3,4.33,40,1.45,6,6,9,4,16.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,11,0.224,0.196,51,1,2.04,90,0.335,1,91,0,0,4.0,Low
+Software development,3–6 months,1–5 people,Kanban,2,19,0.387,0.329,132,4,4.12,75,1.358,5,42,10,3,,Critical
+Software development,1–3 months,6–10 people,Kanban,3,18,0.711,0.102,86,8,4.27,60,0.916,5,62,10,5,23.0,Critical
+Software development,1–3 months,11–25 people,Kanban,3,13,0.593,0.46,93,8,3.73,60,1.123,8,32,5,4,15.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,16,0.748,0.254,57,8,3.65,110,0.381,8,0,4,1,15.0,High
+Software development,3–6 months,11–25 people,Kanban,3,12,0.569,0.39,93,7,1.96,30,1.45,6,57,8,3,21.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,2,20,0.781,0.136,114,12,1.99,50,1.45,6,42,7,4,19.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,11,0.741,0.189,74,3,4.13,90,0.563,3,19,5,1,16.0,High
+Software development,3–6 months,6–10 people,Kanban,1,18,0.267,0.424,57,2,2.14,75,0.321,2,14,4,1,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,15,0.864,0.259,112,14,2.57,110,0.674,7,56,6,4,13.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,1,15,0.21,0.212,93,2,3.4,50,1.28,2,20,4,1,8.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,11,0.606,0.219,77,7,2.33,110,0.517,3,9,1,0,6.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,4,18,0.739,0.212,90,8,4.33,50,1.153,7,90,6,3,14.0,High
+Software development,1–3 months,6–10 people,Kanban,1,17,0.426,0.424,67,6,4.38,75,,1,19,6,5,11.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,3,18,0.607,0.187,104,10,4.49,90,0.799,1,69,3,3,4.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,18,0.446,0.289,164,9,1.96,40,1.45,6,64,6,3,17.0,Critical
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,4,8,0.241,0.458,35,0,3.17,40,0.548,2,95,3,2,3.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,19,0.206,0.367,140,4,4.51,60,1.45,8,77,11,5,19.0,Critical
+Software development,3–6 months,11–25 people,Kanban,3,18,0.265,0.411,59,3,2.96,90,0.532,2,68,2,2,4.0,Low
+Software development,3–6 months,6–10 people,Kanban,4,9,0.267,0.23,69,2,4.03,30,1.45,9,91,6,3,,High
+Software development,1–3 months,6–10 people,Kanban,4,20,0.615,0.585,406,9,3.69,90,0.565,8,65,6,4,18.0,High
+Software development,3–6 months,6–10 people,Kanban,0,13,0.558,0.315,77,5,2.91,50,0.979,1,0,5,1,11.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,3,10,0.51,0.249,53,3,2.68,50,0.649,4,39,3,0,6.0,Low
+Marketing campaign,3–6 months,1–5 people,Kanban,0,9,0.671,0.57,33,6,3.89,50,0.477,4,0,2,0,7.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,4,11,0.211,0.441,57,1,2.23,90,0.416,4,94,2,1,15.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,0,6,0.384,0.419,31,1,4.55,40,0.476,1,0,4,3,9.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,1,16,0.729,0.561,102,9,3.64,60,1.129,3,24,6,0,16.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,16,0.819,0.13,149,12,2.16,40,1.45,5,4,6,2,14.0,Critical
+Software development,3–6 months,1–5 people,Kanban,3,16,0.498,0.536,96,6,4.05,90,0.714,0,78,3,2,8.0,Low
+Software development,3–6 months,1–5 people,Kanban,0,14,0.255,0.452,125,3,3.18,75,1.283,4,0,5,2,10.0,High
+Software development,3–6 months,1–5 people,Kanban,0,11,0.743,0.287,66,6,2.45,40,0.956,7,2,10,5,28.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,2,16,0.802,0.233,59,11,4.88,50,0.855,4,42,3,1,7.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,4,19,0.481,0.154,85,8,4.1,50,1.338,4,93,12,2,22.0,High
+Software development,3–6 months,1–5 people,Kanban,2,7,0.365,0.589,39,2,3.7,50,0.516,0,48,3,2,6.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,2,11,0.23,0.174,56,2,4.52,75,0.451,1,52,2,1,6.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,3,20,0.602,0.235,172,9,3.54,60,1.45,8,70,6,2,15.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,2,18,0.819,0.459,133,8,3.21,60,1.411,4,40,8,4,16.0,Critical
+Software development,1–3 months,6–10 people,Kanban,1,20,0.661,0.469,135,12,2.41,75,1.239,8,17,9,5,28.0,Critical
+Marketing campaign,3–6 months,6–10 people,Kanban,2,8,0.416,0.184,49,1,2.29,60,0.438,3,59,0,0,7.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,0,12,0.637,0.523,66,4,3.18,40,0.914,4,0,4,3,8.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,1,7,0.766,0.365,48,5,3.26,40,0.809,4,7,1,1,7.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,3,18,0.524,0.541,68,6,4.15,50,0.786,2,76,4,3,14.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,13,0.757,0.145,52,7,3.21,60,0.596,3,39,1,1,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,9,0.466,0.122,44,4,3.7,40,0.892,1,19,4,1,13.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,0,7,0.437,0.431,28,1,4.46,60,0.544,2,10,4,2,9.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,4,17,0.596,0.178,125,4,4.98,50,1.45,5,56,6,4,16.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,18,0.516,0.373,56,4,2.83,75,0.637,2,16,1,1,6.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,0,19,0.864,0.107,76,9,4.69,30,1.45,10,0,9,8,11.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,20,0.551,0.506,342,10,4.38,60,1.45,5,63,6,3,13.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,2,18,0.462,0.568,170,8,2.02,30,1.45,4,63,6,4,16.0,Critical
+Software development,1–3 months,11–25 people,Kanban,2,17,0.469,0.536,104,6,2.87,50,1.45,3,31,6,5,12.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,18,0.573,0.598,111,6,2.5,30,,3,100,3,1,11.0,Medium
+Marketing campaign,3–6 months,1–5 people,Kanban,1,20,0.441,0.57,160,6,3.93,60,1.45,0,23,8,2,19.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,12,0.692,0.331,38,3,3.58,75,0.414,6,29,0,0,6.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,3,17,0.459,0.307,98,7,3.38,40,,3,76,6,4,16.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,18,0.461,0.566,65,7,4.24,75,0.635,3,77,2,0,9.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,7,0.62,0.582,39,1,2.87,60,0.704,2,32,4,2,6.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,16,0.241,0.606,150,3,3.02,60,1.45,7,50,10,7,15.0,Critical
+Marketing campaign,3–6 months,1–5 people,Kanban,3,11,0.646,0.5,86,6,4.57,60,0.927,2,74,1,0,2.0,Low
+Software development,3–6 months,1–5 people,Kanban,0,7,0.543,0.205,65,2,,50,0.811,2,0,6,3,18.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,8,0.508,0.591,62,3,4.28,75,0.582,2,0,4,4,13.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,3,7,0.689,0.593,48,4,2.49,75,0.422,0,70,0,0,4.0,Low
+Marketing campaign,3–6 months,1–5 people,Kanban,0,19,0.716,0.446,150,6,2.16,75,1.45,2,0,2,1,7.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,17,0.775,0.546,123,7,2.47,50,1.45,4,99,2,1,13.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,0,7,0.455,0.392,42,2,3.15,60,0.32,1,0,3,1,4.0,Low
+Software development,3–6 months,1–5 people,Kanban,4,15,0.422,0.591,73,6,2.56,40,1.314,3,85,6,1,14.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,15,0.686,0.149,95,8,4.68,60,1.07,4,54,3,1,7.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,13,0.596,0.549,60,6,3.95,30,1.384,6,51,12,4,25.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,15,0.63,0.129,92,8,3.13,40,1.45,7,7,6,3,21.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,19,0.578,0.276,75,8,2.68,60,1.006,2,38,4,3,12.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,3,13,0.725,0.17,86,4,3.02,90,0.776,6,74,6,3,17.0,High
+Software development,1–3 months,1–5 people,Kanban,3,15,0.329,0.349,68,3,3.32,30,1.45,3,61,5,3,9.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,1,14,0.578,0.221,68,8,4.08,60,0.775,2,24,6,5,8.0,High
+Software development,1–3 months,11–25 people,Kanban,2,11,0.308,0.595,68,3,2.09,60,0.728,1,42,3,2,9.0,Medium
+Software development,3–6 months,6–10 people,Kanban,4,19,0.477,0.391,77,9,4.52,110,0.32,4,93,2,1,6.0,Low
+Software development,1–3 months,11–25 people,Kanban,1,12,0.652,0.567,111,4,2.21,60,1.263,3,20,6,0,17.0,High
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,3,17,0.535,0.245,100,7,2.64,40,1.45,3,61,3,1,11.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,15,0.458,0.114,79,5,,40,1.157,7,0,5,1,15.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,16,0.802,0.503,51,7,2.41,60,0.583,6,64,3,2,16.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,17,0.726,0.465,144,6,2.12,40,1.45,5,0,9,2,23.0,Critical
+Software development,1–3 months,1–5 people,Kanban,1,17,0.558,0.384,120,9,3.84,90,0.954,4,28,3,1,12.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,2,14,0.846,0.524,79,10,3.06,90,0.49,2,48,4,3,9.0,Medium
+Software development,1–3 months,1–5 people,Kanban,1,15,0.489,0.537,68,6,2.09,110,0.32,6,28,6,4,18.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,0,13,0.736,0.406,101,5,1.81,50,1.228,8,0,12,2,28.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,11,0.314,0.602,100,2,2.05,75,1.079,6,55,2,1,8.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,16,0.394,0.474,87,2,3.47,75,0.682,3,0,3,0,9.0,Medium
+Marketing campaign,1–3 months,11–25 people,Kanban,4,19,0.43,0.452,73,4,2.54,30,1.45,5,80,5,2,15.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,16,0.272,0.288,59,3,4.29,50,1.066,5,20,6,2,23.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,1,17,0.541,0.101,51,5,4.54,40,0.791,2,27,1,1,7.0,Medium
+Marketing campaign,1–3 months,6–10 people,Kanban,4,18,0.331,0.225,141,6,2.26,50,1.45,6,76,1,1,13.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,11,0.631,0.497,103,5,2.88,110,0.773,3,0,5,3,12.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,0,6,0.329,0.469,56,0,2.27,90,0.551,3,0,3,0,14.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,3,11,0.284,0.272,89,1,2.72,50,1.068,8,47,3,3,17.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,0,17,0.859,0.425,68,13,2.57,60,0.696,4,7,2,2,9.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,4,18,0.648,0.202,168,6,4.32,40,1.45,4,81,5,1,8.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,2,13,0.837,0.237,66,5,2.91,50,1.142,5,29,9,3,15.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,17,0.533,0.593,87,6,,30,1.45,3,78,10,4,19.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,7,0.223,0.315,52,0,3.96,60,0.538,3,30,2,1,4.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,15,0.591,0.227,49,7,4.43,60,0.614,5,0,2,1,15.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,4,16,0.58,0.353,133,7,2.76,90,1.094,6,75,7,1,22.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,3,13,0.21,0.301,123,1,2.47,90,1.024,8,53,7,1,23.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,16,0.786,0.479,128,12,4.93,40,1.45,3,100,2,1,5.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,13,0.622,0.6,105,5,2.82,75,0.902,2,39,9,3,19.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,2,13,0.706,0.408,71,7,3.95,40,1.25,9,51,12,8,15.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,15,0.536,0.407,51,3,3.97,50,0.855,2,25,7,4,13.0,High
+Software development,1–3 months,1–5 people,Kanban,2,17,0.621,0.29,138,9,3.44,60,1.45,4,40,7,5,20.0,Critical
+Software development,1–3 months,6–10 people,Kanban,1,9,0.375,0.394,61,2,2.53,30,1.4,1,18,5,3,13.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,1,10,0.862,0.266,89,6,,40,1.411,4,27,10,5,28.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,3,12,0.472,0.101,45,3,3.36,50,0.844,0,84,2,1,0.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,0,9,0.31,0.55,44,3,3.43,40,0.777,1,8,3,2,6.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,1,11,0.238,0.323,58,1,4.27,110,0.493,1,15,4,1,9.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,11,0.633,0.356,81,7,4.07,50,1.121,5,11,4,1,11.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,10,0.869,0.143,81,9,4.72,60,0.941,9,0,8,4,17.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,0,12,0.809,0.535,110,6,4.91,110,0.51,0,14,5,4,6.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,2,13,0.677,0.189,63,5,4.13,60,0.466,5,42,3,2,13.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,16,0.874,0.314,99,9,2.04,50,1.45,5,0,11,2,26.0,Critical
+Software development,3–6 months,11–25 people,Kanban,1,10,0.692,0.537,31,7,3.1,90,0.32,4,21,0,0,5.0,Low
+Software development,3–6 months,1–5 people,Kanban,2,18,0.431,0.338,83,6,3.75,40,1.45,7,40,4,1,,High
+Software development,3–6 months,1–5 people,Agile / Scrum,4,13,0.609,0.584,70,6,3.69,40,1.057,6,91,11,3,24.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,16,0.254,0.209,109,1,2.38,60,1.145,8,0,9,2,18.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,7,0.351,0.472,42,2,3.67,60,0.61,2,46,4,0,13.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,0,8,0.484,0.609,42,1,2.92,75,0.595,0,5,6,3,12.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,2,12,0.337,0.386,84,1,2.88,30,1.45,7,36,7,4,24.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,11,0.848,0.46,92,5,4.47,60,1.138,7,28,5,2,14.0,High
+Software development,3–6 months,11–25 people,Kanban,3,13,0.877,0.304,59,8,3.15,75,0.565,4,55,4,2,10.0,Medium
+Software development,1–3 months,6–10 people,Kanban,2,8,0.452,0.491,41,3,3.49,110,0.32,2,52,2,1,11.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,13,0.682,0.573,98,8,3.6,40,1.45,3,80,7,2,8.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,16,0.477,0.466,128,4,3.6,50,1.45,6,4,10,5,18.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,0,16,0.295,0.587,133,3,2.48,110,0.983,7,0,5,1,15.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,0,9,0.429,0.406,39,3,3.72,60,0.494,2,12,1,0,5.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,1,11,0.359,0.4,71,3,2.87,30,1.45,4,28,9,4,20.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,13,0.423,0.258,115,2,3.9,30,1.45,5,7,6,2,14.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,13,0.346,0.469,72,3,2.27,75,0.697,3,0,6,1,7.0,High
+Software development,1–3 months,1–5 people,Kanban,1,17,0.276,0.559,98,4,4.98,60,1.115,5,23,6,2,24.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,4,11,0.348,0.436,103,4,4.27,60,1.349,6,92,7,2,15.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,16,0.816,0.221,59,11,3.14,90,0.602,3,69,2,1,11.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,19,0.258,0.383,144,2,2.76,50,1.45,4,19,10,1,26.0,Critical
+Software development,1–3 months,6–10 people,Kanban,4,10,0.421,0.493,85,3,3.04,40,0.999,4,100,3,2,13.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,18,0.559,0.588,71,5,4.11,60,0.869,3,33,5,2,14.0,Medium
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,10,0.441,0.181,76,4,3.9,90,0.608,0,59,5,0,6.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,11,0.552,0.166,66,4,4.05,50,0.906,2,31,6,1,11.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,15,0.23,0.315,128,1,4.64,75,1.25,3,40,10,6,16.0,Critical
+Software development,1–3 months,11–25 people,Kanban,3,15,0.641,0.165,133,7,3.26,40,1.45,6,59,5,2,28.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,3,14,0.583,0.61,121,4,3.94,40,1.45,6,72,8,5,15.0,Critical
+Marketing campaign,3–6 months,11–25 people,Kanban,2,9,0.663,0.321,30,3,3.21,90,0.32,2,34,2,2,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,7,0.586,0.377,55,3,3.84,40,1.128,4,52,7,3,14.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,19,0.498,0.218,170,9,3.32,30,1.45,3,61,9,4,13.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,0,19,0.438,0.334,133,8,4.29,75,1.288,9,0,7,3,21.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,19,0.354,0.612,131,4,1.82,50,1.45,3,12,10,5,13.0,Critical
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,0,13,0.54,0.354,42,3,2.49,50,0.718,1,1,1,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,3,19,0.218,0.105,162,3,2.75,75,1.45,3,65,5,3,13.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,2,13,0.423,0.226,42,3,4.83,40,0.711,5,28,5,2,14.0,Medium
+Software development,1–3 months,1–5 people,Kanban,3,7,0.661,0.609,35,2,3.42,60,0.521,4,35,5,4,18.0,High
+Software development,1–3 months,1–5 people,Kanban,2,8,0.274,0.614,72,2,2.97,50,1.014,6,26,6,1,17.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,10,0.243,0.209,91,2,3.09,40,1.45,8,16,6,2,20.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,0,11,0.643,0.42,103,3,3.25,75,1.079,3,6,6,2,15.0,High
+Marketing campaign,3–6 months,1–5 people,Kanban,4,20,0.47,0.14,121,9,4.58,50,1.45,5,90,7,5,27.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,10,0.745,0.4,41,6,4.88,90,0.594,5,26,6,4,12.0,High
+Software development,3–6 months,1–5 people,Kanban,0,15,0.837,0.165,92,7,4.5,90,0.453,7,0,4,2,7.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,10,0.851,0.526,36,7,4.49,90,0.352,6,7,2,2,4.0,Medium
+Software development,1–3 months,6–10 people,Kanban,4,15,0.489,0.589,130,3,2.44,50,1.45,3,93,6,1,16.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,14,0.38,0.19,93,2,2.66,40,1.45,1,23,5,1,10.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,4,8,0.614,0.341,45,5,3.71,90,0.375,2,100,1,1,4.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,12,0.627,0.153,42,6,3.9,60,0.388,1,52,2,0,4.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,4,7,0.623,0.276,39,2,2.45,75,0.327,0,100,0,0,2.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,3,19,0.419,0.134,163,5,4.19,90,1.163,6,55,3,2,11.0,Medium
+Software development,3–6 months,6–10 people,Kanban,0,16,0.243,0.238,121,4,2.44,50,1.45,5,9,5,4,8.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,20,0.343,0.615,70,5,2.64,40,1.167,9,58,4,2,20.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,19,0.305,0.123,76,6,2.78,60,0.783,1,48,3,1,7.0,Low
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,9,0.284,0.547,49,2,4.51,60,0.596,3,28,3,1,8.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,16,0.83,0.14,58,8,4.14,50,0.847,2,35,6,5,17.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,7,0.209,0.375,63,1,3.5,60,0.605,0,16,3,1,2.0,Low
+Software development,1–3 months,6–10 people,Kanban,3,20,0.609,0.335,144,10,4.42,75,1.125,7,72,2,2,9.0,Medium
+Software development,1–3 months,1–5 people,Kanban,4,17,0.844,0.584,61,14,4.4,50,0.879,4,80,4,4,17.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,0,16,0.445,0.204,129,4,3.05,50,1.45,5,4,9,2,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,20,0.558,0.193,107,4,4.3,75,1.072,8,38,4,2,22.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,3,18,0.673,0.489,82,6,2.46,75,0.82,3,71,6,4,23.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,0,18,0.416,0.477,120,6,3.41,110,0.941,4,8,7,2,10.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,7,0.525,0.464,21,3,2.18,40,0.482,5,25,7,5,20.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,1,6,0.756,0.114,36,4,3.17,90,0.597,3,20,0,0,4.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,0,20,0.707,0.235,169,11,3.47,75,1.45,5,6,8,4,19.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,9,0.75,0.537,81,3,2.06,75,0.534,5,98,2,0,10.0,Low
+Software development,1–3 months,6–10 people,Kanban,2,12,0.871,0.412,62,4,3.28,50,0.592,2,39,5,3,11.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,6,0.452,0.413,43,2,3.89,30,0.988,3,66,4,2,13.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,2,15,0.708,0.254,67,8,3.77,60,0.831,4,21,1,1,6.0,Low
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,4,18,0.61,0.235,119,10,1.97,50,1.45,1,99,8,3,16.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,4,18,0.653,0.592,83,6,2.11,50,1.229,5,99,6,1,16.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,14,0.703,0.478,93,6,2.92,90,0.68,6,58,4,4,5.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,15,0.71,0.166,61,11,4.5,40,0.968,6,18,1,1,12.0,Medium
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,13,0.802,0.588,118,5,4.58,110,0.675,4,40,6,1,9.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,4,12,0.438,0.403,105,2,2.79,60,1.183,5,80,6,4,15.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,2,14,0.644,0.273,72,8,4.1,90,0.653,2,49,4,2,8.0,Medium
+Software development,1–3 months,1–5 people,Kanban,2,20,0.391,0.307,160,6,3.65,50,1.45,5,31,6,2,13.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,0,9,0.604,0.477,32,6,4.95,60,0.333,2,0,7,3,15.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,13,0.711,0.296,101,9,2.1,60,1.229,3,77,5,1,12.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,15,0.738,0.401,72,10,3.55,90,0.528,6,68,0,0,8.0,Low
+Software development,1–3 months,6–10 people,Kanban,1,14,0.486,0.469,54,2,3.7,40,1.065,7,18,11,6,27.0,Critical
+Software development,1–3 months,11–25 people,Kanban,2,6,0.546,0.202,44,2,2.78,40,0.648,2,41,2,2,9.0,Low
+Software development,1–3 months,6–10 people,Kanban,2,10,0.427,0.591,60,4,1.95,110,0.32,2,46,2,2,10.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,0,15,0.315,0.285,96,3,1.97,30,1.45,2,0,11,7,,Critical
+Software development,1–3 months,6–10 people,Kanban,4,16,0.377,0.318,102,6,3.25,60,1.221,5,98,5,0,13.0,Medium
+Marketing campaign,1–3 months,11–25 people,Kanban,4,17,0.82,0.463,57,12,4.02,30,1.207,12,67,6,3,20.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,20,0.41,0.417,66,3,4.04,30,1.45,0,100,8,2,8.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,1,16,0.863,0.329,110,10,2.38,60,1.45,5,10,12,6,,Critical
+Software development,1–3 months,11–25 people,Kanban,1,14,0.364,0.438,98,4,4.55,60,1.051,6,26,7,5,22.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,0,10,0.692,0.569,33,3,3.01,60,0.558,3,13,6,4,14.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,3,11,0.59,0.516,60,4,4.89,60,0.404,2,81,3,2,6.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,18,0.674,0.529,125,11,2.18,75,1.279,4,38,2,1,8.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,13,0.638,0.234,94,4,4.48,110,0.486,3,92,7,3,20.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,4,16,0.681,0.318,134,7,4.71,50,1.45,5,99,9,4,19.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,7,0.816,0.388,40,5,4.43,50,0.436,3,20,5,3,8.0,High
+Software development,3–6 months,11–25 people,Kanban,4,7,0.583,0.123,45,4,4.39,50,0.612,0,80,1,0,2.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,0,9,0.246,0.5,60,1,2.96,75,0.455,3,0,3,2,9.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,2,8,0.384,0.268,40,3,4.08,50,0.526,1,30,0,0,3.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,2,15,0.682,0.247,50,11,3.65,75,0.679,1,60,5,3,11.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,4,15,0.536,0.235,45,6,3.16,60,0.504,1,74,4,3,6.0,Low
+Software development,3–6 months,1–5 people,Kanban,3,14,0.573,0.247,118,4,4.98,60,1.45,4,43,4,1,7.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,4,10,0.606,0.276,43,5,2.73,90,0.32,3,75,2,1,11.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,14,0.46,0.415,99,3,3.12,60,1.317,7,16,11,6,28.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,7,0.726,0.403,47,5,4.69,60,0.345,6,86,4,0,11.0,Low
+Software development,1–3 months,11–25 people,Kanban,4,13,0.692,0.233,72,7,2.72,50,0.959,8,66,6,2,13.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,4,8,0.686,0.207,67,3,2.29,60,0.706,4,66,4,2,17.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,2,7,0.686,0.53,52,3,2.79,50,0.902,8,35,4,2,10.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,8,0.805,0.148,25,5,4.23,90,0.32,4,21,8,5,12.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,4,7,0.605,0.367,56,4,4.55,50,,2,67,3,1,6.0,Low
+Software development,1–3 months,1–5 people,Kanban,3,13,0.858,0.371,81,6,2.17,40,1.239,12,41,7,4,24.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,14,0.281,0.399,73,4,3.79,40,1.137,6,82,4,1,11.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,2,15,0.63,0.561,115,4,3.62,60,1.434,4,38,6,3,16.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,4,12,0.688,0.424,89,8,3.94,90,0.779,6,79,2,1,13.0,Medium
+Marketing campaign,3–6 months,6–10 people,Kanban,3,8,0.525,0.606,40,4,3.95,50,0.516,5,77,2,0,7.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,3,6,0.396,0.553,56,1,4.87,50,0.707,1,95,4,2,5.0,Low
+Software development,1–3 months,6–10 people,Kanban,0,16,0.574,0.212,115,4,2.91,50,1.45,4,0,7,2,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,2,20,0.448,0.225,138,8,2.76,110,0.73,2,30,5,1,16.0,Medium
+Software development,1–3 months,6–10 people,Kanban,3,10,0.818,0.279,34,8,3.66,90,0.32,5,60,5,4,9.0,Medium
+Software development,1–3 months,1–5 people,Kanban,3,9,0.443,0.304,43,2,3.17,40,0.786,2,70,3,1,12.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,10,0.319,0.388,59,2,3.32,60,0.645,6,82,5,2,13.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,9,0.592,0.221,63,5,2.02,75,0.627,0,35,4,3,5.0,Medium
+Software development,1–3 months,6–10 people,Kanban,1,9,0.469,0.216,56,2,2.27,75,0.527,2,50,4,2,11.0,Medium
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,4,13,0.265,0.298,103,3,4.79,60,1.244,4,66,2,0,13.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,4,17,0.584,0.449,80,7,2.02,75,0.576,0,87,1,0,6.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,0,16,0.566,0.458,121,4,3.69,60,1.45,6,13,6,4,17.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,20,0.318,0.608,166,6,4.21,40,3.135,6,10,6,1,11.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,11,0.606,0.205,87,4,1.84,30,1.45,1,100,3,1,8.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,13,0.586,0.304,104,8,2.51,50,1.45,3,8,12,1,23.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,3,11,0.726,0.602,96,6,3.01,30,1.45,4,79,5,2,10.0,Medium
+Software development,1–3 months,1–5 people,Kanban,0,6,0.446,0.459,21,2,3.42,50,0.397,2,25,2,1,8.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,0,11,0.369,0.408,82,2,2.89,90,0.636,3,4,4,1,11.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,3,9,0.847,0.381,83,5,3.88,90,0.498,2,47,1,1,7.0,Low
+Software development,1–3 months,6–10 people,Kanban,3,13,0.582,0.139,87,7,2.52,30,1.45,3,58,5,3,15.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,2,8,0.218,0.565,35,1,1.88,30,0.609,1,74,2,0,9.0,Low
+Software development,1–3 months,1–5 people,Kanban,4,17,0.758,0.425,161,12,1.81,75,1.45,10,59,6,3,19.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,1,18,0.334,0.397,74,4,2.91,60,0.804,2,30,4,2,5.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,20,0.735,0.381,103,8,2.96,40,1.45,7,7,8,5,25.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,3,7,0.68,0.304,28,2,4.84,75,0.32,3,50,1,0,8.0,Low
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,3,7,0.859,0.232,42,5,1.94,40,0.639,2,79,1,0,12.0,Low
+Marketing campaign,3–6 months,11–25 people,Kanban,1,20,0.857,0.493,114,12,3.5,30,1.45,1,26,12,6,14.0,Critical
+Marketing campaign,3–6 months,11–25 people,Kanban,3,18,0.387,0.365,111,5,3.65,75,1.028,7,54,9,3,22.0,Critical
+Software development,1–3 months,6–10 people,Kanban,2,14,0.721,0.118,126,7,4.04,60,1.374,11,20,12,6,28.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,2,10,0.415,0.308,61,3,3.84,50,1.002,3,20,6,2,11.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,4,13,0.628,0.583,82,7,1.83,75,0.779,3,96,2,1,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,14,0.606,0.294,122,7,3.82,90,1.011,3,19,9,4,16.0,High
+Software development,3–6 months,11–25 people,Kanban,3,18,0.237,0.315,149,4,2.83,30,1.45,6,42,8,2,22.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,13,0.204,0.424,59,1,4.27,60,0.846,7,81,8,2,16.0,Medium
+Marketing campaign,3–6 months,1–5 people,Kanban,3,6,0.239,0.517,18,1,2.4,40,0.38,4,71,2,1,6.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,4,16,0.287,0.448,113,2,4.09,60,1.263,4,84,5,1,12.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,17,0.375,0.542,144,6,3.8,60,1.45,6,40,7,3,15.0,High
+Marketing campaign,3–6 months,11–25 people,Kanban,1,10,0.817,0.159,65,7,3.89,50,0.921,5,19,3,1,9.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,4,7,0.553,0.581,30,2,2.36,40,0.649,5,76,6,6,17.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,8,0.742,0.57,62,5,3.94,75,0.613,7,60,2,1,15.0,Medium
+Software development,3–6 months,11–25 people,Kanban,1,18,0.77,0.37,132,10,4.16,50,1.407,8,22,7,3,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,12,0.7,0.425,80,4,3.37,90,0.717,6,29,7,2,20.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,1,13,0.466,0.211,111,4,2.89,50,1.45,5,28,7,4,14.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,20,0.787,0.333,161,7,2.33,90,1.198,6,75,6,3,24.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,0,6,0.705,0.205,44,4,2.73,60,0.624,3,8,6,4,15.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,3,9,0.705,0.111,65,6,4.24,50,0.972,7,64,4,4,11.0,Medium
+Software development,3–6 months,11–25 people,Kanban,2,18,0.813,0.61,131,14,3.11,75,1.122,7,28,3,2,10.0,High
+Software development,3–6 months,6–10 people,Kanban,0,14,0.607,0.235,89,8,4.05,75,0.971,3,0,3,3,9.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,3,6,0.559,0.408,36,3,4.17,60,0.32,4,72,2,1,13.0,Low
+Software development,1–3 months,11–25 people,Kanban,3,16,0.805,0.256,121,9,3.96,60,1.384,6,77,4,1,15.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,8,0.509,0.293,55,1,3.96,60,0.613,2,46,2,1,7.0,Low
+Marketing campaign,3–6 months,6–10 people,Kanban,2,17,0.752,0.307,105,8,3.75,60,1.108,8,55,8,5,13.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,17,0.237,0.274,64,4,3.46,60,0.772,3,36,4,2,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,18,0.201,0.431,136,4,2.43,75,1.408,5,0,9,0,21.0,High
+Software development,1–3 months,1–5 people,Kanban,0,12,0.559,0.6,86,6,,50,1.336,8,0,10,5,12.0,Critical
+Software development,3–6 months,6–10 people,Kanban,1,10,0.25,0.323,52,1,4.89,60,0.685,2,29,4,0,9.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,19,0.864,0.606,101,8,3.29,60,0.957,5,55,5,4,16.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,0,14,0.204,0.447,64,3,4.79,110,0.32,2,0,2,1,7.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,15,0.688,0.416,138,5,4.99,50,1.45,6,65,4,3,17.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,2,8,0.366,0.223,68,2,3.36,40,1.168,10,11,7,4,17.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.858,0.133,99,8,4.12,40,1.45,2,52,5,2,8.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,14,0.459,0.543,78,4,3.86,75,0.946,3,89,4,2,10.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,0,10,0.219,0.398,77,1,2.56,60,0.898,4,1,4,3,13.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,4,17,0.218,0.315,109,4,1.95,50,1.45,3,88,6,2,14.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,1,8,0.576,0.522,74,4,3.25,40,1.394,2,14,5,3,8.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,16,0.871,0.262,53,10,4.32,90,0.413,2,20,4,1,11.0,Low
+Marketing campaign,1–3 months,1–5 people,Kanban,2,20,0.866,0.507,64,12,2.84,60,1.047,2,47,7,3,12.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,14,0.429,0.271,93,6,4.31,60,0.956,4,84,5,3,8.0,Medium
+Software development,1–3 months,6–10 people,Kanban,1,7,0.528,0.579,30,3,3.9,40,0.445,7,6,8,4,21.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,14,0.268,0.239,96,2,4.03,40,3.233,4,92,3,1,6.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,1,13,0.555,0.172,105,6,2.71,30,1.45,3,24,3,2,8.0,High
+Marketing campaign,3–6 months,1–5 people,Kanban,1,14,0.608,0.463,54,4,3.3,50,0.841,1,30,2,1,3.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,3,10,0.371,0.185,58,1,2.38,60,0.601,1,78,2,1,12.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,3,15,0.616,0.594,112,9,2.59,50,1.441,3,64,2,0,12.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,9,0.812,0.441,75,6,2.09,50,1.201,10,7,9,6,16.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,0,14,0.201,0.22,87,1,2.21,30,1.45,5,14,8,2,19.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,1,14,0.356,0.209,60,3,2.47,50,0.997,4,9,12,3,21.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,2,15,0.343,0.58,102,5,3.66,40,1.45,7,14,12,4,24.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,0,17,0.284,0.416,101,4,3.21,40,1.45,1,10,10,2,12.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,0,19,0.313,0.565,152,5,2.65,30,1.45,5,0,5,1,17.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,4,17,0.626,0.157,112,4,4.56,75,0.955,9,64,7,5,13.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,0,17,0.27,0.581,81,5,3.48,110,0.491,1,14,3,1,7.0,Medium
+Software development,1–3 months,1–5 people,Kanban,2,19,0.702,0.37,150,14,4.75,60,1.45,4,41,10,6,21.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,3,9,0.803,0.448,57,5,3.83,30,1.37,2,53,7,7,21.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,10,0.83,0.294,41,5,1.85,110,0.348,6,40,6,4,19.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,2,13,0.649,0.131,86,7,4.72,110,0.658,1,28,3,0,4.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,0,12,0.334,0.598,109,4,4.54,60,1.333,5,0,6,0,18.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,3,16,0.258,0.617,121,4,3.83,40,1.45,4,42,11,1,27.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,3,6,0.358,0.29,29,2,3.51,75,0.453,2,71,2,1,5.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,4,8,0.854,0.591,60,5,3.25,110,0.483,5,77,2,2,7.0,Low
+Software development,1–3 months,1–5 people,Kanban,4,17,0.854,0.187,82,9,3.34,75,0.921,3,98,4,1,9.0,Medium
+Software development,1–3 months,6–10 people,Kanban,1,18,0.46,0.18,117,6,4.26,60,1.45,3,22,7,3,19.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,0,10,0.422,0.138,64,4,3.44,60,0.721,1,20,6,2,18.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,1,10,0.547,0.303,46,3,2.36,110,0.335,5,13,1,1,5.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,0,14,0.398,0.127,73,3,1.99,30,1.45,1,0,1,0,6.0,Low
+Software development,1–3 months,6–10 people,Kanban,2,13,0.866,0.305,118,10,2.2,40,1.45,5,43,5,3,13.0,High
+Software development,3–6 months,6–10 people,Kanban,0,8,0.35,0.172,37,2,2.6,90,0.32,4,0,4,2,10.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,4,13,0.451,0.48,106,5,2.98,40,1.45,2,68,5,3,9.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,3,18,0.492,0.533,132,4,4.66,50,1.45,3,53,5,2,10.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,1,16,0.285,0.458,103,2,2.57,50,1.381,8,4,10,6,27.0,Critical
+Software development,1–3 months,11–25 people,Kanban,4,18,0.46,0.204,70,4,2.82,50,0.793,3,100,5,2,10.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,3,15,0.783,0.499,64,10,2.51,30,1.45,10,62,5,3,21.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,2,19,0.295,0.23,79,5,3.55,60,0.897,2,42,7,4,20.0,High
+Software development,1–3 months,1–5 people,Agile / Scrum,0,9,0.597,0.495,61,3,3.77,50,0.983,5,2,6,3,19.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,1,6,0.477,0.395,55,2,3.5,60,0.874,1,1,5,4,12.0,High
+Marketing campaign,3–6 months,6–10 people,Kanban,2,7,0.316,0.291,60,1,4.85,50,0.882,3,37,7,4,9.0,High
+Software development,3–6 months,11–25 people,Kanban,3,20,0.208,0.143,63,3,4.99,110,0.32,1,75,4,1,5.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,15,0.386,0.53,71,6,4.48,60,0.894,2,26,3,1,6.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,9,0.242,0.589,36,2,4.38,110,0.32,4,58,2,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,18,0.456,0.446,168,4,2.97,50,1.45,4,20,6,1,15.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,10,0.751,0.602,45,6,3.66,30,0.931,1,30,4,2,9.0,Medium
+Software development,3–6 months,6–10 people,Kanban,2,14,0.689,0.586,60,5,2.92,75,0.496,2,46,4,1,10.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,0,9,0.844,0.201,63,3,4.31,90,0.461,2,12,5,2,14.0,Medium
+Software development,3–6 months,1–5 people,Kanban,2,7,0.49,0.48,46,1,2.35,30,1.154,4,46,4,2,11.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,1,10,0.681,0.282,44,3,2.49,60,0.567,1,32,1,1,4.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,9,0.652,0.354,66,3,1.92,75,0.826,5,39,7,2,18.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,3,14,0.348,0.182,50,4,3.75,40,0.943,2,78,2,1,8.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,6,0.406,0.607,18,1,4.0,60,0.32,2,45,5,2,11.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,9,0.56,0.478,31,4,1.81,50,0.391,1,62,3,1,7.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,14,0.742,0.239,75,11,3.43,30,1.45,7,40,9,6,20.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,3,11,0.514,0.293,102,4,3.01,90,0.713,1,68,5,2,7.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,1,15,0.355,0.32,98,4,4.34,60,1.042,6,14,5,2,11.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,4,15,0.876,0.489,118,12,1.92,75,0.778,5,100,3,2,14.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,1,20,0.279,0.581,101,2,1.96,75,0.808,0,14,2,1,8.0,Medium
+Software development,3–6 months,6–10 people,Kanban,1,18,0.85,0.267,138,11,3.78,110,1.057,10,9,5,3,22.0,Critical
+Software development,1–3 months,6–10 people,Kanban,4,9,0.75,0.346,83,5,3.69,60,0.998,12,77,10,6,28.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,1,16,0.77,0.408,85,12,4.46,60,0.932,6,18,2,0,10.0,Medium
+Marketing campaign,1–3 months,11–25 people,Kanban,3,15,0.741,0.305,142,11,3.7,50,1.45,5,60,5,5,8.0,High
+Marketing campaign,3–6 months,6–10 people,Kanban,0,14,0.342,0.362,100,4,4.84,60,0.915,6,0,2,0,12.0,Medium
+Marketing campaign,1–3 months,6–10 people,Kanban,3,17,0.63,0.155,133,9,2.81,60,1.45,6,74,5,4,10.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,8,0.715,0.187,37,4,3.07,75,0.494,5,100,6,4,13.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,11,0.707,0.309,78,7,4.93,50,1.061,3,66,11,5,25.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,18,0.385,0.576,113,7,2.14,40,1.45,3,34,5,2,12.0,High
+Software development,1–3 months,1–5 people,Kanban,4,19,0.323,0.282,175,4,4.35,90,1.291,8,98,11,5,,Critical
+Software development,1–3 months,6–10 people,Kanban,1,6,0.423,0.23,53,2,1.84,90,0.56,0,15,6,3,11.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,1,13,0.526,0.486,72,7,3.36,50,1.024,5,40,4,2,17.0,High
+Software development,3–6 months,1–5 people,Agile / Scrum,0,9,0.59,0.594,82,4,2.29,75,0.584,4,14,3,3,13.0,High
+Software development,3–6 months,11–25 people,Kanban,3,8,0.769,0.339,70,2,3.72,60,1.089,4,82,4,2,11.0,Medium
+Software development,1–3 months,6–10 people,Kanban,3,6,0.723,0.104,41,2,4.35,75,0.32,3,74,2,1,12.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,3,14,0.66,0.458,49,9,1.91,50,0.647,5,37,5,4,13.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,3,16,0.379,0.316,64,2,2.32,60,0.611,6,48,6,1,14.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,0,13,0.526,0.45,45,5,2.9,30,0.91,0,9,3,3,5.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,11,0.428,0.244,40,4,2.62,40,0.635,1,62,1,1,10.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,17,0.36,0.101,158,6,3.03,75,1.45,4,61,5,4,14.0,High
+Software development,3–6 months,11–25 people,Kanban,1,15,0.207,0.279,65,3,4.85,50,1.051,4,28,3,0,10.0,Medium
+Software development,3–6 months,6–10 people,Kanban,2,19,0.431,0.466,142,7,2.12,30,1.45,5,38,11,5,24.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,4,11,0.374,0.304,78,2,3.15,40,1.224,6,68,7,4,20.0,Critical
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,2,9,0.589,0.214,63,2,3.26,50,0.926,0,60,4,1,6.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,12,0.242,0.341,52,2,2.7,75,0.539,2,74,3,1,8.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,13,0.384,0.491,87,2,2.69,50,1.229,5,38,10,3,24.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,3,12,0.23,0.162,84,2,4.09,75,0.806,4,73,1,0,5.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,3,18,0.636,0.46,120,12,3.78,90,0.906,2,69,4,3,9.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,3,6,0.586,0.447,25,2,4.4,50,0.357,3,82,1,1,3.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,13,0.429,0.293,100,4,3.1,75,0.898,1,72,2,0,5.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,4,12,0.3,0.605,41,3,3.74,40,0.835,3,100,2,0,10.0,Low
+Software development,3–6 months,11–25 people,Kanban,1,9,0.851,0.565,61,7,4.66,50,1.109,7,0,6,3,10.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,4,15,0.597,0.264,87,6,4.52,30,1.45,8,85,7,1,20.0,High
+Software development,1–3 months,11–25 people,Agile / Scrum,3,18,0.662,0.116,83,9,4.74,30,1.45,6,56,7,4,10.0,High
+Marketing campaign,1–3 months,11–25 people,Kanban,2,14,0.561,0.26,115,4,2.66,30,1.45,4,32,2,1,5.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,7,0.748,0.206,29,4,4.95,40,0.421,4,34,5,3,12.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,7,0.81,0.385,63,3,4.41,90,0.575,3,55,2,1,10.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,3,12,0.46,0.578,104,4,4.34,60,1.248,5,38,6,1,17.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,16,0.669,0.553,85,10,3.94,110,0.482,3,31,4,1,12.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,10,0.356,0.259,49,1,4.95,60,0.671,3,29,3,2,11.0,Medium
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,4,10,0.643,0.323,38,5,3.21,60,0.439,1,83,1,0,1.0,Low
+Software development,1–3 months,6–10 people,Agile / Scrum,2,18,0.471,0.119,161,4,4.17,40,1.45,4,32,3,1,9.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,3,6,0.205,0.383,42,0,4.04,60,0.525,2,49,3,1,9.0,Low
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,0,7,0.85,0.133,22,2,4.14,50,0.332,3,0,4,3,9.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,8,0.791,0.588,50,3,4.2,110,0.429,3,0,3,2,6.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,4,20,0.398,0.551,71,9,2.41,110,0.545,5,94,6,4,19.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,0,13,0.878,0.211,87,13,2.92,40,1.45,1,7,7,5,11.0,Critical
+Software development,1–3 months,1–5 people,Kanban,3,8,0.416,0.464,50,3,3.06,60,0.518,3,53,6,2,12.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,4,10,0.512,0.395,35,4,4.19,60,0.403,1,95,0,0,0.0,Low
+Software development,3–6 months,11–25 people,Agile / Scrum,2,20,0.779,0.517,166,15,4.09,60,1.45,6,36,9,4,22.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,4,16,0.407,0.347,75,6,4.47,40,1.351,2,79,5,2,8.0,Medium
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,9,0.506,0.2,58,3,4.32,60,0.703,3,25,4,3,11.0,Medium
+Software development,1–3 months,1–5 people,Kanban,4,9,0.653,0.433,64,2,3.71,75,0.578,5,92,7,2,11.0,High
+Software development,3–6 months,6–10 people,Agile / Scrum,1,7,0.289,0.142,64,1,2.25,50,1.002,3,27,3,2,13.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,2,17,0.487,0.404,105,9,3.83,60,1.126,3,51,4,3,7.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,1,8,0.41,0.211,71,1,4.64,40,1.45,2,15,7,4,15.0,High
+Software development,3–6 months,11–25 people,Kanban,3,10,0.66,0.456,53,4,3.86,110,0.424,8,59,4,3,19.0,High
+Software development,3–6 months,1–5 people,Kanban,0,11,0.292,0.531,94,2,4.67,40,1.45,6,0,4,1,9.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,4,15,0.358,0.157,67,3,5.0,40,1.177,2,78,5,2,10.0,Medium
+Software development,3–6 months,1–5 people,Agile / Scrum,0,15,0.684,0.308,113,9,2.95,50,1.45,8,0,9,4,17.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,1,17,0.306,0.481,60,3,4.11,90,0.418,0,31,2,0,6.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,2,10,0.487,0.185,94,5,3.53,75,0.685,3,25,3,1,11.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,11,0.685,0.395,101,7,3.26,30,1.45,2,0,3,2,10.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,2,11,0.721,0.449,64,3,2.57,40,1.168,4,38,6,3,17.0,High
+Marketing campaign,1–3 months,1–5 people,Agile / Scrum,4,6,0.265,0.284,38,1,2.59,75,0.32,2,100,1,1,7.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,4,17,0.779,0.533,117,12,2.39,50,1.44,8,69,4,2,11.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,14,0.692,0.366,67,7,3.82,30,,7,0,9,4,25.0,Critical
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,2,13,0.431,0.426,95,4,2.25,110,0.569,4,45,3,1,6.0,Low
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,2,20,0.719,0.173,150,14,3.18,40,1.45,11,27,12,6,25.0,Critical
+Software development,1–3 months,1–5 people,Kanban,0,8,0.695,0.112,51,3,3.47,60,0.527,5,0,1,0,15.0,Medium
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,3,20,0.609,0.126,79,6,3.2,50,0.913,1,54,4,1,9.0,Low
+Software development,1–3 months,11–25 people,Agile / Scrum,2,16,0.58,0.57,143,5,4.54,75,1.373,8,27,5,2,16.0,High
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,3,9,0.7,0.559,33,3,3.22,75,0.32,2,85,3,2,9.0,Low
+Software development,1–3 months,1–5 people,Agile / Scrum,1,16,0.879,0.52,113,12,2.07,50,1.45,10,28,1,1,7.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,17,0.593,0.204,62,5,4.98,60,0.754,2,34,1,0,4.0,Low
+Software development,1–3 months,1–5 people,Kanban,3,11,0.75,0.373,43,7,4.5,90,0.32,7,72,4,3,14.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,11,0.706,0.514,34,5,3.91,75,0.32,8,35,8,3,23.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,0,18,0.782,0.451,96,14,4.22,50,1.085,9,0,10,6,28.0,Critical
+Software development,1–3 months,11–25 people,Kanban,1,8,0.849,0.16,57,5,2.21,60,0.699,2,20,2,1,12.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,2,6,0.331,0.566,38,2,4.25,90,0.32,2,75,2,1,7.0,Low
+Marketing campaign,1–3 months,6–10 people,Kanban,4,15,0.313,0.184,110,5,2.46,30,1.45,3,84,6,1,19.0,Medium
+Software development,3–6 months,6–10 people,Agile / Scrum,1,19,0.599,0.189,140,6,3.36,30,1.45,4,29,12,8,24.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,13,0.506,0.569,50,6,2.37,40,0.864,1,30,3,2,8.0,Medium
+Marketing campaign,1–3 months,11–25 people,Kanban,4,8,0.588,0.352,26,2,4.21,90,0.32,1,96,0,0,3.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,3,14,0.743,0.294,98,10,2.59,40,1.45,7,59,6,2,20.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,4,9,0.834,0.388,65,6,2.61,50,1.093,5,70,6,2,20.0,High
+Marketing campaign,3–6 months,11–25 people,Agile / Scrum,3,18,0.484,0.61,119,5,2.15,60,1.45,3,34,5,2,14.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,4,15,0.688,0.162,68,6,4.11,40,1.16,3,100,6,2,7.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,11,0.334,0.494,90,2,2.75,50,1.33,4,0,4,2,6.0,High
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,15,0.563,0.274,52,8,3.46,60,0.604,5,0,4,1,15.0,High
+Software development,1–3 months,1–5 people,Kanban,1,16,0.215,0.161,113,3,2.86,40,1.45,2,29,4,1,9.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,0,16,0.543,0.319,60,3,4.28,110,0.532,1,9,3,2,7.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,3,11,0.571,0.385,79,3,2.52,40,1.254,9,65,4,3,22.0,Critical
+Software development,1–3 months,1–5 people,Agile / Scrum,3,14,0.7,0.207,80,7,4.81,90,0.616,3,79,2,1,6.0,Low
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,6,0.642,0.311,46,3,2.83,60,0.672,2,0,4,0,9.0,Medium
+Software development,1–3 months,1–5 people,Agile / Scrum,0,12,0.444,0.431,40,2,2.13,40,0.727,4,0,6,2,27.0,High
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,0,11,0.204,0.4,72,1,2.57,40,1.197,7,0,8,4,27.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,2,14,0.279,0.476,55,4,2.04,60,0.427,3,54,1,1,5.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,2,20,0.862,0.535,148,13,3.3,50,1.45,5,15,5,2,8.0,High
+Software development,1–3 months,6–10 people,Agile / Scrum,1,20,0.827,0.313,75,15,2.6,40,1.45,6,18,7,6,18.0,Critical
+Software development,3–6 months,1–5 people,Agile / Scrum,4,13,0.421,0.32,45,4,4.64,110,0.32,5,96,2,2,7.0,Low
+Marketing campaign,3–6 months,6–10 people,Agile / Scrum,1,15,0.376,0.358,114,4,3.45,60,1.24,4,31,9,2,11.0,High
+Software development,1–3 months,11–25 people,Kanban,2,7,0.497,0.395,23,3,,90,0.32,0,58,2,1,7.0,Low
+Software development,1–3 months,6–10 people,Kanban,2,13,0.669,0.156,57,5,3.24,40,0.869,4,55,3,2,11.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,1,16,0.443,0.263,133,4,2.43,40,1.45,5,0,9,3,15.0,Critical
+Software development,1–3 months,11–25 people,Kanban,4,16,0.246,0.189,132,4,2.37,60,1.404,4,100,4,2,10.0,Medium
+Marketing campaign,3–6 months,11–25 people,Kanban,4,20,0.474,0.301,171,9,2.76,50,1.45,7,85,10,4,26.0,Critical
+Software development,3–6 months,6–10 people,Agile / Scrum,0,12,0.377,0.606,61,4,2.15,40,0.799,2,18,5,3,5.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,2,19,0.421,0.403,122,4,2.4,30,1.45,5,26,9,2,18.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,0,20,0.311,0.323,160,2,4.8,30,1.45,7,0,7,1,15.0,Critical
+Software development,1–3 months,1–5 people,Kanban,2,14,0.648,0.394,54,4,3.93,75,0.378,2,67,4,2,9.0,Medium
+Software development,3–6 months,11–25 people,Agile / Scrum,3,7,0.558,0.448,53,4,4.75,50,0.795,2,57,3,2,8.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,2,11,0.384,0.326,39,4,2.62,110,0.359,1,44,3,2,6.0,Low
+Marketing campaign,1–3 months,11–25 people,Agile / Scrum,1,17,0.577,0.333,151,7,4.54,40,1.45,5,25,9,4,19.0,Critical
+Marketing campaign,1–3 months,1–5 people,Kanban,1,14,0.535,0.465,99,8,2.96,50,1.33,5,28,3,2,8.0,High
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,1,20,0.741,0.132,124,7,2.26,50,1.45,12,19,12,7,28.0,Critical
+Software development,3–6 months,11–25 people,Agile / Scrum,1,18,0.85,0.381,110,12,4.38,60,1.214,9,14,6,4,16.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,1,6,0.289,0.385,25,0,1.99,90,0.336,4,8,4,0,18.0,Medium
+Software development,1–3 months,11–25 people,Agile / Scrum,3,18,0.801,0.494,94,9,3.1,90,0.945,2,76,3,2,7.0,Medium
+Software development,1–3 months,11–25 people,Kanban,0,11,0.679,0.611,84,8,4.42,30,1.45,6,3,7,2,22.0,Critical
+Software development,3–6 months,6–10 people,Kanban,0,18,0.671,0.514,117,12,3.77,50,1.356,12,0,10,4,16.0,Critical
+Software development,1–3 months,6–10 people,Agile / Scrum,1,20,0.827,0.313,75,15,2.6,40,1.45,6,18,7,6,18.0,Critical
+Marketing campaign,3–6 months,1–5 people,Agile / Scrum,2,10,0.441,0.181,76,4,3.9,90,0.608,0,59,5,0,6.0,Low
+Software development,3–6 months,6–10 people,Agile / Scrum,1,6,0.334,0.443,48,0,2.8,60,0.689,2,8,2,1,7.0,Medium
+Software development,3–6 months,1–5 people,Kanban,2,7,0.591,0.294,52,3,2.24,50,0.845,1,53,4,1,8.0,Medium
+Software development,1–3 months,1–5 people,Kanban,3,8,0.75,0.47,58,6,3.96,50,0.746,4,68,1,1,11.0,Medium
+Software development,1–3 months,6–10 people,Agile / Scrum,2,18,0.471,0.119,161,4,4.17,40,1.45,4,32,3,1,9.0,Medium
+Software development,3–6 months,6–10 people,Kanban,0,11,0.275,0.187,86,1,2.05,50,1.311,4,0,10,4,22.0,Critical
+Software development,1–3 months,6–10 people,Kanban,3,13,0.582,0.139,87,7,2.52,30,1.45,3,58,5,3,15.0,High
+Software development,3–6 months,11–25 people,Agile / Scrum,2,14,0.716,0.486,132,7,4.28,75,1.304,9,46,5,4,20.0,Critical
+Software development,1–3 months,11–25 people,Agile / Scrum,0,9,0.429,0.406,39,3,3.72,60,0.494,2,12,1,0,5.0,Low
+Software development,3–6 months,1–5 people,Agile / Scrum,4,18,0.648,0.202,168,6,4.32,40,1.45,4,81,5,1,8.0,Medium
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,17,0.56,0.342,146,9,2.49,40,1.45,3,87,7,3,16.0,High
+Software development,3–6 months,6–10 people,Kanban,2,19,0.541,0.412,154,7,3.42,75,1.384,12,34,5,3,17.0,Critical
+Marketing campaign,1–3 months,6–10 people,Agile / Scrum,2,11,0.848,0.46,92,5,4.47,60,1.138,7,28,5,2,14.0,High
+Marketing campaign,1–3 months,6–10 people,Kanban,4,15,0.635,0.558,72,8,4.89,75,0.746,2,94,4,0,11.0,Low
