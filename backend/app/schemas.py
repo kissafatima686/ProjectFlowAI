@@ -8,7 +8,13 @@ ProjectType = Literal["Software development", "Marketing campaign"]
 EstimatedDuration = Literal["1–3 months", "3–6 months"]
 TeamSize = Literal["1–5 people", "6–10 people", "11–25 people"]
 DeliveryApproach = Literal["Agile / Scrum", "Kanban"]
-OnboardingTeamSize = Literal["6–10 people", "11–25 people"]
+OnboardingTeamSize = Literal[
+    "Just me (1 person)",
+    "2–5 people",
+    "6–10 people",
+    "11–25 people",
+    "25+ people",
+]
 UserRole = Literal[
     "Project Manager",
     "Software Developer",
@@ -269,6 +275,21 @@ class TaskStatusUpdate(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     status: TaskStatus
+
+
+class TaskSuggestion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    title: str = Field(min_length=1, max_length=140)
+    description: str = Field(default="", max_length=1000)
+    priority: Literal["Low", "Medium", "High"] = "Medium"
+    story_points: int = Field(default=3, ge=1, le=21)
+
+
+class GeneratedRequirementTasks(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    tasks: list[TaskSuggestion] = Field(min_length=2, max_length=6)
 
 
 RiskLevel = Literal["Low", "Medium", "High"]
@@ -651,3 +672,60 @@ class CompletedProjectPlan(BaseModel):
         if len(self.phases) != 4:
             raise ValueError("A completed plan must contain exactly four phases.")
         return self
+
+
+SubscriptionPaymentMethod = Literal["JazzCash", "EasyPaisa", "Bank Transfer / Raast"]
+
+
+class SubscriptionVerifyRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    image_base64: str = Field(min_length=16, max_length=8_000_000)
+    mime_type: Literal["image/jpeg", "image/png", "image/webp"] = "image/jpeg"
+    filename: str = Field(default="receipt.jpg", max_length=200)
+    payment_method: SubscriptionPaymentMethod = "JazzCash"
+
+
+class ReceiptExtraction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    is_payment_receipt: bool
+    amount_pkr: float = Field(ge=0)
+    currency: str = Field(default="PKR", max_length=16)
+    transaction_date: str = Field(default="", max_length=64)
+    transaction_time: str = Field(default="", max_length=64)
+    transaction_id: str = Field(default="", max_length=128)
+    sender_name: str = Field(default="", max_length=120)
+    recipient_name: str = Field(default="", max_length=120)
+    recipient_account: str = Field(default="", max_length=120)
+    payment_status: str = Field(default="", max_length=64)
+    notes: str = Field(default="", max_length=300)
+
+
+class ReceiptCheck(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: str
+    passed: bool
+    detail: str
+
+
+class SubscriptionStatusResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    is_active: bool
+    is_exempt_member: bool = False
+    plan_name: str = "Full Access (PKR 1,000)"
+    amount_pkr: int = 1000
+    status: Literal["active", "exempt_member", "unpaid", "rejected"] = "unpaid"
+    recipient_name: str = "ProjectFlow AI"
+    recipient_account: str = ""
+    recipient_bank: str = "JazzCash / EasyPaisa / Bank Transfer"
+    payment_method: str = ""
+    transaction_id: str = ""
+    transaction_date: str = ""
+    transaction_time: str = ""
+    sender_name: str = ""
+    verified_at: str = ""
+    message: str = ""
+    checks: list[ReceiptCheck] = Field(default_factory=list)

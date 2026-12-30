@@ -8,6 +8,16 @@ from .schemas import GeneratedPlanContent, PlanPhase, ProjectBrief
 from .settings import Settings
 
 
+def _strip_additional_properties(node: object) -> None:
+    if isinstance(node, dict):
+        node.pop("additionalProperties", None)
+        for value in node.values():
+            _strip_additional_properties(value)
+    elif isinstance(node, list):
+        for item in node:
+            _strip_additional_properties(item)
+
+
 class GeminiPlanGenerator:
     def __init__(self, settings: Settings):
         if settings.gemini_api_key is None:
@@ -21,6 +31,7 @@ class GeminiPlanGenerator:
     ) -> AsyncIterator[str]:
         remaining_count = 4 - len(existing_phases)
         schema = GeneratedPlanContent.model_json_schema()
+        _strip_additional_properties(schema)
         schema["properties"]["phases"]["minItems"] = remaining_count
         schema["properties"]["phases"]["maxItems"] = remaining_count
         prompt = self._prompt(brief, existing_phases, remaining_count)

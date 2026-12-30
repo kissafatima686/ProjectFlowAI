@@ -125,3 +125,47 @@ class FirebaseProfileStore:
             reference(f"/users/{uid}/notification_reads", self.settings).update(
                 updates
             )
+
+    def get_subscription(self, uid: str) -> dict[str, Any] | None:
+        raw = reference(f"/users/{uid}/subscription", self.settings).get()
+        if raw is not None and not isinstance(raw, dict):
+            return None
+        return raw
+
+    def is_exempt_member(self, uid: str) -> bool:
+        """Returns True if the user is an invited Team Member (non-owner) in their active workspace."""
+        try:
+            workspace = FirebaseWorkspaceStore(self.settings).active_workspace(uid)
+            role = str(workspace.get("role") or "owner").strip().lower()
+            return role != "owner"
+        except Exception:
+            return False
+
+    def is_transaction_used(self, txn_hash: str) -> bool:
+        if not txn_hash:
+            return False
+        raw = reference(f"/used_payment_txns/{txn_hash}", self.settings).get()
+        return raw is not None
+
+    def activate_subscription(
+        self, uid: str, txn_hash: str, record: dict[str, Any]
+    ) -> dict[str, Any]:
+        now = timestamp()
+        saved = {
+            **record,
+            "status": "active",
+            "is_active": True,
+            "verified_at": now,
+            "uid": uid,
+        }
+        # Reserve the unique transaction ID hash first to prevent replay.
+        reference(f"/used_payment_txns/{txn_hash}", self.settings).set(
+            {
+                "uid": uid,
+                "transaction_id": str(record.get("transaction_id") or ""),
+                "amount_pkr": record.get("amount_pkr", 1000),
+                "verified_at": now,
+            }
+        )
+        reference(f"/users/{uid}/subscription", self.settings).set(saved)
+        return saved

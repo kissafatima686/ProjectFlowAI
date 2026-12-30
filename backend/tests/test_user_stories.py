@@ -95,6 +95,9 @@ class FakeUserStoryStore:
     ) -> None:
         self.quota_calls.append(uid)
 
+    def require_owner_or_manager(self, uid: str, project_id: str) -> None:
+        return None
+
 
 class FakeUserStoryGenerator:
     async def generate(

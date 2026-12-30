@@ -31,6 +31,7 @@ def get_current_claims(
         decoded_token = auth.verify_id_token(
             credentials.credentials,
             app=get_firebase_app(settings),
+            clock_skew_seconds=60,
         )
     except FirebaseConfigurationError as error:
         logger.error("Firebase Admin configuration is unavailable: %s", error)
@@ -44,6 +45,7 @@ def get_current_claims(
         auth.RevokedIdTokenError,
         ValueError,
     ) as error:
+        logger.warning("Firebase token rejected: %s", error)
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Your sign-in session is invalid or expired. Sign in again.",

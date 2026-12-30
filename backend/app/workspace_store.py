@@ -214,6 +214,71 @@ class FirebaseWorkspaceStore:
         }
 
     def get_team(self, uid: str) -> dict[str, Any]:
+        # If user joined a specific project via invite link and owns no projects,
+        # show that specific project's owner as Owner and this user as Member.
+        shared_map = reference(f"/user_shared_projects/{uid}", self.settings).get()
+        if isinstance(shared_map, dict) and shared_map:
+            own_projects = reference(
+                f"/workspaces/{uid}/projects", self.settings
+            ).get()
+            if not isinstance(own_projects, dict) or not own_projects:
+                first_pid, first_meta = next(iter(shared_map.items()))
+                if isinstance(first_meta, dict):
+                    shared_ws = str(first_meta.get("workspace_id") or "")
+                    project_name = str(
+                        first_meta.get("project_name") or "Shared Project"
+                    )
+                    if shared_ws:
+                        ws_members = (
+                            reference(
+                                f"/workspaces/{shared_ws}/members", self.settings
+                            ).get()
+                            or {}
+                        )
+                        owner_rows = [
+                            {"uid": mid, **rec, "role": "owner"}
+                            for mid, rec in ws_members.items()
+                            if isinstance(mid, str)
+                            and isinstance(rec, dict)
+                            and rec.get("role") == "owner"
+                        ] if isinstance(ws_members, dict) else []
+                        shared_members = (
+                            reference(
+                                f"/workspaces/{shared_ws}/projects/{first_pid}/shared_members",
+                                self.settings,
+                            ).get()
+                            or {}
+                        )
+                        joined_rows = [
+                            {
+                                "uid": str(rec.get("uid") or mid),
+                                "full_name": str(
+                                    rec.get("name")
+                                    or rec.get("email")
+                                    or "Team Member"
+                                ),
+                                "email": str(rec.get("email") or ""),
+                                "role": "member",
+                                "joined_at": str(rec.get("joined_at") or ""),
+                            }
+                            for mid, rec in shared_members.items()
+                            if isinstance(rec, dict)
+                        ] if isinstance(shared_members, dict) else []
+                        return {
+                            "workspace_id": shared_ws,
+                            "workspace_name": project_name,
+                            "role": "member",
+                            "workspaces": [
+                                {
+                                    "workspace_id": shared_ws,
+                                    "name": project_name,
+                                    "role": "member",
+                                }
+                            ],
+                            "members": owner_rows + joined_rows,
+                            "invitations": [],
+                        }
+
         workspace = self.active_workspace(uid)
         workspace_id = workspace["workspace_id"]
         members = reference(

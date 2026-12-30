@@ -3,6 +3,7 @@ import json
 from google import genai
 from google.genai import types
 
+from .gemini import _strip_additional_properties
 from .schemas import GeneratedRisks, ProjectBrief
 from .settings import Settings
 
@@ -17,6 +18,8 @@ class GeminiRiskAnalyzer:
         client = genai.Client(
             api_key=self.settings.gemini_api_key.get_secret_value()
         )
+        schema = GeneratedRisks.model_json_schema()
+        _strip_additional_properties(schema)
         prompt = (
             "Analyze the project brief and identify 3 to 6 realistic delivery, "
             "technical, scope, or schedule risks, plus one top AI recommendation "
@@ -36,7 +39,7 @@ class GeminiRiskAnalyzer:
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    response_schema=GeneratedRisks.model_json_schema(),
+                    response_schema=schema,
                     temperature=0.3,
                     max_output_tokens=3072,
                 ),

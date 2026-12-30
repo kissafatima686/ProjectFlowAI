@@ -1,4 +1,6 @@
 import asyncio
+import base64
+import binascii
 import logging
 from typing import Annotated, Any
 
@@ -7,13 +9,22 @@ from firebase_admin import exceptions as firebase_exceptions
 
 from app.auth import get_current_claims, get_current_uid
 from app.firebase_store import FirebaseProjectStore
+from app.gemini_receipt import (
+    GeminiReceiptVerifier,
+    evaluate_receipt,
+    hash_txn_id,
+    normalize_txn_id,
+)
 from app.profile_store import FirebaseProfileStore
 from app.schemas import (
     NotificationItem,
     OnboardingProfile,
+    SubscriptionStatusResponse,
+    SubscriptionVerifyRequest,
     UserSettings,
     UserSettingsUpdate,
 )
+from app.settings import Settings, get_settings
 from shared.dependencies import (
     get_profile_store,
     get_project_store,
@@ -267,3 +278,211 @@ async def mark_all_notifications_read(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Could not update notifications right now.",
         ) from error
+
+
+_MAX_RECEIPT_BYTES = 5 * 1024 * 1024  # 5 MB
+
+
+def _subscription_config_fields(settings: Settings) -> dict[str, Any]:
+    return {
+        "amount_pkr": settings.subscription_amount_pkr,
+        "plan_name": f"Full Access (PKR {settings.subscription_amount_pkr:,})",
+        "recipient_name": settings.subscription_recipient_name,
+        "recipient_account": settings.subscription_recipient_account,
+        "recipient_bank": settings.subscription_recipient_bank,
+    }
+
+
+def get_receipt_verifier(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> GeminiReceiptVerifier:
+    return GeminiReceiptVerifier(settings)
+
+
+@router.get("/subscription/status", response_model=SubscriptionStatusResponse)
+async def get_subscription_status(
+    uid: Annotated[str, Depends(get_current_uid)],
+    profile_store: Annotated[FirebaseProfileStore, Depends(get_profile_store)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> SubscriptionStatusResponse:
+    cfg = _subscription_config_fields(settings)
+    try:
+        is_exempt = await asyncio.to_thread(profile_store.is_exempt_member, uid)
+        if is_exempt:
+            return SubscriptionStatusResponse(
+                is_active=True,
+                is_exempt_member=True,
+                status="exempt_member",
+                message="Invited Team Members have free access — no subscription required.",
+                **cfg,
+            )
+        stored = await asyncio.to_thread(profile_store.get_subscription, uid)
+    except firebase_exceptions.FirebaseError as error:
+        logger.exception("Could not load subscription status for %s.", uid)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Could not check subscription status right now.",
+        ) from error
+
+    if isinstance(stored, dict) and stored.get("is_active") is True:
+        return SubscriptionStatusResponse(
+            is_active=True,
+            is_exempt_member=False,
+            status="active",
+            payment_method=str(stored.get("payment_method") or ""),
+            transaction_id=str(stored.get("transaction_id") or ""),
+            transaction_date=str(stored.get("transaction_date") or ""),
+            transaction_time=str(stored.get("transaction_time") or ""),
+            sender_name=str(stored.get("sender_name") or ""),
+            verified_at=str(stored.get("verified_at") or ""),
+            message="Your Full Access subscription is active.",
+            **cfg,
+        )
+
+    return SubscriptionStatusResponse(
+        is_active=False,
+        is_exempt_member=False,
+        status="unpaid",
+        message=(
+            f"Pay PKR {settings.subscription_amount_pkr:,} and upload your "
+            "payment screenshot for instant automated verification."
+        ),
+        **cfg,
+    )
+
+
+@router.post(
+    "/subscription/verify-screenshot",
+    response_model=SubscriptionStatusResponse,
+)
+async def verify_subscription_screenshot(
+    payload: SubscriptionVerifyRequest,
+    uid: Annotated[str, Depends(get_current_uid)],
+    profile_store: Annotated[FirebaseProfileStore, Depends(get_profile_store)],
+    verifier: Annotated[GeminiReceiptVerifier, Depends(get_receipt_verifier)],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> SubscriptionStatusResponse:
+    cfg = _subscription_config_fields(settings)
+
+    # Team members never need to pay or upload a receipt.
+    is_exempt = await asyncio.to_thread(profile_store.is_exempt_member, uid)
+    if is_exempt:
+        return SubscriptionStatusResponse(
+            is_active=True,
+            is_exempt_member=True,
+            status="exempt_member",
+            message="Invited Team Members have free access — no payment required.",
+            **cfg,
+        )
+
+    raw_b64 = payload.image_base64.strip()
+    if "," in raw_b64 and raw_b64.startswith("data:"):
+        raw_b64 = raw_b64.split(",", 1)[1]
+    try:
+        image_bytes = base64.b64decode(raw_b64, validate=True)
+    except (binascii.Error, ValueError) as error:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid image encoding. Please re-upload your screenshot.",
+        ) from error
+
+    if not image_bytes:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="The uploaded screenshot is empty.",
+        )
+    if len(image_bytes) > _MAX_RECEIPT_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+            detail="Screenshot must be 5 MB or smaller.",
+        )
+
+    try:
+        extraction = await verifier.extract(image_bytes, payload.mime_type)
+    except RuntimeError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail=str(error),
+        ) from error
+    except Exception as error:
+        logger.exception("Receipt verification failed for user %s.", uid)
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not inspect the payment screenshot right now. Please retry.",
+        ) from error
+
+    norm_txn = normalize_txn_id(extraction.transaction_id)
+    txn_hash = hash_txn_id(norm_txn) if len(norm_txn) >= 4 else ""
+    is_duplicate = False
+    if txn_hash:
+        try:
+            is_duplicate = await asyncio.to_thread(
+                profile_store.is_transaction_used, txn_hash
+            )
+        except firebase_exceptions.FirebaseError as error:
+            logger.exception("Could not check transaction uniqueness for %s.", uid)
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Could not verify transaction uniqueness right now.",
+            ) from error
+
+    approved, checks, summary = evaluate_receipt(
+        extraction,
+        settings,
+        is_duplicate_txn=is_duplicate,
+    )
+
+    if not approved:
+        return SubscriptionStatusResponse(
+            is_active=False,
+            is_exempt_member=False,
+            status="rejected",
+            payment_method=payload.payment_method,
+            transaction_id=extraction.transaction_id,
+            transaction_date=extraction.transaction_date,
+            transaction_time=extraction.transaction_time,
+            sender_name=extraction.sender_name,
+            message=summary,
+            checks=checks,
+            **cfg,
+        )
+
+    try:
+        activated = await asyncio.to_thread(
+            profile_store.activate_subscription,
+            uid,
+            txn_hash,
+            {
+                "plan_name": cfg["plan_name"],
+                "amount_pkr": extraction.amount_pkr,
+                "payment_method": payload.payment_method,
+                "transaction_id": extraction.transaction_id,
+                "transaction_date": extraction.transaction_date,
+                "transaction_time": extraction.transaction_time,
+                "sender_name": extraction.sender_name,
+                "recipient_name": extraction.recipient_name,
+                "recipient_account": extraction.recipient_account,
+                "filename": payload.filename,
+            },
+        )
+    except firebase_exceptions.FirebaseError as error:
+        logger.exception("Could not activate subscription for user %s.", uid)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Payment looked valid, but activation failed. Please retry.",
+        ) from error
+
+    return SubscriptionStatusResponse(
+        is_active=True,
+        is_exempt_member=False,
+        status="active",
+        payment_method=payload.payment_method,
+        transaction_id=extraction.transaction_id,
+        transaction_date=extraction.transaction_date,
+        transaction_time=extraction.transaction_time,
+        sender_name=extraction.sender_name,
+        verified_at=str(activated.get("verified_at") or ""),
+        message=summary,
+        checks=checks,
+        **cfg,
+    )

@@ -79,6 +79,9 @@ class FakeRiskStore:
     ) -> None:
         self.quota_calls.append(uid)
 
+    def require_owner_or_manager(self, uid: str, project_id: str) -> None:
+        return None
+
 
 class FakeRiskAnalyzer:
     async def analyze(self, brief: Any) -> GeneratedRisks:

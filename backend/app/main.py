@@ -10,6 +10,13 @@ Or run any microservice independently:
     uvicorn services.intelligence_service.main:app --port 8005
 """
 
+from pathlib import Path
+import sys
+
+_BACKEND_ROOT = str(Path(__file__).resolve().parents[1])
+if _BACKEND_ROOT not in sys.path:
+    sys.path.insert(0, _BACKEND_ROOT)
+
 from gateway.main import app
 from shared.dependencies import (
     get_assistant_service,

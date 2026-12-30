@@ -81,6 +81,9 @@ class FakeRequirementStore:
     ) -> None:
         self.quota_calls.append(uid)
 
+    def require_owner_or_manager(self, uid: str, project_id: str) -> None:
+        return None
+
 
 class FakeRequirementGenerator:
     async def generate(self, brief: Any) -> GeneratedRequirements:

@@ -36,6 +36,12 @@ class FakeAssistantStore:
     ) -> None:
         self.quota_calls.append(uid)
 
+    def require_owner_or_manager(self, uid: str, project_id: str) -> None:
+        return None
+
+    def is_shared_member_only(self, uid: str) -> bool:
+        return False
+
 
 class FakeAssistantService:
     async def reply(

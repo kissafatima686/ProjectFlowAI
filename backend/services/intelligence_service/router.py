@@ -6,7 +6,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from firebase_admin import exceptions as firebase_exceptions
 
 from app.auth import get_current_uid
-from app.firebase_store import FirebaseProjectStore
+from app.firebase_store import FirebaseProjectStore, ProjectReadOnlyError
 from app.gemini_assistant import GeminiAssistantService
 from app.gemini_risks import GeminiRiskAnalyzer
 from app.quota import QuotaExceeded
@@ -76,6 +76,7 @@ async def analyze_risks(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Project was not found.",
             )
+        await asyncio.to_thread(store.require_owner_or_manager, uid, project_id)
         await asyncio.to_thread(
             store.reserve_generation,
             uid,
@@ -84,6 +85,8 @@ async def analyze_risks(
         )
         brief = ProjectBrief.model_validate(project.get("brief"))
         return await analyzer.analyze(brief)
+    except ProjectReadOnlyError:
+        raise
     except QuotaExceeded as error:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -207,6 +210,9 @@ async def assistant_chat(
         validate_project_id(request.project_id)
     try:
         if request.project_id is not None:
+            await asyncio.to_thread(
+                store.require_owner_or_manager, uid, request.project_id
+            )
             project = await asyncio.to_thread(
                 store.get_project, uid, request.project_id
             )
@@ -215,6 +221,11 @@ async def assistant_chat(
                     status_code=status.HTTP_404_NOT_FOUND,
                     detail="Project was not found.",
                 )
+        elif await asyncio.to_thread(store.is_shared_member_only, uid):
+            raise ProjectReadOnlyError(
+                "AI Assistant is only available to the Project Owner, Team Lead, or Project Manager."
+            )
+        if request.project_id is not None:
             brief = (
                 project.get("brief")
                 if isinstance(project.get("brief"), dict)
@@ -266,6 +277,8 @@ async def assistant_chat(
             project_id=request.project_id,
             project_name=project_name,
         )
+    except ProjectReadOnlyError:
+        raise
     except QuotaExceeded as error:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,

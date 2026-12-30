@@ -13,19 +13,35 @@ class Settings(BaseSettings):
     )
 
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     firebase_database_url: str | None = None
     firebase_service_account_path: Path | None = None
+    firebase_service_account_json: SecretStr | None = None
     cors_allowed_origins: str = ""
     rate_limit_per_day: int = 5
     rate_limit_cooldown_seconds: int = 10
+    redis_url: str = "redis://127.0.0.1:6379/0"
+    redis_cache_ttl_seconds: int = 120
+    subscription_amount_pkr: int = 1000
+    subscription_recipient_name: str = "ProjectFlow AI"
+    subscription_recipient_account: str = ""
+    subscription_recipient_bank: str = "JazzCash / EasyPaisa / Bank Transfer"
+    subscription_max_receipt_age_days: int = 30
+
+    def has_firebase_service_account_json(self) -> bool:
+        return (
+            self.firebase_service_account_json is not None
+            and bool(self.firebase_service_account_json.get_secret_value().strip())
+        )
 
     def _missing_firebase_settings(self) -> list[str]:
         missing: list[str] = []
         if not self.firebase_database_url:
             missing.append("FIREBASE_DATABASE_URL")
+        if self.has_firebase_service_account_json():
+            return missing
         if self.firebase_service_account_path is None:
-            missing.append("FIREBASE_SERVICE_ACCOUNT_PATH")
+            missing.append("FIREBASE_SERVICE_ACCOUNT_PATH or FIREBASE_SERVICE_ACCOUNT_JSON")
         elif not self.firebase_service_account_path.is_file():
             missing.append("Firebase service-account file")
         return missing

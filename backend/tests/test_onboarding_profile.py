@@ -62,7 +62,7 @@ def test_auth_rejects_unverified_email(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         auth_module.auth,
         "verify_id_token",
-        lambda token, app: {"uid": "firebase-user-1", "email_verified": False},
+        lambda token, app, **kwargs: {"uid": "firebase-user-1", "email_verified": False},
     )
     credentials = HTTPAuthorizationCredentials(
         scheme="Bearer",

@@ -4,6 +4,7 @@ from typing import Any
 from google import genai
 from google.genai import types
 
+from .gemini import _strip_additional_properties
 from .schemas import ProjectBrief, UserStoryDraft, UserStoryGenerateRequest
 from .settings import Settings
 
@@ -23,6 +24,8 @@ class GeminiUserStoryGenerator:
         client = genai.Client(
             api_key=self.settings.gemini_api_key.get_secret_value()
         )
+        schema = UserStoryDraft.model_json_schema()
+        _strip_additional_properties(schema)
         context: dict[str, Any] = {
             "project_brief": brief.model_dump(mode="json"),
             "user_role": request.user_role,
@@ -52,7 +55,7 @@ class GeminiUserStoryGenerator:
                 contents=prompt,
                 config=types.GenerateContentConfig(
                     response_mime_type="application/json",
-                    response_schema=UserStoryDraft.model_json_schema(),
+                    response_schema=schema,
                     temperature=0.3,
                     max_output_tokens=2048,
                 ),

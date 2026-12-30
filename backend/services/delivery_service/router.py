@@ -4,13 +4,15 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from firebase_admin import exceptions as firebase_exceptions
+from pydantic import BaseModel, Field
 
-from app.auth import get_current_uid
-from app.firebase_store import FirebaseProjectStore
+from app.auth import get_current_claims, get_current_uid
+from app.firebase_store import FirebaseProjectStore, ProjectReadOnlyError
 from app.gemini_requirements import GeminiRequirementGenerator
 from app.gemini_user_stories import GeminiUserStoryGenerator
 from app.quota import QuotaExceeded
 from app.schemas import (
+    GeneratedRequirementTasks,
     GeneratedRequirements,
     ProjectBrief,
     RequirementBatchCreate,
@@ -114,6 +116,7 @@ async def generate_requirements(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Project was not found.",
             )
+        await asyncio.to_thread(store.require_owner_or_manager, uid, project_id)
         await asyncio.to_thread(
             store.reserve_generation,
             uid,
@@ -122,6 +125,8 @@ async def generate_requirements(
         )
         brief = ProjectBrief.model_validate(project.get("brief"))
         return await generator.generate(brief)
+    except ProjectReadOnlyError:
+        raise
     except QuotaExceeded as error:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -141,6 +146,81 @@ async def generate_requirements(
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="AI could not create valid requirements. Please retry.",
+        ) from error
+
+
+@router.post(
+    "/planner/projects/{project_id}/requirements/{requirement_id}/generate-tasks"
+)
+async def generate_tasks_from_requirement(
+    project_id: str,
+    requirement_id: str,
+    uid: Annotated[str, Depends(get_current_uid)],
+    store: Annotated[FirebaseProjectStore, Depends(get_project_store)],
+    generator: Annotated[
+        GeminiRequirementGenerator, Depends(get_requirement_generator)
+    ],
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> GeneratedRequirementTasks:
+    validate_project_id(project_id)
+    validate_project_id(requirement_id)
+    try:
+        project = await asyncio.to_thread(store.get_project, uid, project_id)
+        if project is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Project was not found.",
+            )
+        await asyncio.to_thread(store.require_owner_or_manager, uid, project_id)
+        requirements = await asyncio.to_thread(
+            store.list_requirements, uid, project_id
+        )
+        target = next(
+            (
+                item
+                for item in (requirements or [])
+                if item.get("requirement_id") == requirement_id
+            ),
+            None,
+        )
+        if target is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Requirement was not found.",
+            )
+        await asyncio.to_thread(
+            store.reserve_generation,
+            uid,
+            limit=settings.rate_limit_per_day,
+            cooldown_seconds=settings.rate_limit_cooldown_seconds,
+        )
+        brief = ProjectBrief.model_validate(project.get("brief"))
+        return await generator.generate_tasks_for_requirement(brief, target)
+    except ProjectReadOnlyError:
+        raise
+    except QuotaExceeded as error:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail=str(error),
+            headers={"Retry-After": str(error.retry_after_seconds)},
+        ) from error
+    except firebase_exceptions.FirebaseError as error:
+        logger.exception(
+            "Could not generate tasks for requirement %s.", requirement_id
+        )
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Could not generate tasks right now.",
+        ) from error
+    except HTTPException:
+        raise
+    except Exception as error:
+        logger.exception(
+            "AI requirement-to-tasks generation failed for %s.", requirement_id
+        )
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="AI could not convert this requirement into tasks. Please retry.",
         ) from error
 
 
@@ -250,6 +330,7 @@ async def generate_user_story(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Project was not found.",
             )
+        await asyncio.to_thread(store.require_owner_or_manager, uid, project_id)
         linked_requirement: dict[str, Any] | None = None
         if request.requirement_id is not None:
             requirements = await asyncio.to_thread(
@@ -273,6 +354,8 @@ async def generate_user_story(
         return await generator.generate(
             brief, request, linked_requirement=linked_requirement
         )
+    except ProjectReadOnlyError:
+        raise
     except QuotaExceeded as error:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
@@ -489,6 +572,47 @@ async def update_task_status(
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Could not update this task status right now.",
+        ) from error
+
+
+class TaskContributionCreate(BaseModel):
+    note: str = Field(min_length=1, max_length=1000)
+
+
+@router.post("/planner/projects/{project_id}/tasks/{task_id}/contribution")
+async def add_task_contribution(
+    project_id: str,
+    task_id: str,
+    payload: TaskContributionCreate,
+    claims: Annotated[dict[str, Any], Depends(get_current_claims)],
+    store: Annotated[FirebaseProjectStore, Depends(get_project_store)],
+) -> dict[str, Any]:
+    validate_project_id(project_id)
+    validate_project_id(task_id)
+    uid = str(claims.get("uid") or "")
+    author = str(claims.get("name") or claims.get("email") or "Team Member")
+    try:
+        updated = await asyncio.to_thread(
+            store.add_task_contribution,
+            uid,
+            project_id,
+            task_id,
+            author,
+            payload.note,
+        )
+        if updated is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Task was not found.",
+            )
+        return updated
+    except HTTPException:
+        raise
+    except firebase_exceptions.FirebaseError as error:
+        logger.exception("Could not save contribution for task %s.", task_id)
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Could not save your contribution right now.",
         ) from error
 
 

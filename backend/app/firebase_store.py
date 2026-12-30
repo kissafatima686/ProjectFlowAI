@@ -1,4 +1,7 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+import hashlib
+import hmac
+import secrets
 from typing import Any
 
 from .firebase import reference
@@ -6,6 +9,14 @@ from .quota import QuotaExceeded, advance_usage, local_quota_date
 from .schemas import PlanPhase, ProjectBrief, RequirementCreate
 from .settings import Settings
 from .workspace_store import FirebaseWorkspaceStore
+
+
+class ProjectReadOnlyError(PermissionError):
+    pass
+
+
+class ProjectInviteError(ValueError):
+    pass
 
 
 def utc_now() -> datetime:
@@ -21,7 +32,24 @@ class FirebaseProjectStore:
         self.settings = settings
         self.workspace_store = FirebaseWorkspaceStore(settings)
 
+    def is_shared_member_only(self, uid: str) -> bool:
+        shared_map = reference(f"/user_shared_projects/{uid}", self.settings).get()
+        if not isinstance(shared_map, dict) or not shared_map:
+            return False
+        own_projects = reference(
+            f"/workspaces/{uid}/projects", self.settings
+        ).get()
+        return not isinstance(own_projects, dict) or not own_projects
+
+    def require_owner_or_manager(self, uid: str, project_id: str) -> None:
+        if self._find_writable_project_ref(uid, project_id) is None:
+            return
+
     def create_project(self, uid: str, brief: ProjectBrief) -> str:
+        if self.is_shared_member_only(uid):
+            raise ProjectReadOnlyError(
+                "Read-only access: only the Project Owner, Team Lead, or Manager can create projects or use AI."
+            )
         workspace_id = self.workspace_store.active_workspace(uid)["workspace_id"]
         projects_ref = reference(f"/workspaces/{workspace_id}/projects", self.settings)
         project_ref = projects_ref.push()
@@ -55,17 +83,46 @@ class FirebaseProjectStore:
         self, uid: str, limit: int | None = 50
     ) -> list[dict[str, Any]]:
         projects = []
+        seen_ids: set[str] = set()
         for workspace_id in self.workspace_store.workspace_ids(uid):
             records = reference(
                 f"/workspaces/{workspace_id}/projects", self.settings
             ).get() or {}
             if not isinstance(records, dict):
                 raise RuntimeError("Stored project collection has an invalid shape.")
-            projects.extend(
-                self._normalize_project(project_id, record, workspace_id)
-                for project_id, record in records.items()
-                if isinstance(project_id, str) and isinstance(record, dict)
-            )
+            for project_id, record in records.items():
+                if isinstance(project_id, str) and isinstance(record, dict):
+                    seen_ids.add(project_id)
+                    projects.append(
+                        self._normalize_project(
+                            project_id, record, workspace_id, is_read_only=False
+                        )
+                    )
+        shared_map = (
+            reference(f"/user_shared_projects/{uid}", self.settings).get() or {}
+        )
+        if isinstance(shared_map, dict):
+            for project_id, meta in shared_map.items():
+                if (
+                    not isinstance(project_id, str)
+                    or project_id in seen_ids
+                    or not isinstance(meta, dict)
+                ):
+                    continue
+                shared_ws = meta.get("workspace_id")
+                if not isinstance(shared_ws, str) or not shared_ws:
+                    continue
+                record = reference(
+                    f"/workspaces/{shared_ws}/projects/{project_id}",
+                    self.settings,
+                ).get()
+                if isinstance(record, dict):
+                    seen_ids.add(project_id)
+                    projects.append(
+                        self._normalize_project(
+                            project_id, record, shared_ws, is_read_only=True
+                        )
+                    )
         projects.sort(key=lambda project: project["updated_at"], reverse=True)
         return projects if limit is None else projects[:limit]
 
@@ -129,9 +186,14 @@ class FirebaseProjectStore:
         )
 
     def delete_project(self, uid: str, project_id: str) -> None:
-        location = self._find_project_ref(uid, project_id)
-        if location is not None:
-            location[1].delete()
+        location = self._find_project_ref(uid, project_id, allow_shared=False)
+        if location is None:
+            if self._find_project_ref(uid, project_id, allow_shared=True) is not None:
+                raise ProjectReadOnlyError(
+                    "Read-only access: only the project owner can delete this project."
+                )
+            return
+        location[1].delete()
 
     def set_archived(
         self, uid: str, project_id: str, archived: bool
@@ -176,7 +238,7 @@ class FirebaseProjectStore:
     ) -> list[dict[str, Any]] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -210,7 +272,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -236,7 +298,7 @@ class FirebaseProjectStore:
     ) -> bool:
         if self.get_project(uid, project_id) is None:
             return False
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return False
         project_ref = location[1]
@@ -276,7 +338,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -303,7 +365,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -329,7 +391,7 @@ class FirebaseProjectStore:
     ) -> bool:
         if self.get_project(uid, project_id) is None:
             return False
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return False
         project_ref = location[1]
@@ -369,7 +431,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -396,7 +458,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -420,9 +482,7 @@ class FirebaseProjectStore:
     def update_task_status(
         self, uid: str, project_id: str, task_id: str, new_status: str
     ) -> dict[str, Any] | None:
-        if self.get_project(uid, project_id) is None:
-            return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -444,10 +504,103 @@ class FirebaseProjectStore:
         )
         return {"task_id": task_id, **record}
 
+    def add_task_contribution(
+        self,
+        uid: str,
+        project_id: str,
+        task_id: str,
+        author_name: str,
+        note: str,
+    ) -> dict[str, Any] | None:
+        location = self._find_writable_project_ref(uid, project_id)
+        if location is None:
+            return None
+        project_ref = location[1]
+        task_ref = project_ref.child(f"tasks/{task_id}")
+        current = task_ref.get()
+        if not isinstance(current, dict):
+            return None
+        now = timestamp()
+        entry = {
+            "uid": uid,
+            "author": author_name,
+            "note": note.strip(),
+            "created_at": now,
+        }
+        existing_contribs = current.get("contributions")
+        contributions = (
+            list(existing_contribs) if isinstance(existing_contribs, list) else []
+        )
+        contributions.append(entry)
+        prev_desc = str(current.get("description") or "").strip()
+        stamp = now[:10]
+        contribution_line = f"[{stamp} · {author_name}]: {note.strip()}"
+        updated_desc = (
+            f"{prev_desc}\n{contribution_line}" if prev_desc else contribution_line
+        )
+        record = {
+            **current,
+            "description": updated_desc,
+            "contributions": contributions,
+            "updated_at": now,
+        }
+        project_ref.update(
+            {
+                f"tasks/{task_id}": record,
+                "updated_at": now,
+            }
+        )
+        return {"task_id": task_id, **record}
+
+    def list_project_shared_members(
+        self, uid: str, project_id: str
+    ) -> list[dict[str, Any]] | None:
+        location = self._find_project_ref(uid, project_id, allow_shared=True)
+        if location is None:
+            return None
+        workspace_id, project_ref = location
+        members: list[dict[str, Any]] = []
+        ws_members = (
+            reference(f"/workspaces/{workspace_id}/members", self.settings).get()
+            or {}
+        )
+        if isinstance(ws_members, dict):
+            for mid, rec in ws_members.items():
+                if isinstance(rec, dict) and rec.get("role") == "owner":
+                    members.append(
+                        {
+                            "uid": str(mid),
+                            "name": str(
+                                rec.get("full_name")
+                                or rec.get("email")
+                                or "Project Owner"
+                            ),
+                            "email": str(rec.get("email") or ""),
+                            "role": "Owner",
+                            "joined_at": str(rec.get("joined_at") or ""),
+                        }
+                    )
+        raw = project_ref.child("shared_members").get() or {}
+        if isinstance(raw, dict):
+            joined = [
+                {
+                    "uid": str(item.get("uid") or key),
+                    "name": str(
+                        item.get("name") or item.get("email") or "Team Member"
+                    ),
+                    "email": str(item.get("email") or ""),
+                    "role": "Team Member",
+                    "joined_at": str(item.get("joined_at") or ""),
+                }
+                for key, item in raw.items()
+                if isinstance(item, dict)
+            ]
+            joined.sort(key=lambda m: m.get("joined_at", ""), reverse=True)
+            members.extend(joined)
+        return members
+
     def delete_task(self, uid: str, project_id: str, task_id: str) -> bool:
-        if self.get_project(uid, project_id) is None:
-            return False
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return False
         project_ref = location[1]
@@ -487,7 +640,7 @@ class FirebaseProjectStore:
     ) -> list[dict[str, Any]] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -517,7 +670,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -541,7 +694,7 @@ class FirebaseProjectStore:
     def delete_risk(self, uid: str, project_id: str, risk_id: str) -> bool:
         if self.get_project(uid, project_id) is None:
             return False
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return False
         project_ref = location[1]
@@ -584,7 +737,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -611,7 +764,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -637,7 +790,7 @@ class FirebaseProjectStore:
     ) -> dict[str, Any] | None:
         if self.get_project(uid, project_id) is None:
             return None
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return None
         project_ref = location[1]
@@ -664,7 +817,7 @@ class FirebaseProjectStore:
     def delete_sprint(self, uid: str, project_id: str, sprint_id: str) -> bool:
         if self.get_project(uid, project_id) is None:
             return False
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_writable_project_ref(uid, project_id)
         if location is None:
             return False
         project_ref = location[1]
@@ -711,8 +864,132 @@ class FirebaseProjectStore:
         if rejected:
             raise rejected[0]
 
-    def _find_project_ref(
+    def create_project_invite(
         self, uid: str, project_id: str
+    ) -> dict[str, str]:
+        location = self._find_project_ref(uid, project_id, allow_shared=False)
+        if location is None:
+            if self._find_project_ref(uid, project_id, allow_shared=True) is not None:
+                raise ProjectReadOnlyError(
+                    "Only the project owner can create invite links for this project."
+                )
+            raise ProjectInviteError("Project was not found.")
+        workspace_id, project_ref = location
+        record = project_ref.get()
+        if not isinstance(record, dict):
+            raise ProjectInviteError("Project was not found.")
+        brief = record.get("brief") if isinstance(record.get("brief"), dict) else {}
+        project_name = str(brief.get("name") or "Project")
+
+        token = secrets.token_urlsafe(24)
+        token_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+        now = utc_now()
+        expires_at = (now + timedelta(days=7)).isoformat()
+        invite_ref = reference("/project_invites", self.settings).push()
+        invite_id = invite_ref.key
+        if not invite_id:
+            raise RuntimeError("Could not allocate a project invite ID.")
+        invite_ref.set(
+            {
+                "invite_id": invite_id,
+                "project_id": project_id,
+                "workspace_id": workspace_id,
+                "project_name": project_name,
+                "owner_uid": uid,
+                "token_hash": token_hash,
+                "role": "viewer",
+                "used": False,
+                "created_at": now.isoformat(),
+                "expires_at": expires_at,
+            }
+        )
+        return {
+            "invite_id": invite_id,
+            "token": token,
+            "project_id": project_id,
+            "project_name": project_name,
+            "role": "viewer",
+            "invite_link": f"projectflow://join-project?invite={invite_id}&token={token}",
+            "expires_at": expires_at,
+        }
+
+    def accept_project_invite(
+        self,
+        uid: str,
+        email: str,
+        display_name: str,
+        invite_id: str,
+        token: str,
+    ) -> dict[str, str]:
+        invite_ref = reference(f"/project_invites/{invite_id}", self.settings)
+        invite = invite_ref.get()
+        if not isinstance(invite, dict):
+            raise ProjectInviteError("Invite link is invalid or does not exist.")
+        if invite.get("used") is True:
+            raise ProjectInviteError(
+                "This invite link has already been used and is now expired."
+            )
+        expires_raw = invite.get("expires_at")
+        if isinstance(expires_raw, str):
+            try:
+                if utc_now() > datetime.fromisoformat(expires_raw):
+                    raise ProjectInviteError("This invite link has expired.")
+            except ValueError:
+                pass
+        expected_hash = str(invite.get("token_hash") or "")
+        actual_hash = hashlib.sha256(token.encode("utf-8")).hexdigest()
+        if not expected_hash or not hmac.compare_digest(expected_hash, actual_hash):
+            raise ProjectInviteError("Invite link token is invalid.")
+
+        project_id = str(invite.get("project_id") or "")
+        workspace_id = str(invite.get("workspace_id") or "")
+        project_name = str(invite.get("project_name") or "Project")
+        owner_uid = str(invite.get("owner_uid") or "")
+        if not project_id or not workspace_id:
+            raise ProjectInviteError("Invite link is missing project information.")
+
+        if uid == owner_uid or (
+            self._find_project_ref(uid, project_id, allow_shared=False) is not None
+        ):
+            raise ProjectInviteError(
+                "Project owner cannot join their own project as a team member."
+            )
+
+        now = timestamp()
+        # Expire the one-time invite immediately upon first use
+        invite_ref.update({"used": True, "used_by": uid, "used_at": now})
+        reference(
+            f"/user_shared_projects/{uid}/{project_id}", self.settings
+        ).set(
+            {
+                "workspace_id": workspace_id,
+                "project_id": project_id,
+                "project_name": project_name,
+                "role": "viewer",
+                "joined_at": now,
+            }
+        )
+        reference(
+            f"/workspaces/{workspace_id}/projects/{project_id}/shared_members/{uid}",
+            self.settings,
+        ).set(
+            {
+                "uid": uid,
+                "email": email,
+                "name": display_name or email or "Team Member",
+                "role": "viewer",
+                "joined_at": now,
+            }
+        )
+        return {
+            "status": "joined",
+            "project_id": project_id,
+            "project_name": project_name,
+            "role": "viewer",
+        }
+
+    def _find_project_ref(
+        self, uid: str, project_id: str, *, allow_shared: bool = True
     ) -> tuple[str, Any] | None:
         for workspace_id in self.workspace_store.workspace_ids(uid):
             project_ref = reference(
@@ -721,17 +998,50 @@ class FirebaseProjectStore:
             )
             if project_ref.get() is not None:
                 return workspace_id, project_ref
+        if allow_shared:
+            shared = reference(
+                f"/user_shared_projects/{uid}/{project_id}", self.settings
+            ).get()
+            if isinstance(shared, dict):
+                shared_ws = shared.get("workspace_id")
+                if isinstance(shared_ws, str) and shared_ws:
+                    project_ref = reference(
+                        f"/workspaces/{shared_ws}/projects/{project_id}",
+                        self.settings,
+                    )
+                    if project_ref.get() is not None:
+                        return shared_ws, project_ref
+        return None
+
+    def _find_writable_project_ref(
+        self, uid: str, project_id: str
+    ) -> tuple[str, Any] | None:
+        location = self._find_project_ref(uid, project_id, allow_shared=False)
+        if location is not None:
+            return location
+        if self._find_project_ref(uid, project_id, allow_shared=True) is not None:
+            raise ProjectReadOnlyError(
+                "Read-only access: only the Project Owner, Team Lead, or Manager can modify this project or use AI."
+            )
         return None
 
     def _require_project_ref(self, uid: str, project_id: str) -> Any:
-        location = self._find_project_ref(uid, project_id)
+        location = self._find_project_ref(uid, project_id, allow_shared=False)
         if location is None:
+            if self._find_project_ref(uid, project_id, allow_shared=True) is not None:
+                raise ProjectReadOnlyError(
+                    "Read-only access: only the project owner can edit this project."
+                )
             raise RuntimeError("Project was not found in an accessible workspace.")
         return location[1]
 
     @staticmethod
     def _normalize_project(
-        project_id: str, record: dict[str, Any], workspace_id: str
+        project_id: str,
+        record: dict[str, Any],
+        workspace_id: str,
+        *,
+        is_read_only: bool = False,
     ) -> dict[str, Any]:
         raw_phases = record.get("phases") or {}
         if isinstance(raw_phases, list):
@@ -748,4 +1058,5 @@ class FirebaseProjectStore:
             "project_id": project_id,
             "workspace_id": workspace_id,
             "phases": phases,
+            "is_read_only": is_read_only,
         }
