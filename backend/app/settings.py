@@ -23,7 +23,7 @@ class Settings(BaseSettings):
     redis_url: str = "redis://127.0.0.1:6379/0"
     redis_cache_ttl_seconds: int = 120
     subscription_amount_pkr: int = 1000
-    subscription_recipient_name: str = "Kasa Fatima Jafree"
+    subscription_recipient_name: str = "kasa fatima jafree"
     subscription_recipient_account: str = ""
     subscription_recipient_bank: str = "JazzCash / EasyPaisa / Bank Transfer"
     subscription_max_receipt_age_days: int = 30
